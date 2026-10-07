@@ -1,0 +1,106 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile document",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "emailVerified": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email"
+      ]
+    },
+    "Appliance": {
+      "title": "Appliance",
+      "description": "Household appliance managed by the user",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "number"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "n": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "c": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "b": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "pd": {
+          "type": "string"
+        },
+        "w": {
+          "type": "number"
+        },
+        "si": {
+          "type": "number"
+        },
+        "ls": {
+          "type": "string"
+        },
+        "p": {
+          "type": "number"
+        },
+        "s": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "sn": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "docs": {
+          "type": "array"
+        },
+        "serviceHistory": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "n",
+        "c"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile with verification status"
+    },
+    "/users/{userId}/appliances/{applianceId}": {
+      "schema": "Appliance",
+      "description": "User's appliance vault"
+    }
+  }
+}

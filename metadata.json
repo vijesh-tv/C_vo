@@ -1,0 +1,6 @@
+{
+  "name": "Homeguard — Appliance & Warranty Tracker",
+  "description": "Smart home appliance warranty, service schedule, and document tracker with automated reminders and AI bill scanning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
