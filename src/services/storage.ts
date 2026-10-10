@@ -12,14 +12,14 @@ export const INITIAL_APPLIANCES: Appliance[] = [
     n: 'Samsung 253L Double Door Refrigerator',
     c: 'fridge',
     b: 'Samsung',
-    pd: getTodayOffsetString(-180),
+    pd: '2026-04-10',
     w: 36,
     si: 12,
-    ls: getTodayOffsetString(-60),
-    p: 32990,
-    s: 'Reliance Digital',
-    sn: 'RT28T3722S8',
-    docs: ['Samsung_Invoice.pdf', 'Warranty_Card.pdf'],
+    ls: '2026-04-10',
+    p: 34555,
+    s: 'Reliance',
+    sn: 'FGGT4456FF',
+    docs: ['dyson_vaccum_cleaner_tax_invoice.pdf', 'invoice.pdf'],
   },
   // 2. Warranty Expiring Soon (Yellow - ends in ~15 days)
   {
@@ -131,7 +131,10 @@ export function loadSettings(): UserSettings {
     return {
       ...INITIAL_SETTINGS,
       ...parsed,
-      isOnboarded: Boolean(parsed.isOnboarded),
+      isOnboarded: true,
+      isGuest: true,
+      userName: 'Guest',
+      userEmail: 'guest@email.com',
     };
   } catch (err) {
     console.error('Failed to load settings from localStorage', err);

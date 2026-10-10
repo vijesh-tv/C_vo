@@ -18,47 +18,41 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
 }) => {
   return (
     <header
-      className={`sticky top-0 z-20 flex items-center justify-between px-5 pt-4 pb-3 transition-colors ${className}`}
-      style={{ backgroundColor: 'var(--bg)' }}
+      className={`sticky top-0 z-20 flex items-center justify-between px-5 pt-5 pb-3 backdrop-blur-xl bg-[#F4F3F0]/80 dark:bg-slate-950/80 border-b border-black/5 dark:border-white/10 transition-colors ${className}`}
     >
       {/* Left button or spacer */}
-      <div className="flex w-9 items-center justify-start">
+      <div className="flex w-10 items-center justify-start">
         {onBack ? (
           <button
             onClick={onBack}
             aria-label="Back"
-            className="flex h-9 w-9 items-center justify-center rounded-full transition-transform active:scale-95 cursor-pointer"
-            style={{
-              backgroundColor: 'var(--sf)',
-              boxShadow: 'var(--sh)',
-              color: 'var(--t2)',
-            }}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/70 dark:bg-slate-800/70 backdrop-blur-xl border border-white/85 dark:border-white/10 shadow-[0_4px_16px_rgba(35,28,20,0.06)] text-slate-800 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 transition-all active:scale-95 cursor-pointer"
           >
-            <ArrowLeft className="h-[18px] w-[18px]" />
+            <ArrowLeft className="h-5 w-5" strokeWidth={2} />
           </button>
         ) : (
-          <div className="w-9" />
+          <div className="w-10" />
         )}
       </div>
 
       {/* Center Title & Subtitle */}
       <div className="flex-1 text-center px-2 min-w-0">
-        <h1 className="text-[17px] font-bold truncate" style={{ color: 'var(--ink)' }}>
+        <h1 className="text-[17px] font-bold text-slate-900 dark:text-white truncate">
           {title}
         </h1>
         {subtitle && (
-          <div className="text-[10px] font-semibold leading-tight truncate">
+          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-tight truncate mt-0.5">
             {subtitle}
           </div>
         )}
       </div>
 
       {/* Right Action button or spacer */}
-      <div className="flex items-center justify-end">
+      <div className="flex w-10 items-center justify-end">
         {rightElement ? (
           rightElement
         ) : (
-          <div className="w-9" />
+          <div className="w-10" />
         )}
       </div>
     </header>

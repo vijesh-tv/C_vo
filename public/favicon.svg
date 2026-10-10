@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110" fill="none">
+  <!-- Outer Shield in signature navy -->
+  <path
+    d="M50 4 C78 12 88 20 88 44 C88 74 65 96 50 104 C35 96 12 74 12 44 C12 20 22 12 50 4 Z"
+    class="fav-shield"
+    fill="#1B233C"
+  />
+  <!-- Inner White Roof / Chevron -->
+  <path
+    d="M26 48 L46.5 28.5 C48.4 26.6 51.6 26.6 53.5 28.5 L74 48"
+    stroke="#FFFFFF"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Inner White Squircle / Appliance Foundation -->
+  <rect
+    x="37"
+    y="54"
+    width="26"
+    height="22"
+    rx="7"
+    fill="#FFFFFF"
+  />
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .fav-shield { fill: #2B3758; }
+    }
+  </style>
+</svg>

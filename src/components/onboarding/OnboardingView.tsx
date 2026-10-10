@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { ShieldCheck, ArrowRight, User } from 'lucide-react';
-import { InputField } from '../common/InputField';
+import { ArrowRight, Lock } from 'lucide-react';
 
 interface OnboardingViewProps {
   onComplete: (name: string, email: string) => void;
@@ -9,32 +8,44 @@ interface OnboardingViewProps {
 }
 
 export const OnboardingView: React.FC<OnboardingViewProps> = ({
+  onComplete: _onComplete,
   onContinueAsGuest,
   onShowToast,
 }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
 
-  return (
-    <div className="flex min-h-screen flex-col justify-between px-6 pt-10 pb-8 text-center">
-      {/* Top Hero Branding */}
-      <div className="pt-4">
-        <div
-          className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl shadow-md"
-          style={{ backgroundColor: 'var(--acb)', color: 'var(--ac)' }}
-        >
-          <ShieldCheck className="h-9 w-9" strokeWidth={2.2} />
-        </div>
+  const handleDisabledLoginClick = (e: React.FormEvent) => {
+    e.preventDefault();
+    onShowToast('Account registration & cloud login are disabled in Guest Mode');
+  };
 
-        <h1 className="text-[24px] font-extrabold tracking-tight" style={{ color: 'var(--ink)' }}>
+  return (
+    <div className="relative min-h-screen pb-12 bg-[#F4F3F0] dark:bg-slate-950 overflow-hidden flex flex-col justify-between">
+      {/* Ambient Lighting Blooms matching design system */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0">
+        <div className="absolute top-10 -right-20 w-80 h-80 rounded-full bg-gradient-to-br from-[#EAE8E2]/60 to-[#E1DED8]/30 blur-3xl dark:from-slate-800/15 dark:to-transparent" />
+        <div className="absolute top-96 -left-20 w-72 h-72 rounded-full bg-gradient-to-tr from-[#E6E4DE]/50 to-[#EAE9E4]/30 blur-3xl dark:from-slate-800/10 dark:to-slate-900/10" />
+      </div>
+
+      {/* Hero Branding with Official Logo */}
+      <div className="relative z-10 px-6 pt-10 text-center max-w-md mx-auto w-full">
+        {/* Official Coverly Mark Logo */}
+        <img
+          src="/coverly-mark.svg"
+          alt="Coverly"
+          className="mx-auto mb-5 w-[84px] h-[111px] object-contain"
+        />
+
+        <h1 className="text-[26px] sm:text-[28px] font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
           Welcome to Coverly
         </h1>
-        <p className="mt-1.5 text-[13px] font-medium leading-relaxed" style={{ color: 'var(--t2)' }}>
-          Track appliance warranties, store bills safely and automate service reminders.
+        <p className="mt-2 text-[13px] font-medium leading-relaxed text-slate-600 dark:text-slate-400 max-w-[320px] mx-auto">
+          Appliance warranties, invoice vault, and automated service schedule reminders.
         </p>
 
-        {/* Feature Highlights */}
-        <div className="mt-6 grid grid-cols-3 gap-2 text-left">
+        {/* Feature Highlights in Design System Squircles */}
+        <div className="mt-6 grid grid-cols-3 gap-2.5 text-left">
           {[
             { icon: '🛡️', title: 'Warranties', desc: 'Pre-expiry alerts' },
             { icon: '🔧', title: 'Services', desc: 'Never miss a date' },
@@ -42,14 +53,17 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
           ].map((feat, i) => (
             <div
               key={i}
-              className="rounded-xl p-2.5"
-              style={{ backgroundColor: 'var(--sf)', boxShadow: 'var(--sh)' }}
+              className="rounded-[20px] p-3.5 bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-white/85 dark:border-white/15"
+              style={{
+                boxShadow:
+                  '0 12px 24px -6px rgba(35,28,20,0.06), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95)',
+              }}
             >
-              <div className="text-base mb-1">{feat.icon}</div>
-              <b className="block text-[11px] font-bold" style={{ color: 'var(--ink)' }}>
+              <div className="text-base mb-1.5">{feat.icon}</div>
+              <b className="block text-[11.5px] font-bold text-slate-900 dark:text-white">
                 {feat.title}
               </b>
-              <span className="text-[9px] font-medium leading-tight block mt-0.5" style={{ color: 'var(--t2)' }}>
+              <span className="text-[10px] font-medium leading-tight block mt-0.5 text-slate-500 dark:text-slate-400">
                 {feat.desc}
               </span>
             </div>
@@ -57,80 +71,84 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
         </div>
       </div>
 
-      {/* Main Interactive Card */}
-      <div
-        className="my-6 rounded-2xl p-5 text-left space-y-4"
-        style={{
-          backgroundColor: 'var(--sf)',
-          boxShadow: 'var(--sh)',
-        }}
-      >
-        {/* Major & First Option: Guest Mode */}
-        <div>
-          <button
-            type="button"
-            onClick={onContinueAsGuest}
-            className="flex h-[52px] w-full items-center justify-center gap-2 rounded-xl text-[14px] font-bold text-white transition-transform active:scale-[0.98] cursor-pointer shadow-md"
-            style={{ backgroundColor: 'var(--btn)' }}
-          >
-            <User className="h-4 w-4" />
-            <span>Continue as Guest</span>
-            <ArrowRight className="h-4 w-4 ml-0.5" />
-          </button>
-        </div>
-
-        {/* Visual Divider */}
-        <div className="relative my-4 text-center">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t" style={{ borderColor: 'var(--bd)' }} />
+      {/* Main Interactive Login / Access Card */}
+      <div className="relative z-10 px-6 my-4 max-w-md mx-auto w-full">
+        <div
+          className="rounded-[28px] p-5 sm:p-6 text-left bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/15"
+          style={{
+            boxShadow:
+              '0 18px 38px -6px rgba(35,28,20,0.08), 0 4px 14px rgba(35,28,20,0.03), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 2px 0 rgba(255, 255, 255, 0.3)',
+          }}
+        >
+          {/* Primary Action: Continue as Guest */}
+          <div>
+            <button
+              type="button"
+              onClick={onContinueAsGuest}
+              className="w-full py-3.5 px-4 rounded-full font-bold text-[14.5px] text-white bg-[#1F2A44] dark:bg-white dark:text-slate-950 hover:bg-[#182136] dark:hover:bg-slate-100 shadow-[0_10px_25px_-5px_rgba(31,42,68,0.25)] dark:shadow-[0_10px_25px_-5px_rgba(255,255,255,0.15)] transition-all active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>Continue as Guest</span>
+              <ArrowRight className="h-4.5 w-4.5 ml-0.5" />
+            </button>
           </div>
-          <span
-            className="relative px-3 text-[10px] font-semibold uppercase tracking-wider"
-            style={{ backgroundColor: 'var(--sf)', color: 'var(--t3)' }}
-          >
-            Account Registration
-          </span>
-        </div>
 
-        {/* Name & Email Address UI (Visible for demo, non-actionable) */}
-        <div className="space-y-3 pt-1">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold" style={{ color: 'var(--t2)' }}>
-              Full Account Setup
+          {/* Visual Divider */}
+          <div className="relative my-5 text-center">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-black/10 dark:border-white/10" />
+            </div>
+            <span className="relative px-3.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-white dark:bg-slate-900 text-slate-400 dark:text-slate-500 rounded-full border border-black/5 dark:border-white/5">
+              Account Registration
             </span>
           </div>
 
-          <InputField
-            label="Your Name"
-            placeholder="e.g. Alex Johnson"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            disabled
-          />
+          {/* Login Form: UI polished in design system, disabled for guest mode */}
+          <form onSubmit={handleDisabledLoginClick} className="space-y-3.5 pt-0.5">
+            <div className="opacity-60 pointer-events-none space-y-3">
+              <div className="space-y-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Your Name
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. Vijesh"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  disabled
+                  className="h-[46px] w-full rounded-[16px] border px-3.5 text-[13.5px] font-medium bg-slate-100/90 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/70 text-slate-700 dark:text-slate-300"
+                />
+              </div>
 
-          <InputField
-            label="Email Address"
-            type="email"
-            placeholder="e.g. alex@example.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            disabled
-            helperText="Enter your email to receive magic link verification."
-          />
+              <div className="space-y-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  placeholder="e.g. vijesh@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  disabled
+                  className="h-[46px] w-full rounded-[16px] border px-3.5 text-[13.5px] font-medium bg-slate-100/90 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/70 text-slate-700 dark:text-slate-300"
+                />
+                <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  We need your email to send warranty and service reminders.
+                </p>
+              </div>
+            </div>
 
-          <button
-            type="button"
-            disabled
-            onClick={() => onShowToast('Full registration is disabled in preview. Use Continue as Guest above!')}
-            className="flex h-[42px] w-full items-center justify-center gap-2 rounded-xl border text-[12px] font-semibold opacity-60 cursor-not-allowed"
-            style={{
-              borderColor: 'var(--bd)',
-              backgroundColor: 'var(--nb)',
-              color: 'var(--t3)',
-            }}
-          >
-            <span>Verify Email ID</span>
-          </button>
+            {/* Verify your email disabled button */}
+            <button
+              type="button"
+              onClick={() => {
+                onShowToast('Account registration & cloud login are disabled in Guest Mode');
+              }}
+              className="w-full py-3 px-4 rounded-full font-bold text-[13px] transition-all cursor-not-allowed opacity-50 border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center gap-2"
+            >
+              <Lock className="h-3.5 w-3.5" />
+              <span>Verify your email</span>
+            </button>
+          </form>
         </div>
       </div>
     </div>

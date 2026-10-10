@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <!-- Outer Shield Container (Ink Navy #1A2138 / #1F2A44) with precise bezier curves matching uploaded image -->
+  <path
+    d="M250 26 C348 58 384 88 384 174 C384 282 304 362 250 392 C196 362 116 282 116 174 C116 88 152 58 250 26 Z"
+    fill="#1B233C"
+  />
+  <!-- Inner White Roof Chevron -->
+  <path
+    d="M172 200 L240 132 C245.5 126.5 254.5 126.5 260 132 L328 200"
+    stroke="#FFFFFF"
+    stroke-width="26"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Inner White Appliance Squircle -->
+  <rect
+    x="208"
+    y="220"
+    width="84"
+    height="72"
+    rx="22"
+    fill="#FFFFFF"
+  />
+
+  <!-- coverly wordmark lowercase bold -->
+  <text
+    x="250"
+    y="466"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif"
+    font-size="70"
+    font-weight="800"
+    letter-spacing="-1.5px"
+    class="brand-text"
+    fill="#1B233C"
+  >coverly</text>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .brand-text { fill: #FFFFFF; }
+    }
+  </style>
+</svg>

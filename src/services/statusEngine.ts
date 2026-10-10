@@ -43,9 +43,11 @@ export function calculateApplianceStatus(appliance: Appliance): ApplianceStatus 
       ? addMonths(baseServiceDate, appliance.si)
       : null;
 
+  // 1. Incomplete: Date or warranty missing
   if (!appliance.pd) {
     return {
       kind: 'gray',
+      statusType: 'Incomplete',
       headline: 'Add purchase date to track warranty →',
       pillText: 'Incomplete',
       expiryDate,
@@ -57,6 +59,7 @@ export function calculateApplianceStatus(appliance: Appliance): ApplianceStatus 
   if (!appliance.w) {
     return {
       kind: 'gray',
+      statusType: 'Incomplete',
       headline: 'Add warranty period →',
       pillText: 'Incomplete',
       expiryDate,
@@ -65,20 +68,16 @@ export function calculateApplianceStatus(appliance: Appliance): ApplianceStatus 
     };
   }
 
-  if (expiryDate && expiryDate < now) {
-    return {
-      kind: 'red',
-      headline: 'Warranty expired',
-      pillText: 'Expired',
-      expiryDate,
-      nextServiceDate,
-    };
-  }
+  // Helper checks
+  const isServiceOverdue = Boolean(nextServiceDate && nextServiceDate < now);
+  const isWarrantyExpired = Boolean(expiryDate && expiryDate < now);
 
-  if (nextServiceDate && nextServiceDate < now) {
+  // 2. Overdue: Service date has passed
+  if (isServiceOverdue && nextServiceDate) {
     const overdueDays = -getDaysDiff(nextServiceDate);
     return {
       kind: 'red',
+      statusType: 'Overdue',
       headline: `Service overdue by ${formatSpan(overdueDays)}`,
       pillText: 'Overdue',
       expiryDate,
@@ -86,36 +85,53 @@ export function calculateApplianceStatus(appliance: Appliance): ApplianceStatus 
     };
   }
 
-  if (expiryDate) {
-    const daysLeft = getDaysDiff(expiryDate);
-    if (daysLeft <= 30) {
-      return {
-        kind: 'yellow',
-        headline: `Warranty ends in ${daysLeft} days`,
-        pillText: `${daysLeft} days`,
-        expiryDate,
-        nextServiceDate,
-      };
+  // 3. Due soon: Warranty ends or service is due within 30 days
+  const warrantyDaysLeft = expiryDate ? getDaysDiff(expiryDate) : null;
+  const serviceDaysLeft = nextServiceDate ? getDaysDiff(nextServiceDate) : null;
+
+  const isWarrantyDueSoon =
+    warrantyDaysLeft !== null && warrantyDaysLeft >= 0 && warrantyDaysLeft <= 30;
+  const isServiceDueSoon =
+    serviceDaysLeft !== null && serviceDaysLeft >= 0 && serviceDaysLeft <= 30;
+
+  if (isWarrantyDueSoon || isServiceDueSoon) {
+    let headline = 'Maintenance due soon';
+    if (isWarrantyDueSoon && isServiceDueSoon) {
+      headline = `Warranty (${warrantyDaysLeft}d) & Service (${serviceDaysLeft}d) due soon`;
+    } else if (isWarrantyDueSoon) {
+      headline = `Warranty ends in ${warrantyDaysLeft} days`;
+    } else if (isServiceDueSoon) {
+      headline = `Service due in ${serviceDaysLeft} days`;
     }
+
+    return {
+      kind: 'yellow',
+      statusType: 'Due soon',
+      headline,
+      pillText: 'Due soon',
+      expiryDate,
+      nextServiceDate,
+    };
   }
 
-  if (nextServiceDate) {
-    const daysLeft = getDaysDiff(nextServiceDate);
-    if (daysLeft <= 7) {
-      return {
-        kind: 'yellow',
-        headline: `Service due in ${daysLeft} days`,
-        pillText: `${daysLeft} days`,
-        expiryDate,
-        nextServiceDate,
-      };
-    }
+  // 4. Expired: Warranty has ended and nothing is overdue
+  if (isWarrantyExpired && !isServiceOverdue) {
+    return {
+      kind: 'red',
+      statusType: 'Expired',
+      headline: 'Warranty expired',
+      pillText: 'Expired',
+      expiryDate,
+      nextServiceDate,
+    };
   }
 
+  // 5. All good: Everything else
   return {
     kind: 'green',
-    headline: expiryDate ? `Warranty till ${formatDate(expiryDate)}` : 'Active',
-    pillText: 'Valid',
+    statusType: 'All good',
+    headline: expiryDate ? `Warranty till ${formatDate(expiryDate)}` : 'All good',
+    pillText: 'All good',
     expiryDate,
     nextServiceDate,
   };

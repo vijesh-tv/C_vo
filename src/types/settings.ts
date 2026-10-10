@@ -1,3 +1,5 @@
+import { ApplianceCategoryKey, SystemStatusType } from './appliance';
+
 export type ThemeMode = 'system' | 'light' | 'dark';
 
 export interface UserSettings {
@@ -14,18 +16,22 @@ export interface UserSettings {
   theme: ThemeMode; // Visual theme
 }
 
-export type ActivePage = 'home' | 'form' | 'detail' | 'profile' | 'sub' | 'notifications';
+export type ActivePage = 'home' | 'form' | 'detail' | 'profile' | 'sub' | 'notifications' | 'login';
 export type SubPageKey = 'rem' | 'cal' | 'app' | 'setup' | 'help';
 
 export interface AppNotification {
   id: string;
   applianceId?: number;
+  applianceName?: string;
+  applianceCategory?: ApplianceCategoryKey;
+  statusType?: SystemStatusType;
   type: 'service_overdue' | 'service_due' | 'warranty_expiring' | 'warranty_expired' | 'incomplete' | 'system';
   title: string;
   description: string;
-  timeAgo: string;
+  timeAgo?: string;
   isRead: boolean;
   priority: 'urgent' | 'warning' | 'info';
   actionLabel?: string;
 }
+
 

@@ -1,5 +1,19 @@
 import React from 'react';
-import { ArrowLeft, Calendar, Check, ExternalLink, CheckCircle2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  Calendar,
+  Check,
+  ExternalLink,
+  CheckCircle2,
+  Moon,
+  Sun,
+  Laptop,
+  Bell,
+  Mail,
+  Clock,
+  UserPlus,
+  AlertCircle,
+} from 'lucide-react';
 import { SubPageKey, UserSettings, ThemeMode, AppNotification } from '../../types/settings';
 import { Appliance, ApplianceStatus } from '../../types/appliance';
 import { formatDate } from '../../services/statusEngine';
@@ -36,7 +50,7 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
     rem: 'Reminders',
     cal: 'Calendar sync',
     app: 'Appearance',
-    setup: 'Setup health',
+    setup: 'Complete setup',
     help: 'Help & feedback',
   };
 
@@ -59,119 +73,208 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
 
   // Reminders Sub-screen
   const renderReminders = () => (
-    <div className="space-y-4 px-5">
+    <div className="space-y-4 px-5 pt-1">
+      {/* Guest Mode Warning Card */}
       {settings.isGuest && onPromptGuest && (
         <div
-          className="rounded-2xl p-4 border"
+          className="rounded-[28px] p-5 bg-[#F6EAD0]/90 dark:bg-[#9A6417]/15 backdrop-blur-xl border border-[#9A6417]/25 dark:border-[#9A6417]/35 text-[#9A6417] dark:text-[#F3CA7E]"
           style={{
-            backgroundColor: 'var(--yb)',
-            borderColor: 'var(--y)',
+            boxShadow:
+              '0 14px 32px -4px rgba(35,28,20,0.06), inset 0 1px 1px 0 rgba(255, 255, 255, 0.7)',
           }}
         >
-          <b className="block text-[13px] font-bold" style={{ color: 'var(--yt)' }}>
-            ⚠️ Reminders Inactive for Guest Mode
-          </b>
-          <p className="mt-1 text-[11px] font-medium leading-relaxed" style={{ color: 'var(--yt)' }}>
-            Guest users cannot set reminders. To activate warranty expiration emails and maintenance alerts, please provide your name and email.
-          </p>
-          <button
-            type="button"
-            onClick={onPromptGuest}
-            className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-white shadow-sm cursor-pointer"
-            style={{ backgroundColor: 'var(--yt)' }}
-          >
-            Enter Name & Email to Activate →
-          </button>
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-slate-800/80 border border-[#DEDACF]/70 dark:border-white/10 text-[#9A6417] dark:text-[#F3CA7E] shadow-inner mt-0.5">
+              <AlertCircle className="h-5 w-5" strokeWidth={2} />
+            </div>
+            <div className="min-w-0 flex-1">
+              <b className="block text-[14px] font-bold leading-tight text-slate-900 dark:text-white">
+                Reminders inactive for Guest Mode
+              </b>
+              <p className="mt-1 text-[12px] font-medium leading-relaxed text-[#9A6417] dark:text-[#F3CA7E]/90">
+                To receive warranty expiry emails and service alerts, register your account or provide your name and email.
+              </p>
+              <button
+                type="button"
+                onClick={onPromptGuest}
+                className="mt-3.5 inline-flex cursor-pointer items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11.5px] font-bold text-white bg-[#1F2A44] dark:bg-white dark:text-[#1F2A44] transition-all active:scale-95 shadow-[0_4px_12px_rgba(31,42,68,0.2)]"
+              >
+                <span>Activate Reminders</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
         </div>
       )}
 
-      <div>
-        <label className="mb-2 block text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--t2)' }}>
-          Default schedule · days before
-        </label>
-        <div className="grid grid-cols-2 gap-3">
-          <InputField
-            label="Warranty ends"
-            type="number"
-            inputMode="numeric"
-            value={settings.w1}
-            onChange={(e) =>
-              onUpdateSettings((s) => ({ ...s, w1: Number(e.target.value) || 0 }))
-            }
-          />
-
-          <InputField
-            label="And again"
-            type="number"
-            inputMode="numeric"
-            value={settings.w2}
-            onChange={(e) =>
-              onUpdateSettings((s) => ({ ...s, w2: Number(e.target.value) || 0 }))
-            }
-          />
+      {/* Default Schedule Card */}
+      <div
+        className="rounded-[28px] p-5 space-y-4 bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/15"
+        style={{
+          boxShadow:
+            '0 18px 38px -6px rgba(35,28,20,0.08), 0 4px 14px rgba(35,28,20,0.03), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 2px 0 rgba(255, 255, 255, 0.3)',
+        }}
+      >
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-slate-800/80 border border-[#DEDACF]/70 dark:border-white/10 text-slate-800 dark:text-slate-200 shadow-inner">
+            <Clock className="h-5 w-5" strokeWidth={1.8} />
+          </div>
+          <div>
+            <b className="block text-[14px] font-bold text-slate-900 dark:text-white leading-tight">
+              Default Schedule
+            </b>
+            <span className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
+              Trigger reminders in advance (days)
+            </span>
+          </div>
         </div>
 
-        <div className="mt-3">
-          <InputField
-            label="Service due"
+        <div className="grid grid-cols-2 gap-3 pt-1">
+          <div className="space-y-1.5">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Warranty ends
+            </label>
+            <input
+              type="number"
+              inputMode="numeric"
+              value={settings.w1}
+              onChange={(e) =>
+                onUpdateSettings((s) => ({ ...s, w1: Number(e.target.value) || 0 }))
+              }
+              className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-white/20 bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              And again
+            </label>
+            <input
+              type="number"
+              inputMode="numeric"
+              value={settings.w2}
+              onChange={(e) =>
+                onUpdateSettings((s) => ({ ...s, w2: Number(e.target.value) || 0 }))
+              }
+              className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-white/20 bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-1.5 pt-1">
+          <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Service due (days before)
+          </label>
+          <input
             type="number"
             inputMode="numeric"
             value={settings.sr}
             onChange={(e) =>
               onUpdateSettings((s) => ({ ...s, sr: Number(e.target.value) || 0 }))
             }
-            helperText="New appliances start with this schedule."
+            className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-white/20 bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white"
           />
+          <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            New appliances will automatically begin tracking with this lead time.
+          </p>
         </div>
       </div>
 
-      <div>
-        <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--t2)' }}>
-          Send to
-        </label>
-        <input
-          disabled
-          value={settings.userEmail}
-          className="h-[46px] w-full rounded-[10px] border px-3 text-[14px] font-medium opacity-60 focus:outline-none"
-          style={{
-            backgroundColor: 'var(--sf)',
-            borderColor: 'var(--bd)',
-            color: 'var(--ink)',
-          }}
-        />
-        <input
-          placeholder="Add a second person (optional)"
-          value={settings.rcp}
-          onChange={(e) =>
-            onUpdateSettings((s) => ({ ...s, rcp: e.target.value }))
-          }
-          className="mt-2.5 h-[46px] w-full rounded-[10px] border px-3 text-[14px] font-medium focus:outline-none"
-          style={{
-            backgroundColor: 'var(--sf)',
-            borderColor: 'var(--bd)',
-            color: 'var(--ink)',
-          }}
-        />
-      </div>
-
+      {/* Notification Recipients Card */}
       <div
-        className="flex items-center justify-between rounded-2xl p-4"
+        className="rounded-[28px] p-5 space-y-3.5 bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/15"
         style={{
-          backgroundColor: 'var(--sf)',
-          boxShadow: 'var(--sh)',
+          boxShadow:
+            '0 18px 38px -6px rgba(35,28,20,0.08), 0 4px 14px rgba(35,28,20,0.03), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 2px 0 rgba(255, 255, 255, 0.3)',
         }}
       >
-        <div>
-          <b className="block text-[13px] font-semibold" style={{ color: 'var(--ink)' }}>
-            Quiet hours
-          </b>
-          <span className="text-[11px] font-medium" style={{ color: 'var(--t2)' }}>
-            No emails 10 PM – 7 AM
-          </span>
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-slate-800/80 border border-[#DEDACF]/70 dark:border-white/10 text-slate-800 dark:text-slate-200 shadow-inner">
+            <Mail className="h-5 w-5" strokeWidth={1.8} />
+          </div>
+          <div>
+            <b className="block text-[14px] font-bold text-slate-900 dark:text-white leading-tight">
+              Send Alerts To
+            </b>
+            <span className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
+              Email addresses for reminders
+            </span>
+          </div>
         </div>
-        {renderSwitch(settings.quiet, () =>
-          onUpdateSettings((s) => ({ ...s, quiet: !s.quiet }))
-        )}
+
+        <div className="space-y-2 pt-1">
+          <div className="space-y-1">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Primary recipient
+            </label>
+            <input
+              disabled
+              value={settings.userEmail}
+              className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium opacity-60 cursor-not-allowed bg-slate-100 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300"
+            />
+          </div>
+
+          <div className="space-y-1">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Additional recipient (optional)
+            </label>
+            <input
+              placeholder="e.g. partner@example.com"
+              value={settings.rcp}
+              onChange={(e) =>
+                onUpdateSettings((s) => ({ ...s, rcp: e.target.value }))
+              }
+              className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-white/20 bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder:text-slate-400"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Quiet Hours Card */}
+      <div
+        className="rounded-[28px] p-5 flex items-center justify-between gap-3 bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/15"
+        style={{
+          boxShadow:
+            '0 18px 38px -6px rgba(35,28,20,0.08), 0 4px 14px rgba(35,28,20,0.03), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 2px 0 rgba(255, 255, 255, 0.3)',
+        }}
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-slate-800/80 border border-[#DEDACF]/70 dark:border-white/10 text-slate-800 dark:text-slate-200 shadow-inner">
+            <Moon className="h-5 w-5" strokeWidth={1.8} />
+          </div>
+          <div className="min-w-0">
+            <b className="block text-[14px] font-bold text-slate-900 dark:text-white leading-tight">
+              Quiet hours
+            </b>
+            <span className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
+              Hold alerts between 10 PM and 7 AM
+            </span>
+          </div>
+        </div>
+
+        {/* Tactile Toggle Switch */}
+        <button
+          type="button"
+          role="switch"
+          aria-checked={settings.quiet}
+          aria-label="Toggle quiet hours"
+          onClick={() => {
+            const next = !settings.quiet;
+            onUpdateSettings((s) => ({ ...s, quiet: next }));
+            onShowToast(next ? 'Quiet hours activated (10 PM – 7 AM)' : 'Quiet hours disabled');
+          }}
+          className={`relative inline-flex h-6.5 w-11 flex-none cursor-pointer rounded-full p-0.5 transition-colors duration-200 ease-in-out focus:outline-none ${
+            settings.quiet
+              ? 'bg-[#1F2A44] dark:bg-white'
+              : 'bg-slate-300 dark:bg-slate-700'
+          }`}
+        >
+          <span
+            className={`pointer-events-none inline-block h-5.5 w-5.5 rounded-full bg-white dark:bg-slate-900 shadow-sm transition-transform duration-200 ease-in-out ${
+              settings.quiet ? 'translate-x-4.5 dark:bg-[#1F2A44]' : 'translate-x-0'
+            }`}
+          />
+        </button>
       </div>
     </div>
   );
@@ -265,50 +368,84 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
 
   // Appearance Sub-screen
   const renderAppearance = () => {
-    const modes: [ThemeMode, string][] = [
-      ['system', 'System'],
-      ['light', 'Light'],
-      ['dark', 'Dark'],
+    const steps: { mode: ThemeMode; label: string; icon: React.ReactNode }[] = [
+      {
+        mode: 'dark',
+        label: 'DARK',
+        icon: <Moon className="h-4 w-4" strokeWidth={2.2} />,
+      },
+      {
+        mode: 'system',
+        label: 'SYSTEM',
+        icon: <Laptop className="h-4 w-4" strokeWidth={2.2} />,
+      },
+      {
+        mode: 'light',
+        label: 'LIGHT',
+        icon: <Sun className="h-4 w-4" strokeWidth={2.2} />,
+      },
     ];
 
     return (
-      <div className="space-y-4 px-5">
-        <div>
-          <label className="mb-2 block text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--t2)' }}>
-            Theme
-          </label>
-          <div
-            className="flex rounded-[10px] p-1"
-            style={{ backgroundColor: 'var(--nb)' }}
-          >
-            {modes.map(([mode, label]) => {
-              const active = settings.theme === mode;
+      <div className="space-y-6 px-5 pt-3">
+        {/* Toggle Container Card in Frosted Glass */}
+        <div
+          className="rounded-[28px] p-6 text-center bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/15"
+          style={{
+            boxShadow:
+              '0 18px 38px -6px rgba(35,28,20,0.08), 0 4px 14px rgba(35,28,20,0.03), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 2px 0 rgba(255, 255, 255, 0.3)',
+          }}
+        >
+          <div className="mb-4">
+            <b className="block text-[16px] font-bold text-slate-900 dark:text-white">
+              Interface Appearance
+            </b>
+            <p className="mt-1 text-[12px] font-normal text-slate-500 dark:text-slate-400">
+              Choose your preferred visual theme across devices
+            </p>
+          </div>
+
+          {/* 3-Step Pill Toggle matching user screenshot - only active item shows text */}
+          <div className="inline-flex items-center p-1 rounded-full bg-white/90 dark:bg-slate-800/90 border border-black/10 dark:border-white/15 shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
+            {steps.map((step) => {
+              const active = settings.theme === step.mode;
               return (
                 <button
-                  key={mode}
+                  key={step.mode}
                   type="button"
                   onClick={() => {
-                    onUpdateSettings((s) => ({ ...s, theme: mode }));
-                    onShowToast(`Theme set to ${label}`);
+                    onUpdateSettings((s) => ({ ...s, theme: step.mode }));
+                    onShowToast(`Appearance set to ${step.label.toLowerCase()}`);
                   }}
-                  className="flex-1 cursor-pointer rounded-lg py-2.5 text-center text-[12px] font-semibold transition-all"
-                  style={{
-                    backgroundColor: active ? 'var(--sf)' : 'transparent',
-                    color: active ? 'var(--ink)' : 'var(--t2)',
-                    boxShadow: active ? 'var(--sh)' : 'none',
-                  }}
+                  title={`${step.label} mode`}
+                  aria-label={`${step.label} mode`}
+                  className={`flex items-center justify-center transition-all duration-200 cursor-pointer select-none active:scale-95 ${
+                    active
+                      ? 'gap-2 px-4 py-2 rounded-full text-[12px] font-bold tracking-wider bg-[#141517] text-white dark:bg-white dark:text-slate-950 shadow-[0_4px_14px_rgba(0,0,0,0.2)]'
+                      : 'h-9 w-9 rounded-full text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  }`}
                 >
-                  {label}
+                  <span className={active ? 'text-white dark:text-slate-950' : 'text-slate-500 dark:text-slate-400'}>
+                    {step.icon}
+                  </span>
+                  {active && <span>{step.label}</span>}
                 </button>
               );
             })}
+          </div>
+
+          <div className="mt-5 text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
+            Currently active:{' '}
+            <b className="font-semibold text-slate-800 dark:text-slate-200 capitalize">
+              {settings.theme} mode
+            </b>
           </div>
         </div>
       </div>
     );
   };
 
-  // Setup Health Sub-screen
+  // Setup Health Sub-screen (Complete setup)
   const renderSetupHealth = () => {
     const incomplete = appliances.filter((a) => {
       const st = statuses.get(a.id);
@@ -316,7 +453,8 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
     });
 
     return (
-      <div className="space-y-3 px-5 pt-1">
+      <div className="space-y-4 px-5 pt-2">
+        {/* List of incomplete items or full completion card */}
         {incomplete.length > 0 ? (
           <div className="space-y-3">
             {incomplete.map((a) => {
@@ -331,10 +469,11 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
               const incompleteNotif: AppNotification = {
                 id: `setup-item-${a.id}`,
                 applianceId: a.id,
+                applianceName: a.n,
+                applianceCategory: a.c,
                 type: 'incomplete',
-                title: `Finish setup: ${a.n}`,
+                title: 'Finish setup',
                 description: missingText,
-                timeAgo: a.b || 'Appliance',
                 isRead: false,
                 priority: 'info',
                 actionLabel: 'Complete setup',
@@ -352,19 +491,19 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
           </div>
         ) : (
           <div
-            className="rounded-2xl p-8 text-center"
+            className="rounded-[28px] p-8 text-center bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/15"
             style={{
-              backgroundColor: 'var(--sf)',
-              boxShadow: 'var(--sh)',
+              boxShadow:
+                '0 18px 38px -6px rgba(35,28,20,0.08), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95)',
             }}
           >
-            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: 'var(--gb)', color: 'var(--gt)' }}>
-              <CheckCircle2 className="h-7 w-7" />
+            <div className="mx-auto mb-3.5 flex h-14 w-14 items-center justify-center rounded-[18px] bg-[#E7EFE4] dark:bg-emerald-950/40 text-[#4C7A5A] dark:text-emerald-400 border border-[#4C7A5A]/20">
+              <CheckCircle2 className="h-7 w-7" strokeWidth={2} />
             </div>
-            <b className="block text-base font-semibold" style={{ color: 'var(--ink)' }}>
+            <b className="block text-[16px] font-bold text-slate-900 dark:text-white">
               100% Configured! 🎉
             </b>
-            <p className="mt-1 text-xs" style={{ color: 'var(--t2)' }}>
+            <p className="mt-1 text-[12.5px] font-medium text-slate-500 dark:text-slate-400 max-w-xs mx-auto">
               Every appliance in your home has its warranty and service tracking fully active.
             </p>
           </div>
@@ -374,14 +513,20 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
   };
 
   return (
-    <div className="pb-32">
+    <div className="relative min-h-screen pb-32 bg-[#F4F3F0] dark:bg-slate-950 overflow-hidden">
+      {/* Ambient Lighting Blooms matching design system */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0">
+        <div className="absolute top-10 -right-20 w-80 h-80 rounded-full bg-gradient-to-br from-[#EAE8E2]/60 to-[#E1DED8]/30 blur-3xl dark:from-slate-800/15 dark:to-transparent" />
+        <div className="absolute top-96 -left-20 w-72 h-72 rounded-full bg-gradient-to-tr from-[#E6E4DE]/50 to-[#EAE9E4]/30 blur-3xl dark:from-slate-800/10 dark:to-slate-900/10" />
+      </div>
+
       {/* Top Header */}
       <ScreenHeader
         title={titles[subKey]}
         onBack={onBack}
       />
 
-      <div className="pt-2">
+      <div className="relative z-10 pt-2">
         {subKey === 'rem' && renderReminders()}
         {subKey === 'cal' && renderCalendar()}
         {subKey === 'app' && renderAppearance()}

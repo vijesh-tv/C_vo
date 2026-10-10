@@ -12,6 +12,7 @@ interface GuestPromptModalProps {
 export const GuestPromptModal: React.FC<GuestPromptModalProps> = ({
   isOpen,
   onClose,
+  onSaveProfile,
 }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -29,37 +30,41 @@ export const GuestPromptModal: React.FC<GuestPromptModalProps> = ({
         Guest users cannot set reminders. To receive warranty expiration alerts and periodic service notifications, verified email is required.
       </p>
 
-      <div className="mt-4 space-y-3.5">
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          const trimmedName = name.trim() || 'Vijesh';
+          const trimmedEmail = email.trim() || 'vijesh@example.com';
+          onSaveProfile(trimmedName, trimmedEmail);
+          onClose();
+        }}
+        className="mt-4 space-y-3.5"
+      >
         <InputField
           label="Your Name"
-          placeholder="e.g. Alex Johnson"
+          placeholder="e.g. Vijesh"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          disabled
         />
 
         <InputField
           label="Email Address"
           type="email"
-          placeholder="e.g. alex@example.com"
+          placeholder="e.g. vijesh@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          disabled
-          helperText="Email verification is locked for this demo preview."
+          helperText="Receive warranty expiration and service alerts."
         />
 
         <div className="pt-2">
           <button
-            type="button"
-            disabled
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border text-xs font-semibold opacity-60 cursor-not-allowed"
+            type="submit"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl text-xs font-bold text-white transition-all active:scale-[0.98] cursor-pointer shadow-sm hover:opacity-95"
             style={{
-              borderColor: 'var(--bd)',
-              backgroundColor: 'var(--nb)',
-              color: 'var(--t3)',
+              backgroundColor: 'var(--btn)',
             }}
           >
-            <span>Send Verification Link (Demo Locked)</span>
+            <span>Save Profile & Enable Alerts</span>
           </button>
 
           <button
@@ -71,7 +76,7 @@ export const GuestPromptModal: React.FC<GuestPromptModalProps> = ({
             Stay as Guest
           </button>
         </div>
-      </div>
+      </form>
     </ModalShell>
   );
 };

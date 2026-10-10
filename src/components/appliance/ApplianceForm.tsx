@@ -1,11 +1,9 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import { ArrowLeft, FileText, Camera, Sparkles, ChevronDown } from 'lucide-react';
+import React, { useState, useMemo } from 'react';
+import { ArrowLeft, FileText, Camera, Sparkles, ChevronDown, Check, ShieldAlert } from 'lucide-react';
 import { Appliance, ApplianceCategoryKey } from '../../types/appliance';
 import { CATEGORIES } from '../../constants/categories';
 import { getSmartSuggestion, getTodayOffsetString } from '../../services/statusEngine';
 import { AiExtractionSheet, ExtractedBillData } from './AiExtractionSheet';
-import { ScreenHeader } from '../common/ScreenHeader';
-import { InputField } from '../common/InputField';
 
 interface ApplianceFormProps {
   initialAppliance?: Appliance | null;
@@ -49,6 +47,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
   const [price, setPrice] = useState<number | ''>(initialAppliance?.p ?? '');
   const [store, setStore] = useState(initialAppliance?.s || '');
   const [serialNumber, setSerialNumber] = useState(initialAppliance?.sn || '');
+  const [notes, setNotes] = useState(initialAppliance?.notes || '');
   const [docs, setDocs] = useState<string[]>(initialAppliance?.docs || []);
 
   // UI state
@@ -183,6 +182,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
       p: price !== '' ? Number(price) : undefined,
       s: store.trim() || undefined,
       sn: serialNumber.trim() || undefined,
+      notes: notes.trim() || undefined,
       docs: docs,
       ls: initialAppliance?.ls,
       serviceHistory: initialAppliance?.serviceHistory,
@@ -196,72 +196,102 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
   };
 
   return (
-    <div className="pb-32">
-      {/* Top Header */}
-      <ScreenHeader
-        title={isEditing ? 'Edit details' : 'Add appliance'}
-        onBack={onCancel}
-      />
+    <div className="relative min-h-screen pb-32 bg-[#F4F3F0] dark:bg-slate-950 overflow-hidden">
+      {/* Ambient Lighting Blooms */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0">
+        <div className="absolute top-10 -right-20 w-80 h-80 rounded-full bg-gradient-to-br from-[#EAE8E2]/60 to-[#E1DED8]/30 blur-3xl dark:from-slate-800/15 dark:to-transparent" />
+        <div className="absolute top-96 -left-20 w-72 h-72 rounded-full bg-gradient-to-tr from-[#E6E4DE]/50 to-[#EAE9E4]/30 blur-3xl dark:from-slate-800/10 dark:to-slate-900/10" />
+      </div>
 
-      <form onSubmit={handleFormSubmit} className="space-y-4 px-5 pt-2">
-        {/* Name */}
-        <InputField
-          label="Appliance name"
-          required
-          placeholder="e.g. Living room AC"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
+      {/* Top Sticky Header */}
+      <header className="sticky top-0 z-20 flex items-center justify-between px-5 pt-5 pb-3 backdrop-blur-xl bg-[#F4F3F0]/80 dark:bg-slate-950/80 border-b border-black/5 dark:border-white/10 transition-colors">
+        <button
+          type="button"
+          onClick={onCancel}
+          aria-label="Back"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/70 dark:bg-slate-800/70 backdrop-blur-xl border border-white/85 dark:border-white/10 shadow-[0_4px_16px_rgba(35,28,20,0.06)] text-slate-800 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 transition-all active:scale-95 cursor-pointer"
+        >
+          <ArrowLeft className="h-5 w-5" strokeWidth={2} />
+        </button>
+
+        <h1 className="text-[17px] font-bold text-slate-900 dark:text-white truncate">
+          {isEditing ? 'Edit Appliance' : 'Add Appliance'}
+        </h1>
+
+        <div className="w-10" />
+      </header>
+
+      <form onSubmit={handleFormSubmit} className="relative z-10 space-y-4 px-5 pt-4">
+        {/* Core Details Glass Card */}
+        <div
+          className="rounded-[28px] p-5 space-y-4 bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/15"
           style={{
-            backgroundColor: aiFilledKeys.has('n') ? 'var(--acb)' : 'var(--sf)',
-            borderColor: aiFilledKeys.has('n') ? 'var(--ac)' : undefined,
+            boxShadow:
+              '0 18px 38px -6px rgba(35,28,20,0.08), 0 4px 14px rgba(35,28,20,0.03), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 2px 0 rgba(255, 255, 255, 0.3)',
           }}
-        />
-
-        {/* Category */}
-        <div className="space-y-1">
-          <label className="block text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--t2)' }}>
-            Category <span style={{ color: 'var(--r)' }}>*</span>
-          </label>
-
-          <div className="relative">
-            <select
+        >
+          {/* Appliance Name */}
+          <div className="space-y-1.5">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Appliance Name <span className="text-[#B3402D]">*</span>
+            </label>
+            <input
+              type="text"
               required
-              value={category}
-              onChange={(e) => setCategory(e.target.value as ApplianceCategoryKey)}
-              className="h-[46px] w-full appearance-none rounded-xl border px-3 pr-9 text-[14px] font-medium transition-colors focus:outline-none cursor-pointer"
-              style={{
-                backgroundColor: aiFilledKeys.has('c') ? 'var(--acb)' : 'var(--sf)',
-                borderColor: aiFilledKeys.has('c') ? 'var(--ac)' : 'var(--bd)',
-                color: category ? 'var(--ink)' : 'var(--t3)',
-              }}
-            >
-              <option value="" disabled>Select category...</option>
-              {Object.entries(CATEGORIES).map(([key, cat]) => (
-                <option key={key} value={key} style={{ color: 'var(--ink)', backgroundColor: 'var(--sf)' }}>
-                  {cat.name}
+              placeholder="e.g. Living room AC"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-white/20 bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder:text-slate-400"
+            />
+          </div>
+
+          {/* Category Dropdown */}
+          <div className="space-y-1.5">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Category <span className="text-[#B3402D]">*</span>
+            </label>
+
+            <div className="relative">
+              <select
+                required
+                value={category}
+                onChange={(e) => setCategory(e.target.value as ApplianceCategoryKey)}
+                className="h-[48px] w-full appearance-none rounded-[16px] border px-3.5 pr-10 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-white/20 cursor-pointer bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white"
+              >
+                <option value="" disabled className="text-slate-400">
+                  Select category...
                 </option>
-              ))}
-            </select>
-            <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--t3)' }}>
-              <ChevronDown className="h-4 w-4" />
+                {Object.entries(CATEGORIES).map(([key, cat]) => (
+                  <option key={key} value={key} className="text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900">
+                    {cat.name}
+                  </option>
+                ))}
+              </select>
+              <div className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                <ChevronDown className="h-4.5 w-4.5" />
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Capture Buttons */}
+        {/* Quick AI Capture Cards (Placed below core text fields) */}
         {!isEditing && (
-          <div className="grid grid-cols-2 gap-2.5 pt-1">
+          <div className="grid grid-cols-2 gap-3">
             <label
-              className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-[14px] border-[1.5px] border-dashed p-3.5 text-center transition-colors hover:opacity-90 active:scale-[0.98]"
+              className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-[22px] p-4 text-center bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-white/85 dark:border-white/15 transition-all hover:bg-white dark:hover:bg-slate-900 active:scale-[0.98]"
               style={{
-                backgroundColor: 'var(--sf)',
-                borderColor: 'var(--bd)',
-                color: 'var(--ink)',
+                boxShadow:
+                  '0 12px 28px -4px rgba(35, 28, 20, 0.06), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95)',
               }}
             >
-              <FileText className="h-5 w-5" style={{ color: 'var(--ac)' }} />
-              <span className="text-[12px] font-semibold leading-tight">
-                Upload/Take photo of Invoice
+              <div className="flex h-11 w-11 items-center justify-center rounded-[15px] bg-[#EAE7DF] dark:bg-slate-800/80 border border-[#DEDACF]/70 dark:border-white/10 text-slate-900 dark:text-slate-100 shadow-inner">
+                <FileText className="h-5 w-5 text-slate-800 dark:text-slate-200" strokeWidth={2} />
+              </div>
+              <span className="text-[12px] font-bold leading-tight text-slate-900 dark:text-white">
+                Upload Invoice
+              </span>
+              <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400 -mt-0.5">
+                Auto-fill details
               </span>
               <input
                 type="file"
@@ -277,111 +307,133 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
             <button
               type="button"
               onClick={() => handleSimulateAi('scan')}
-              className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-[14px] border-[1.5px] border-dashed p-3.5 text-center transition-colors hover:opacity-90 active:scale-[0.98]"
+              className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-[22px] p-4 text-center bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-white/85 dark:border-white/15 transition-all hover:bg-white dark:hover:bg-slate-900 active:scale-[0.98]"
               style={{
-                backgroundColor: 'var(--sf)',
-                borderColor: 'var(--bd)',
-                color: 'var(--ink)',
+                boxShadow:
+                  '0 12px 28px -4px rgba(35, 28, 20, 0.06), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95)',
               }}
             >
-              <Camera className="h-5 w-5" style={{ color: 'var(--ac)' }} />
-              <span className="text-[12px] font-semibold leading-tight">
-                Scan barcode
+              <div className="flex h-11 w-11 items-center justify-center rounded-[15px] bg-[#EAE7DF] dark:bg-slate-800/80 border border-[#DEDACF]/70 dark:border-white/10 text-slate-900 dark:text-slate-100 shadow-inner">
+                <Camera className="h-5 w-5 text-slate-800 dark:text-slate-200" strokeWidth={2} />
+              </div>
+              <span className="text-[12px] font-bold leading-tight text-slate-900 dark:text-white">
+                Scan Barcode
+              </span>
+              <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400 -mt-0.5">
+                Lookup model
               </span>
             </button>
           </div>
         )}
 
-        {/* Busy message indicator */}
+        {/* AI Busy message */}
         {busyMessage && (
-          <p className="flex items-center gap-1 text-[11px] font-medium animate-pulse" style={{ color: 'var(--ac)' }}>
-            <Sparkles className="h-3.5 w-3.5" />
-            {busyMessage}
-          </p>
+          <div className="flex items-center justify-center gap-2 p-3 rounded-[18px] bg-[#E4E8F0] dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-[12px] font-semibold animate-pulse border border-slate-300/80 dark:border-slate-700">
+            <Sparkles className="h-4 w-4 text-[#1F2A44] dark:text-white" />
+            <span>{busyMessage}</span>
+          </div>
         )}
 
-        {/* Toggle extra details accordion */}
-        <button
-          type="button"
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="cursor-pointer py-1 text-left text-[13px] font-semibold transition-colors"
-          style={{ color: 'var(--ac)' }}
-        >
-          {isExpanded ? '− Hide extra details' : '+ Add more details'}
-        </button>
+        {/* Toggle Extra Details Button */}
+        <div className="flex justify-center pt-1">
+          <button
+            type="button"
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="inline-flex cursor-pointer items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-semibold text-slate-700 dark:text-slate-300 bg-white/70 dark:bg-slate-800/70 border border-slate-300/80 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 transition-all active:scale-95"
+          >
+            <span>{isExpanded ? 'Hide details' : '+ Add more details'}</span>
+          </button>
+        </div>
 
-        {/* Expanded fields */}
+        {/* Extended Details Card */}
         {isExpanded && (
-          <div className="space-y-4 pt-1 animate-in fade-in duration-200">
+          <div
+            className="rounded-[28px] p-5 space-y-4 bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/15 animate-in fade-in duration-200"
+            style={{
+              boxShadow:
+                '0 18px 38px -6px rgba(35,28,20,0.08), 0 4px 14px rgba(35,28,20,0.03), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 2px 0 rgba(255, 255, 255, 0.3)',
+            }}
+          >
             {aiFilledKeys.size > 0 && (
-              <p className="text-[11px] font-medium" style={{ color: 'var(--ac)' }}>
-                Blue fields were filled by AI — check and edit.
-              </p>
+              <div className="flex items-center gap-1.5 text-[11.5px] font-semibold text-[#1F2A44] dark:text-slate-200 px-1">
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>Information extracted from document — verify below.</span>
+              </div>
             )}
 
             {/* Brand */}
-            <InputField
-              label="Brand"
-              placeholder="e.g. LG, Samsung"
-              value={brand}
-              onChange={(e) => setBrand(e.target.value)}
-              style={{
-                backgroundColor: aiFilledKeys.has('b') ? 'var(--acb)' : 'var(--sf)',
-                borderColor: aiFilledKeys.has('b') ? 'var(--ac)' : undefined,
-              }}
-            />
+            <div className="space-y-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Brand / Manufacturer
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. LG, Samsung, Daikin"
+                value={brand}
+                onChange={(e) => setBrand(e.target.value)}
+                className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-white/20 bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder:text-slate-400"
+              />
+            </div>
 
             {/* Purchase Date */}
-            <InputField
-              label="Purchase date"
-              type="date"
-              value={purchaseDate}
-              onChange={(e) => setPurchaseDate(e.target.value)}
-              style={{
-                backgroundColor: aiFilledKeys.has('pd') ? 'var(--acb)' : 'var(--sf)',
-                borderColor: aiFilledKeys.has('pd') ? 'var(--ac)' : undefined,
-              }}
-            />
+            <div className="space-y-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Purchase Date
+              </label>
+              <input
+                type="date"
+                value={purchaseDate}
+                onChange={(e) => setPurchaseDate(e.target.value)}
+                className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-white/20 bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white"
+              />
+            </div>
 
-            {/* Warranty & Service interval */}
-            <div>
+            {/* Warranty & Service Intervals */}
+            <div className="space-y-2">
               <div className="grid grid-cols-2 gap-3">
-                <InputField
-                  label="Warranty (months)"
-                  type="number"
-                  inputMode="numeric"
-                  placeholder="e.g. 24"
-                  value={warranty}
-                  onChange={(e) => setWarranty(e.target.value ? Number(e.target.value) : '')}
-                />
+                <div className="space-y-1.5">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Warranty (months)
+                  </label>
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    placeholder="e.g. 24"
+                    value={warranty}
+                    onChange={(e) => setWarranty(e.target.value ? Number(e.target.value) : '')}
+                    className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-white/20 bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder:text-slate-400"
+                  />
+                </div>
 
-                <InputField
-                  label="Service every (mo)"
-                  type="number"
-                  inputMode="numeric"
-                  placeholder="e.g. 12"
-                  value={serviceInterval}
-                  onChange={(e) => setServiceInterval(e.target.value ? Number(e.target.value) : '')}
-                />
+                <div className="space-y-1.5">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Service Interval (mo)
+                  </label>
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    placeholder="e.g. 12"
+                    value={serviceInterval}
+                    onChange={(e) => setServiceInterval(e.target.value ? Number(e.target.value) : '')}
+                    className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-white/20 bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder:text-slate-400"
+                  />
+                </div>
               </div>
 
-              {/* Dynamic suggestion chip */}
+              {/* Heuristic Suggestion Pill */}
               {smartSuggestion && (!warranty || !serviceInterval) && (
                 <button
                   type="button"
                   onClick={handleApplySuggestion}
-                  className="mt-2 flex w-full cursor-pointer items-center gap-1.5 rounded-lg p-2.5 text-left text-[11px] font-semibold transition-opacity hover:opacity-90 active:scale-[0.99]"
-                  style={{
-                    backgroundColor: 'var(--acb)',
-                    color: 'var(--ac)',
-                  }}
+                  className="mt-1 flex w-full cursor-pointer items-center gap-2 rounded-[16px] p-3 text-left text-[11.5px] font-semibold bg-[#E4E8F0] dark:bg-slate-800/80 border border-slate-300/80 dark:border-slate-700 text-slate-800 dark:text-slate-200 transition-all hover:bg-[#d8dde8] active:scale-[0.99]"
                 >
-                  <span>💡</span>
+                  <span className="flex-none">💡</span>
                   <span className="flex-1 truncate">
-                    {smartSuggestion.warrantyMonths > 0 ? `${smartSuggestion.warrantyMonths} mo warranty` : ''}
-                    {smartSuggestion.warrantyMonths > 0 && smartSuggestion.serviceMonths > 0 ? ' · ' : ''}
-                    {smartSuggestion.serviceMonths > 0 ? `service every ${smartSuggestion.serviceMonths} mo` : ''} —{' '}
-                    {smartSuggestion.source}. Use this
+                    {smartSuggestion.serviceMonths > 0
+                      ? `Usually service is every ${smartSuggestion.serviceMonths} months. Tap to apply`
+                      : smartSuggestion.warrantyMonths > 0
+                      ? `Usually warranty is ${smartSuggestion.warrantyMonths} months. Tap to apply`
+                      : 'Apply typical suggestion. Tap to apply'}
                   </span>
                 </button>
               )}
@@ -389,44 +441,72 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
 
             {/* Price & Store */}
             <div className="grid grid-cols-2 gap-3">
-              <InputField
-                label="Price (₹)"
-                type="number"
-                inputMode="numeric"
-                placeholder="e.g. 35000"
-                value={price}
-                onChange={(e) => setPrice(e.target.value ? Number(e.target.value) : '')}
-              />
+              <div className="space-y-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Price (₹)
+                </label>
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  placeholder="e.g. 35000"
+                  value={price}
+                  onChange={(e) => setPrice(e.target.value ? Number(e.target.value) : '')}
+                  className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-white/20 bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder:text-slate-400"
+                />
+              </div>
 
-              <InputField
-                label="Store"
-                placeholder="e.g. Croma"
-                value={store}
-                onChange={(e) => setStore(e.target.value)}
+              <div className="space-y-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Store / Vendor
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. Croma, Amazon"
+                  value={store}
+                  onChange={(e) => setStore(e.target.value)}
+                  className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-white/20 bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder:text-slate-400"
+                />
+              </div>
+            </div>
+
+            {/* Serial Number */}
+            <div className="space-y-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Serial Number / Model ID
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. SN-84920492"
+                value={serialNumber}
+                onChange={(e) => setSerialNumber(e.target.value)}
+                className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-white/20 bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder:text-slate-400"
               />
             </div>
 
-            {/* Serial / Model */}
-            <InputField
-              label="Serial number / Model"
-              placeholder="e.g. SN-84920492"
-              value={serialNumber}
-              onChange={(e) => setSerialNumber(e.target.value)}
-            />
+            {/* Notes */}
+            <div className="space-y-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Notes
+              </label>
+              <textarea
+                rows={2}
+                placeholder="e.g. Extended warranty coverage, technician contact, etc."
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                className="w-full rounded-[16px] border px-3.5 py-3 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-white/20 bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder:text-slate-400 resize-none"
+              />
+            </div>
           </div>
         )}
 
-        {/* Save button */}
-        <div className="pt-4">
+        {/* Primary Save Action Button */}
+        <div className="pt-2">
           <button
             type="submit"
             disabled={!isValid}
-            className="h-[50px] w-full cursor-pointer rounded-full font-semibold text-[15px] text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.98]"
-            style={{
-              backgroundColor: 'var(--btn)',
-            }}
+            className="flex h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-full font-bold text-[15px] text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.98] bg-[#1F2A44] dark:bg-white dark:text-[#1F2A44] shadow-[0_8px_20px_rgba(31,42,68,0.25)]"
           >
-            Save appliance
+            <span>{isEditing ? 'Save Changes' : 'Save Appliance'}</span>
           </button>
         </div>
       </form>

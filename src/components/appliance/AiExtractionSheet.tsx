@@ -178,10 +178,11 @@ export const AiExtractionSheet: React.FC<AiExtractionSheetProps> = ({
           >
             <span>💡</span>
             <span className="flex-1 truncate">
-              {smartSuggestion.warrantyMonths > 0 ? `${smartSuggestion.warrantyMonths} mo warranty` : ''}
-              {smartSuggestion.warrantyMonths > 0 && smartSuggestion.serviceMonths > 0 ? ' · ' : ''}
-              {smartSuggestion.serviceMonths > 0 ? `service every ${smartSuggestion.serviceMonths} mo` : ''} —{' '}
-              {smartSuggestion.source}. Use this
+              {smartSuggestion.serviceMonths > 0
+                ? `Usually service is every ${smartSuggestion.serviceMonths} months. Tap to apply`
+                : smartSuggestion.warrantyMonths > 0
+                ? `Usually warranty is ${smartSuggestion.warrantyMonths} months. Tap to apply`
+                : 'Apply typical suggestion. Tap to apply'}
             </span>
           </button>
         )}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <!-- Outer Shield Container (Ink Navy #1A2138 / #1F2A44) -->
+  <path
+    d="M250 36 C364 74 402 108 402 208 C402 334 310 428 250 464 C190 428 98 334 98 208 C98 108 136 74 250 36 Z"
+    fill="#1B233C"
+  />
+  <!-- Inner White Roof Chevron -->
+  <path
+    d="M158 238 L238 158 C244.6 151.4 255.4 151.4 262 158 L342 238"
+    stroke="#FFFFFF"
+    stroke-width="32"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Inner White Appliance Squircle -->
+  <rect
+    x="200"
+    y="262"
+    width="100"
+    height="86"
+    rx="28"
+    fill="#FFFFFF"
+  />
+</svg>

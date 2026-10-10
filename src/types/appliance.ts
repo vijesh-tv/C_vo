@@ -36,14 +36,23 @@ export interface Appliance {
   s?: string; // Store / Vendor
   sn?: string; // Serial / Model number
   docs?: string[]; // Uploaded documents / invoices
+  notes?: string; // Additional notes
 }
 
 export type StatusKind = 'green' | 'yellow' | 'red' | 'gray';
 
+export type SystemStatusType =
+  | 'Overdue'
+  | 'Due soon'
+  | 'Expired'
+  | 'Incomplete'
+  | 'All good';
+
 export interface ApplianceStatus {
   kind: StatusKind;
+  statusType: SystemStatusType;
   headline: string;
-  pillText: string;
+  pillText: SystemStatusType;
   expiryDate: number | null; // epoch ms
   nextServiceDate: number | null; // epoch ms
   needsDetails?: boolean;

@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="100%" height="100%">
+  <defs>
+    <!-- Wall texture & background gradient -->
+    <linearGradient id="wallBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EBE6DC" />
+      <stop offset="45%" stop-color="#E2DCCE" />
+      <stop offset="100%" stop-color="#D5CBB9" />
+    </linearGradient>
+
+    <!-- Warm diagonal sunlight cast matching the photograph -->
+    <linearGradient id="sunbeam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#F7EEDF" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#E8DCBE" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Diagonal architectural shadow cast across the plaster wall -->
+    <linearGradient id="wallShadow" x1="0%" y1="0%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#9C8F7A" stop-opacity="0.32" />
+      <stop offset="60%" stop-color="#847663" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#736655" stop-opacity="0.05" />
+    </linearGradient>
+
+    <!-- Appliance cream gloss gradient -->
+    <linearGradient id="creamGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF8F3" />
+      <stop offset="50%" stop-color="#F2EDE2" />
+      <stop offset="100%" stop-color="#E5DEC9" />
+    </linearGradient>
+
+    <!-- Countertop surface -->
+    <linearGradient id="counter" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CBBFA9" />
+      <stop offset="15%" stop-color="#B8AB92" />
+      <stop offset="100%" stop-color="#9E9177" />
+    </linearGradient>
+
+    <!-- Stainless steel chrome accents -->
+    <linearGradient id="chrome" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E2E2E2" />
+      <stop offset="25%" stop-color="#FFFFFF" />
+      <stop offset="60%" stop-color="#B0B0B0" />
+      <stop offset="100%" stop-color="#D6D6D6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Base plaster wall -->
+  <rect width="900" height="1200" fill="url(#wallBg)" />
+
+  <!-- Architectural Wall Corner / Angled Perspective (Left light sage/warm grey wedge) -->
+  <polygon points="0,0 260,0 260,1200 0,1200" fill="#DDD8CB" opacity="0.8" />
+  <polygon points="0,0 260,0 260,1050 0,1050" fill="#D3CEBE" opacity="0.4" />
+
+  <!-- Diagonal Warm Sunlight triangle -->
+  <polygon points="260,0 900,0 900,800 260,180" fill="url(#sunbeam)" />
+
+  <!-- Palm frond botanical shadows casting from top right -->
+  <g fill="#5E5341" opacity="0.35">
+    <!-- Palm Stem -->
+    <path d="M920,-20 Q700,240 550,420 Q690,260 920,-10" fill="#6B5F4C" opacity="0.4" />
+    <!-- Palm Leaves / Fronds radiating down -->
+    <path d="M850,20 Q740,110 620,130 Q720,95 820,10 Z" />
+    <path d="M810,60 Q700,160 580,210 Q685,150 780,45 Z" />
+    <path d="M780,100 Q650,210 520,290 Q630,200 740,85 Z" />
+    <path d="M740,140 Q600,280 480,390 Q590,260 700,125 Z" />
+    <path d="M680,200 Q560,340 450,470 Q545,325 650,185 Z" />
+    <path d="M640,260 Q520,400 420,530 Q510,380 610,245 Z" />
+    <path d="M590,320 Q480,460 400,580 Q475,445 565,305 Z" />
+    <path d="M540,380 Q450,510 380,630 Q445,490 520,365 Z" />
+  </g>
+
+  <!-- Palm Leaves dried golden fronds on right side matching photograph -->
+  <g fill="#A88B57" opacity="0.65">
+    <path d="M900,180 Q800,320 730,480 Q780,340 890,200 Z" />
+    <path d="M910,240 Q820,380 750,530 Q800,400 900,260 Z" />
+    <path d="M920,320 Q840,460 780,600 Q830,480 910,340 Z" />
+    <path d="M930,400 Q860,530 810,660 Q850,550 920,420 Z" />
+  </g>
+
+  <!-- Stone Countertop Shelf Ledge -->
+  <rect x="0" y="1040" width="900" height="160" fill="url(#counter)" />
+  <rect x="0" y="1040" width="900" height="12" fill="#EAE5D9" opacity="0.7" />
+
+  <!-- ==============================================================
+       APPLIANCE 1: Retro Cream Kettle & Steamer Stand (Left)
+       ============================================================== -->
+  <!-- Base Toaster / Steamer Oven Unit -->
+  <g id="toasterBase">
+    <!-- Soft drop shadow -->
+    <rect x="68" y="810" width="314" height="235" rx="36" fill="#000000" opacity="0.14" />
+    <!-- Main Body in Gloss Cream -->
+    <rect x="70" y="805" width="310" height="235" rx="34" fill="url(#creamGloss)" stroke="#D8CDB6" stroke-width="2" />
+    <!-- Front Control Panel Plate in warm sand tint -->
+    <rect x="95" y="825" width="260" height="185" rx="24" fill="#E8DEC9" stroke="#D3C7AB" stroke-width="1.5" />
+    
+    <!-- Retro Logo & Badge -->
+    <text x="225" y="865" font-family="'Inter', sans-serif" font-size="14" font-weight="800" letter-spacing="3" fill="#8C7D64" text-anchor="middle">URHO</text>
+    <circle cx="225" cy="890" r="4" fill="#A89B84" />
+    
+    <!-- Retro Sliders & Dials -->
+    <!-- Center round dial knob -->
+    <circle cx="225" cy="948" r="24" fill="#3D372E" stroke="#5E5547" stroke-width="3" />
+    <circle cx="225" cy="948" r="16" fill="#2E2820" />
+    <line x1="225" y1="932" x2="225" y2="944" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+    
+    <!-- Left vertical switches -->
+    <g stroke="#91836C" stroke-width="2.5" stroke-linecap="round">
+      <line x1="135" y1="930" x2="135" y2="966" />
+      <circle cx="135" cy="940" r="4" fill="#473F32" stroke="none" />
+      <line x1="155" y1="930" x2="155" y2="966" />
+      <circle cx="155" cy="956" r="4" fill="#473F32" stroke="none" />
+      <line x1="175" y1="930" x2="175" y2="966" />
+      <circle cx="175" cy="936" r="4" fill="#473F32" stroke="none" />
+    </g>
+
+    <!-- Right vertical switches -->
+    <g stroke="#91836C" stroke-width="2.5" stroke-linecap="round">
+      <line x1="275" y1="930" x2="275" y2="966" />
+      <circle cx="275" cy="936" r="4" fill="#473F32" stroke="none" />
+      <line x1="295" y1="930" x2="295" y2="966" />
+      <circle cx="295" cy="956" r="4" fill="#473F32" stroke="none" />
+      <line x1="315" y1="930" x2="315" y2="966" />
+      <circle cx="315" cy="942" r="4" fill="#473F32" stroke="none" />
+    </g>
+
+    <!-- Chrome feet -->
+    <rect x="95" y="1038" width="16" height="10" rx="3" fill="#3A3328" />
+    <rect x="330" y="1038" width="16" height="10" rx="3" fill="#3A3328" />
+  </g>
+
+  <!-- Glass Kettle sitting on top -->
+  <g id="glassKettle">
+    <!-- Kettle Base Ring -->
+    <rect x="145" y="785" width="160" height="24" rx="10" fill="url(#chrome)" stroke="#9C907A" stroke-width="1.5" />
+    <!-- Glass Jug body with soft reflections -->
+    <path d="M165,785 L180,625 Q185,600 225,600 Q265,600 270,625 L285,785 Z" fill="#EAE6DC" opacity="0.75" stroke="#B8AD98" stroke-width="2" />
+    <path d="M190,775 L200,645 Q225,630 250,645 L260,775 Z" fill="#695D4A" opacity="0.3" />
+    <!-- Water liquid level line -->
+    <path d="M172,720 Q225,715 278,720" stroke="#FFFFFF" stroke-width="3" opacity="0.7" fill="none" />
+    <!-- Stainless Spout & Lid -->
+    <path d="M200,605 L225,580 L250,605 Z" fill="url(#chrome)" stroke="#7A6F5C" stroke-width="1.5" />
+    <ellipse cx="225" cy="605" rx="36" ry="10" fill="url(#chrome)" />
+    <!-- Cream Ergonomic Handle on left side -->
+    <path d="M175,630 C130,630 130,750 170,760" fill="none" stroke="url(#creamGloss)" stroke-width="16" stroke-linecap="round" />
+  </g>
+
+  <!-- ==============================================================
+       APPLIANCE 2: Modern Compact Steamer / Brewer (Center)
+       ============================================================== -->
+  <g id="centerBrewer">
+    <!-- Drop shadow -->
+    <rect x="428" y="875" width="224" height="170" rx="20" fill="#000000" opacity="0.14" />
+    <!-- Main white-cream cube body -->
+    <rect x="430" y="870" width="220" height="170" rx="18" fill="url(#creamGloss)" stroke="#D5C9B0" stroke-width="2" />
+    <!-- Chrome Vertical Water Gauge Strip -->
+    <rect x="445" y="890" width="24" height="125" rx="12" fill="#3D372E" />
+    <rect x="450" y="905" width="14" height="95" rx="7" fill="#6B807B" opacity="0.8" />
+    <line x1="450" y1="935" x2="464" y2="935" stroke="#FFFFFF" stroke-width="2" />
+    
+    <!-- Small Espresso Cup on tray -->
+    <rect x="525" y="990" width="40" height="50" rx="6" fill="#FAF8F3" stroke="#B8AC94" stroke-width="1.5" />
+    <rect x="525" y="990" width="40" height="10" rx="3" fill="#D3C3A4" />
+
+    <!-- Top Extraction Glass Cylinder with Wood Lid & Ground coffee -->
+    <ellipse cx="575" cy="868" rx="42" ry="10" fill="#EFECE3" stroke="#B5A992" stroke-width="1.5" />
+    <rect x="542" y="700" width="66" height="165" rx="8" fill="#FFFFFF" opacity="0.8" stroke="#B0A48E" stroke-width="2" />
+    <!-- Ground ingredients inside glass cylinder -->
+    <rect x="548" y="775" width="54" height="85" rx="4" fill="#A88B57" opacity="0.8" />
+    <!-- Natural Wood Lid with silicone seal -->
+    <rect x="538" y="688" width="74" height="18" rx="6" fill="#C2AB86" stroke="#8E7854" stroke-width="1.5" />
+  </g>
+
+  <!-- ==============================================================
+       APPLIANCE 3: Retro Cream Blender / Smoothie Maker (Right)
+       ============================================================== -->
+  <g id="creamBlender">
+    <!-- Blender Base Motor Unit -->
+    <rect x="710" y="945" width="130" height="100" rx="28" fill="url(#creamGloss)" stroke="#D5C9B0" stroke-width="2" />
+    <ellipse cx="775" cy="948" rx="60" ry="12" fill="url(#chrome)" stroke="#A3967F" stroke-width="1.5" />
+    
+    <!-- Knob Dial in center -->
+    <circle cx="775" cy="1005" r="15" fill="#3D372E" stroke="#5E5547" stroke-width="2.5" />
+    <line x1="775" y1="995" x2="775" y2="1003" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+    
+    <!-- Blender Jug Container in matching cream porcelain finish -->
+    <path d="M728,945 L738,760 Q740,735 775,735 Q810,735 812,760 L822,945 Z" fill="url(#creamGloss)" stroke="#D0C4AC" stroke-width="2" />
+    <!-- Chrome Trim Lip & Metal Lid -->
+    <ellipse cx="775" cy="735" rx="38" ry="8" fill="url(#chrome)" stroke="#8A7E68" stroke-width="1.5" />
+    <rect x="768" y="718" width="14" height="18" rx="4" fill="url(#chrome)" />
+    
+    <!-- Cream & Chrome Ergonomic Side Handle on Right -->
+    <path d="M816,770 C855,770 855,870 818,885" fill="none" stroke="url(#chrome)" stroke-width="14" stroke-linecap="round" />
+    
+    <!-- Subtle Brand Wordmark on jug -->
+    <text x="775" y="805" font-family="'Inter', sans-serif" font-size="9" font-weight="700" letter-spacing="1" fill="#9C8F7A" text-anchor="middle">MIXI</text>
+  </g>
+
+  <!-- Wooden accessory tray in foreground center -->
+  <g id="woodTray">
+    <polygon points="320,1050 560,1050 540,1085 300,1085" fill="#BA9F76" stroke="#8C734B" stroke-width="1.5" />
+    <polygon points="323,1053 555,1053 537,1080 305,1080" fill="#A88B57" />
+  </g>
+
+  <!-- Luminous Atmospheric Vignette & Soft Gradient Mesh -->
+  <rect width="900" height="1200" fill="url(#sunbeam)" opacity="0.15" pointer-events="none" />
+</svg>
