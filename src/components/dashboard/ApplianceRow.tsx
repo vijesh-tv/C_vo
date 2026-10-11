@@ -59,32 +59,32 @@ export const ApplianceRow: React.FC<ApplianceRowProps> = ({
         return {
           label: 'Overdue',
           className:
-            'bg-[#F7E0D9] dark:bg-[#B3402D]/20 text-[#B3402D] dark:text-[#EAA599] border border-[#B3402D]/25 dark:border-[#B3402D]/40',
+            'bg-[#F7E0D9] dark:bg-[rgba(255,125,115,.16)] text-[#B3402D] dark:text-[#FFA39B] border border-[#B3402D]/25 dark:border-transparent',
         };
       case 'Expired':
         return {
           label: 'Expired',
           className:
-            'bg-[#F7E0D9] dark:bg-[#B3402D]/20 text-[#B3402D] dark:text-[#EAA599] border border-[#B3402D]/25 dark:border-[#B3402D]/40',
+            'bg-[#F7E0D9] dark:bg-[rgba(255,125,115,.16)] text-[#B3402D] dark:text-[#FFA39B] border border-[#B3402D]/25 dark:border-transparent',
         };
       case 'Due soon':
         return {
           label: 'Due soon',
           className:
-            'bg-[#F6EAD0] dark:bg-[#9A6417]/20 text-[#9A6417] dark:text-[#F3CA7E] border border-[#9A6417]/25 dark:border-[#9A6417]/40',
+            'bg-[#F6EAD0] dark:bg-[rgba(245,194,107,.15)] text-[#9A6417] dark:text-[#F6C873] border border-[#9A6417]/25 dark:border-transparent',
         };
       case 'All good':
         return {
           label: 'All good',
           className:
-            'bg-[#E7EFE4] dark:bg-[#4C7A5A]/20 text-[#4C7A5A] dark:text-[#95C8A4] border border-[#4C7A5A]/25 dark:border-[#4C7A5A]/40',
+            'bg-[#E7EFE4] dark:bg-[rgba(120,214,160,.14)] text-[#4C7A5A] dark:text-[#86DBA8] border border-[#4C7A5A]/25 dark:border-transparent',
         };
       case 'Incomplete':
       default:
         return {
           label: 'Incomplete',
           className:
-            'bg-[#E4E8F0] dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300/80 dark:border-slate-700',
+            'bg-[#E4E8F0] dark:bg-[#252C47] text-slate-700 dark:text-[#C9D0E8] border border-slate-300/80 dark:border-transparent',
         };
     }
   };
@@ -95,23 +95,19 @@ export const ApplianceRow: React.FC<ApplianceRowProps> = ({
   return (
     <div
       onClick={onClick}
-      className="group relative flex items-center justify-between p-3.5 sm:p-4 rounded-[24px] bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/15 cursor-pointer transition-all hover:bg-white/85 dark:hover:bg-slate-900/85 active:scale-[0.99]"
-      style={{
-        boxShadow:
-          '0 12px 28px -4px rgba(35, 28, 20, 0.06), 0 2px 8px rgba(35, 28, 20, 0.02), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 2px 0 rgba(255, 255, 255, 0.2)',
-      }}
+      className="group relative flex items-center justify-between p-2.5 sm:p-3 rounded-[22px] bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] cursor-pointer transition-all hover:bg-white/85 dark:hover:bg-[#1C223A] active:scale-[0.99] shadow-none"
     >
-      {/* Left: Category Icon in Frosted Tan Squircle & Appliance Details */}
-      <div className="flex items-center gap-3.5 min-w-0">
-        <div className="flex h-11 w-11 flex-none items-center justify-center rounded-[16px] bg-[#EAE7DF] dark:bg-slate-800/80 border border-[#DEDACF]/70 dark:border-white/10 text-slate-900 dark:text-slate-100 shadow-inner">
-          <CategoryIcon category={appliance.c} className="h-5 w-5" strokeWidth={1.8} />
+      {/* Left: Category Icon in Squircle & Appliance Details */}
+      <div className="flex items-center gap-3 min-w-0">
+        <div className="flex h-[46px] w-[46px] sm:h-[48px] sm:w-[48px] flex-none items-center justify-center rounded-[16px] bg-[#EAE7DF] dark:bg-[#252C47] border border-[#DEDACF]/70 dark:border-transparent text-slate-900 dark:text-[#C9D0E8] shadow-inner">
+          <CategoryIcon category={appliance.c} className="h-5.5 w-5.5" strokeWidth={1.8} />
         </div>
 
         <div className="min-w-0">
-          <b className="block text-[14px] font-bold text-slate-900 dark:text-white leading-tight truncate">
+          <b className="block text-[15px] sm:text-[16px] font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight truncate">
             {getShortTitle(appliance)}
           </b>
-          <span className="block text-[11.5px] font-medium text-slate-500 dark:text-slate-400 leading-normal truncate mt-0.5">
+          <span className="block text-[13px] font-medium text-slate-500 dark:text-[#A6AFC8] leading-normal truncate mt-0.5">
             {appliance.b} {appliance.sn ? `· ${appliance.sn}` : ''}
           </span>
         </div>
@@ -120,11 +116,11 @@ export const ApplianceRow: React.FC<ApplianceRowProps> = ({
       {/* Right: Status Pill & Relative Expiry or Service Detail */}
       <div className="flex flex-col items-end gap-1 flex-none pl-3 text-right">
         <span
-          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide ${badge.className}`}
+          className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-tight ${badge.className}`}
         >
           {badge.label}
         </span>
-        <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+        <span className="text-[12px] sm:text-[13px] font-normal text-slate-500 dark:text-[#A6AFC8] tabular-nums">
           {detail}
         </span>
       </div>

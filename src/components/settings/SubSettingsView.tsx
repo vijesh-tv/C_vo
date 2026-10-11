@@ -77,27 +77,23 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
       {/* Guest Mode Warning Card */}
       {settings.isGuest && onPromptGuest && (
         <div
-          className="rounded-[28px] p-5 bg-[#F6EAD0]/90 dark:bg-[#9A6417]/15 backdrop-blur-xl border border-[#9A6417]/25 dark:border-[#9A6417]/35 text-[#9A6417] dark:text-[#F3CA7E]"
-          style={{
-            boxShadow:
-              '0 14px 32px -4px rgba(35,28,20,0.06), inset 0 1px 1px 0 rgba(255, 255, 255, 0.7)',
-          }}
+          className="rounded-[28px] p-5 bg-[#F6EAD0]/90 dark:bg-[rgba(245,194,107,.15)] backdrop-blur-xl border border-[#9A6417]/25 dark:border-[rgba(245,194,107,.25)] text-[#9A6417] dark:text-[#F6C873] shadow-none"
         >
           <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-slate-800/80 border border-[#DEDACF]/70 dark:border-white/10 text-[#9A6417] dark:text-[#F3CA7E] shadow-inner mt-0.5">
+            <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-[#252C47] border border-[#DEDACF]/70 dark:border-transparent text-[#9A6417] dark:text-[#F6C873] shadow-inner mt-0.5">
               <AlertCircle className="h-5 w-5" strokeWidth={2} />
             </div>
             <div className="min-w-0 flex-1">
-              <b className="block text-[14px] font-bold leading-tight text-slate-900 dark:text-white">
+              <b className="block text-[14px] font-bold leading-tight text-slate-900 dark:text-[#F0F3FA]">
                 Reminders inactive for Guest Mode
               </b>
-              <p className="mt-1 text-[12px] font-medium leading-relaxed text-[#9A6417] dark:text-[#F3CA7E]/90">
+              <p className="mt-1 text-[12px] font-medium leading-relaxed text-[#9A6417] dark:text-[#F6C873]/90">
                 To receive warranty expiry emails and service alerts, register your account or provide your name and email.
               </p>
               <button
                 type="button"
                 onClick={onPromptGuest}
-                className="mt-3.5 inline-flex cursor-pointer items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11.5px] font-bold text-white bg-[#1F2A44] dark:bg-white dark:text-[#1F2A44] transition-all active:scale-95 shadow-[0_4px_12px_rgba(31,42,68,0.2)]"
+                className="mt-3.5 inline-flex cursor-pointer items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11.5px] font-bold text-white bg-[#1F2A44] dark:bg-[#B4C2FF] dark:text-[#0D111E] transition-all active:scale-95 shadow-[0_4px_12px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_12px_rgba(180,194,255,0.2)]"
               >
                 <span>Activate Reminders</span>
                 <span>→</span>
@@ -109,21 +105,17 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
 
       {/* Default Schedule Card */}
       <div
-        className="rounded-[28px] p-5 space-y-4 bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/15"
-        style={{
-          boxShadow:
-            '0 18px 38px -6px rgba(35,28,20,0.08), 0 4px 14px rgba(35,28,20,0.03), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 2px 0 rgba(255, 255, 255, 0.3)',
-        }}
+        className="rounded-[28px] p-5 space-y-4 bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] shadow-none"
       >
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-slate-800/80 border border-[#DEDACF]/70 dark:border-white/10 text-slate-800 dark:text-slate-200 shadow-inner">
+          <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-[#252C47] border border-[#DEDACF]/70 dark:border-transparent text-slate-800 dark:text-[#C9D0E8] shadow-inner">
             <Clock className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div>
-            <b className="block text-[14px] font-bold text-slate-900 dark:text-white leading-tight">
+            <b className="block text-[14px] font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
               Default Schedule
             </b>
-            <span className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
+            <span className="text-[11.5px] font-medium text-slate-500 dark:text-[#A6AFC8]">
               Trigger reminders in advance (days)
             </span>
           </div>
@@ -131,7 +123,7 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
 
         <div className="grid grid-cols-2 gap-3 pt-1">
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
               Warranty ends
             </label>
             <input
@@ -141,12 +133,12 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
               onChange={(e) =>
                 onUpdateSettings((s) => ({ ...s, w1: Number(e.target.value) || 0 }))
               }
-              className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-white/20 bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white"
+              className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
               And again
             </label>
             <input
@@ -156,13 +148,13 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
               onChange={(e) =>
                 onUpdateSettings((s) => ({ ...s, w2: Number(e.target.value) || 0 }))
               }
-              className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-white/20 bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white"
+              className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA]"
             />
           </div>
         </div>
 
         <div className="space-y-1.5 pt-1">
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
             Service due (days before)
           </label>
           <input
@@ -172,9 +164,9 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
             onChange={(e) =>
               onUpdateSettings((s) => ({ ...s, sr: Number(e.target.value) || 0 }))
             }
-            className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-white/20 bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white"
+            className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA]"
           />
-          <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+          <p className="text-[11px] font-medium text-slate-500 dark:text-[#A6AFC8]">
             New appliances will automatically begin tracking with this lead time.
           </p>
         </div>
@@ -182,21 +174,17 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
 
       {/* Notification Recipients Card */}
       <div
-        className="rounded-[28px] p-5 space-y-3.5 bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/15"
-        style={{
-          boxShadow:
-            '0 18px 38px -6px rgba(35,28,20,0.08), 0 4px 14px rgba(35,28,20,0.03), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 2px 0 rgba(255, 255, 255, 0.3)',
-        }}
+        className="rounded-[28px] p-5 space-y-3.5 bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] shadow-none"
       >
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-slate-800/80 border border-[#DEDACF]/70 dark:border-white/10 text-slate-800 dark:text-slate-200 shadow-inner">
+          <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-[#252C47] border border-[#DEDACF]/70 dark:border-transparent text-slate-800 dark:text-[#C9D0E8] shadow-inner">
             <Mail className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div>
-            <b className="block text-[14px] font-bold text-slate-900 dark:text-white leading-tight">
+            <b className="block text-[14px] font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
               Send Alerts To
             </b>
-            <span className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
+            <span className="text-[11.5px] font-medium text-slate-500 dark:text-[#A6AFC8]">
               Email addresses for reminders
             </span>
           </div>
@@ -204,18 +192,18 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
 
         <div className="space-y-2 pt-1">
           <div className="space-y-1">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
               Primary recipient
             </label>
             <input
               disabled
               value={settings.userEmail}
-              className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium opacity-60 cursor-not-allowed bg-slate-100 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300"
+              className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium opacity-60 cursor-not-allowed bg-slate-100 dark:bg-[#11162A]/60 border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#C9D0E8]"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
               Additional recipient (optional)
             </label>
             <input
@@ -224,7 +212,7 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
               onChange={(e) =>
                 onUpdateSettings((s) => ({ ...s, rcp: e.target.value }))
               }
-              className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-white/20 bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder:text-slate-400"
+              className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
             />
           </div>
         </div>
@@ -232,21 +220,17 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
 
       {/* Quiet Hours Card */}
       <div
-        className="rounded-[28px] p-5 flex items-center justify-between gap-3 bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/15"
-        style={{
-          boxShadow:
-            '0 18px 38px -6px rgba(35,28,20,0.08), 0 4px 14px rgba(35,28,20,0.03), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 2px 0 rgba(255, 255, 255, 0.3)',
-        }}
+        className="rounded-[28px] p-5 flex items-center justify-between gap-3 bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] shadow-none"
       >
         <div className="flex items-center gap-3 min-w-0">
-          <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-slate-800/80 border border-[#DEDACF]/70 dark:border-white/10 text-slate-800 dark:text-slate-200 shadow-inner">
+          <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-[#252C47] border border-[#DEDACF]/70 dark:border-transparent text-slate-800 dark:text-[#C9D0E8] shadow-inner">
             <Moon className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
-            <b className="block text-[14px] font-bold text-slate-900 dark:text-white leading-tight">
+            <b className="block text-[14px] font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
               Quiet hours
             </b>
-            <span className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
+            <span className="text-[11.5px] font-medium text-slate-500 dark:text-[#A6AFC8]">
               Hold alerts between 10 PM and 7 AM
             </span>
           </div>
@@ -265,13 +249,13 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
           }}
           className={`relative inline-flex h-6.5 w-11 flex-none cursor-pointer rounded-full p-0.5 transition-colors duration-200 ease-in-out focus:outline-none ${
             settings.quiet
-              ? 'bg-[#1F2A44] dark:bg-white'
-              : 'bg-slate-300 dark:bg-slate-700'
+              ? 'bg-[#1F2A44] dark:bg-[#B4C2FF]'
+              : 'bg-slate-300 dark:bg-[#252C47]'
           }`}
         >
           <span
-            className={`pointer-events-none inline-block h-5.5 w-5.5 rounded-full bg-white dark:bg-slate-900 shadow-sm transition-transform duration-200 ease-in-out ${
-              settings.quiet ? 'translate-x-4.5 dark:bg-[#1F2A44]' : 'translate-x-0'
+            className={`pointer-events-none inline-block h-5.5 w-5.5 rounded-full bg-white dark:bg-[#0D111E] shadow-sm transition-transform duration-200 ease-in-out ${
+              settings.quiet ? 'translate-x-4.5' : 'translate-x-0'
             }`}
           />
         </button>
@@ -390,23 +374,19 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
       <div className="space-y-6 px-5 pt-3">
         {/* Toggle Container Card in Frosted Glass */}
         <div
-          className="rounded-[28px] p-6 text-center bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/15"
-          style={{
-            boxShadow:
-              '0 18px 38px -6px rgba(35,28,20,0.08), 0 4px 14px rgba(35,28,20,0.03), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 2px 0 rgba(255, 255, 255, 0.3)',
-          }}
+          className="rounded-[28px] p-6 text-center bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] shadow-none"
         >
           <div className="mb-4">
-            <b className="block text-[16px] font-bold text-slate-900 dark:text-white">
+            <b className="block text-[16px] font-bold text-slate-900 dark:text-[#F0F3FA]">
               Interface Appearance
             </b>
-            <p className="mt-1 text-[12px] font-normal text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-[12px] font-normal text-slate-500 dark:text-[#A6AFC8]">
               Choose your preferred visual theme across devices
             </p>
           </div>
 
           {/* 3-Step Pill Toggle matching user screenshot - only active item shows text */}
-          <div className="inline-flex items-center p-1 rounded-full bg-white/90 dark:bg-slate-800/90 border border-black/10 dark:border-white/15 shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
+          <div className="inline-flex items-center p-1 rounded-full bg-white/90 dark:bg-[#11162A] border border-black/10 dark:border-white/[0.08] shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
             {steps.map((step) => {
               const active = settings.theme === step.mode;
               return (
@@ -421,11 +401,11 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
                   aria-label={`${step.label} mode`}
                   className={`flex items-center justify-center transition-all duration-200 cursor-pointer select-none active:scale-95 ${
                     active
-                      ? 'gap-2 px-4 py-2 rounded-full text-[12px] font-bold tracking-wider bg-[#141517] text-white dark:bg-white dark:text-slate-950 shadow-[0_4px_14px_rgba(0,0,0,0.2)]'
-                      : 'h-9 w-9 rounded-full text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                      ? 'gap-2 px-4 py-2 rounded-full text-[12px] font-bold tracking-wider bg-[#141517] text-white dark:bg-[#B4C2FF] dark:text-[#0D111E] shadow-[0_4px_14px_rgba(0,0,0,0.2)]'
+                      : 'h-9 w-9 rounded-full text-slate-500 hover:text-slate-900 dark:text-[#A6AFC8] dark:hover:text-[#F0F3FA]'
                   }`}
                 >
-                  <span className={active ? 'text-white dark:text-slate-950' : 'text-slate-500 dark:text-slate-400'}>
+                  <span className={active ? 'text-white dark:text-[#0D111E]' : 'text-slate-500 dark:text-[#A6AFC8]'}>
                     {step.icon}
                   </span>
                   {active && <span>{step.label}</span>}
@@ -434,9 +414,9 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
             })}
           </div>
 
-          <div className="mt-5 text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
+          <div className="mt-5 text-[11.5px] font-medium text-slate-500 dark:text-[#A6AFC8]">
             Currently active:{' '}
-            <b className="font-semibold text-slate-800 dark:text-slate-200 capitalize">
+            <b className="font-semibold text-slate-800 dark:text-[#F0F3FA] capitalize">
               {settings.theme} mode
             </b>
           </div>
@@ -491,19 +471,15 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
           </div>
         ) : (
           <div
-            className="rounded-[28px] p-8 text-center bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/15"
-            style={{
-              boxShadow:
-                '0 18px 38px -6px rgba(35,28,20,0.08), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95)',
-            }}
+            className="rounded-[28px] p-8 text-center bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] shadow-none"
           >
-            <div className="mx-auto mb-3.5 flex h-14 w-14 items-center justify-center rounded-[18px] bg-[#E7EFE4] dark:bg-emerald-950/40 text-[#4C7A5A] dark:text-emerald-400 border border-[#4C7A5A]/20">
+            <div className="mx-auto mb-3.5 flex h-14 w-14 items-center justify-center rounded-[18px] bg-[#E7EFE4] dark:bg-[rgba(120,214,160,.14)] text-[#4C7A5A] dark:text-[#86DBA8] border border-[#4C7A5A]/20 dark:border-transparent">
               <CheckCircle2 className="h-7 w-7" strokeWidth={2} />
             </div>
-            <b className="block text-[16px] font-bold text-slate-900 dark:text-white">
+            <b className="block text-[16px] font-bold text-slate-900 dark:text-[#F0F3FA]">
               100% Configured! 🎉
             </b>
-            <p className="mt-1 text-[12.5px] font-medium text-slate-500 dark:text-slate-400 max-w-xs mx-auto">
+            <p className="mt-1 text-[12.5px] font-medium text-slate-500 dark:text-[#A6AFC8] max-w-xs mx-auto">
               Every appliance in your home has its warranty and service tracking fully active.
             </p>
           </div>
@@ -513,11 +489,11 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
   };
 
   return (
-    <div className="relative min-h-screen pb-32 bg-[#F4F3F0] dark:bg-slate-950 overflow-hidden">
-      {/* Ambient Lighting Blooms matching design system */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0">
-        <div className="absolute top-10 -right-20 w-80 h-80 rounded-full bg-gradient-to-br from-[#EAE8E2]/60 to-[#E1DED8]/30 blur-3xl dark:from-slate-800/15 dark:to-transparent" />
-        <div className="absolute top-96 -left-20 w-72 h-72 rounded-full bg-gradient-to-tr from-[#E6E4DE]/50 to-[#EAE9E4]/30 blur-3xl dark:from-slate-800/10 dark:to-slate-900/10" />
+    <div className="relative min-h-screen pb-32 bg-[#F4F3F0] dark:bg-[#0D111E] overflow-hidden">
+      {/* Ambient Lighting Blooms matching design system (light mode only) */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0 dark:hidden">
+        <div className="absolute top-10 -right-20 w-80 h-80 rounded-full bg-gradient-to-br from-[#EAE8E2]/60 to-[#E1DED8]/30 blur-3xl" />
+        <div className="absolute top-96 -left-20 w-72 h-72 rounded-full bg-gradient-to-tr from-[#E6E4DE]/50 to-[#EAE9E4]/30 blur-3xl" />
       </div>
 
       {/* Top Header */}

@@ -18,7 +18,7 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
 }) => {
   return (
     <header
-      className={`sticky top-0 z-20 flex items-center justify-between px-5 pt-5 pb-3 backdrop-blur-xl bg-[#F4F3F0]/80 dark:bg-slate-950/80 border-b border-black/5 dark:border-white/10 transition-colors ${className}`}
+      className={`sticky top-0 z-20 flex items-center justify-between px-5 pt-5 pb-3 backdrop-blur-xl bg-[#F4F3F0]/80 dark:bg-[#0D111E]/90 border-b border-black/5 dark:border-white/[0.07] transition-colors ${className}`}
     >
       {/* Left button or spacer */}
       <div className="flex w-10 items-center justify-start">
@@ -26,7 +26,7 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
           <button
             onClick={onBack}
             aria-label="Back"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/70 dark:bg-slate-800/70 backdrop-blur-xl border border-white/85 dark:border-white/10 shadow-[0_4px_16px_rgba(35,28,20,0.06)] text-slate-800 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 transition-all active:scale-95 cursor-pointer"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/70 dark:bg-[#171C30] backdrop-blur-xl border border-white/85 dark:border-white/[0.08] shadow-[0_4px_16px_rgba(35,28,20,0.06)] dark:shadow-none text-slate-800 dark:text-[#F0F3FA] hover:bg-white dark:hover:bg-[#1C223A] transition-all active:scale-95 cursor-pointer"
           >
             <ArrowLeft className="h-5 w-5" strokeWidth={2} />
           </button>
@@ -37,11 +37,11 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
 
       {/* Center Title & Subtitle */}
       <div className="flex-1 text-center px-2 min-w-0">
-        <h1 className="text-[17px] font-bold text-slate-900 dark:text-white truncate">
+        <h1 className="text-[17px] font-bold text-slate-900 dark:text-[#F0F3FA] truncate">
           {title}
         </h1>
         {subtitle && (
-          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-tight truncate mt-0.5">
+          <div className="text-[11px] font-medium text-slate-500 dark:text-[#A6AFC8] leading-tight truncate mt-0.5">
             {subtitle}
           </div>
         )}

@@ -1,32 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 28 320 424" fill="none">
-  <!-- Outer Shield Container matching exact uploaded coverly-mark.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <!-- Outer Squircle with smooth continuous curvature, filled with #121316 -->
+  <!-- Inner cutout: upward sharp lightning point, downward sharp lightning point, with horizontal rightward gap to right border -->
+  <!-- Using fill-rule="evenodd" so cutout is completely transparent, adapting to any background -->
   <path
-    d="M250 28 C366 66 410 102 410 200 C410 326 312 418 250 452 C188 418 90 326 90 200 C90 102 134 66 250 28 Z"
-    class="shield-body"
-    fill="#1B233C"
+    d="M 64 26
+       C 100 26, 136 26, 156 38
+       C 176 50, 184 72, 184 100
+       C 184 128, 176 150, 156 162
+       C 136 174, 100 174, 64 174
+       C 28 174, 16 154, 16 100
+       C 16 46, 28 26, 64 26 Z
+       M 112 56
+       L 68 114
+       H 98
+       L 88 160
+       L 122 114
+       H 186
+       V 100
+       H 108
+       L 112 56 Z"
+    fill="currentColor"
+    fill-rule="evenodd"
   />
-  <!-- Inner White Roof Chevron -->
-  <path
-    d="M164 234 L242 156 C246.5 151.5 253.5 151.5 258 156 L336 234"
-    class="roof-chevron"
-    stroke="#FFFFFF"
-    stroke-width="32"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <!-- Inner White Appliance Foundation Squircle -->
-  <rect
-    x="199"
-    y="254"
-    width="102"
-    height="90"
-    rx="28"
-    class="appliance-box"
-    fill="#FFFFFF"
-  />
-  <style>
-    @media (prefers-color-scheme: dark) {
-      .shield-body { fill: #242E4C; }
-    }
-  </style>
 </svg>

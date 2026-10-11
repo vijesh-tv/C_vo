@@ -29,7 +29,7 @@ import { signOutUser } from './services/firebase';
 export default function App() {
   const [appliances, setAppliances] = useState<Appliance[]>(loadAppliances);
   const [settings, setSettings] = useState<UserSettings>(loadSettings);
-  const [activePage, setActivePage] = useState<ActivePage>('home');
+  const [activePage, setActivePage] = useState<ActivePage>('login');
   const [activeSubPage, setActiveSubPage] = useState<SubPageKey>('setup');
   const [previousPage, setPreviousPage] = useState<ActivePage>('home');
   const [selectedApplianceId, setSelectedApplianceId] = useState<number | null>(null);
@@ -247,7 +247,7 @@ export default function App() {
     setReadNotifIds(new Set());
     saveReadNotificationIds(new Set());
     showToast('Reset back to onboarding screen ✓');
-    setActivePage('home');
+    setActivePage('login');
   };
 
   const handleOnboardComplete = (name: string, email: string) => {

@@ -45,7 +45,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   onPromptGuest: _onPromptGuest,
   onShowToast: _onShowToast,
 }) => {
-  const [filter, setFilter] = useState<'all' | 'yellow' | 'red'>('all');
+  const [filter, setFilter] = useState<'all' | 'yellow' | 'red' | 'green'>('all');
 
   // Helper to get guaranteed status
   const getApplianceStatus = (a: Appliance): ApplianceStatus => {
@@ -58,42 +58,66 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
     return st && (st.kind === 'red' || st.kind === 'yellow');
   });
 
-  // Filtered list for "All appliances"
-  const displayedList = appliances.filter((a) => {
-    if (filter === 'all') return true;
-    const st = getApplianceStatus(a);
-    return st && st.kind === filter;
-  });
+  // Priority ranking: Red (overdue/expired) -> Incomplete (gray) -> Yellow (due soon) -> Green (all good)
+  const getStatusPriority = (st: ApplianceStatus): number => {
+    if (st.kind === 'red' || st.statusType === 'Overdue' || st.statusType === 'Expired') return 1;
+    if (st.kind === 'gray' || st.statusType === 'Incomplete' || st.needsDetails) return 2;
+    if (st.kind === 'yellow' || st.statusType === 'Due soon') return 3;
+    if (st.kind === 'green' || st.statusType === 'All good') return 4;
+    return 5;
+  };
+
+  // Filtered and sorted list for "All appliances"
+  const displayedList = appliances
+    .filter((a) => {
+      if (filter === 'all') return true;
+      const st = getApplianceStatus(a);
+      return st && st.kind === filter;
+    })
+    .sort((a, b) => {
+      const stA = getApplianceStatus(a);
+      const stB = getApplianceStatus(b);
+      const prioDiff = getStatusPriority(stA) - getStatusPriority(stB);
+      if (prioDiff !== 0) return prioDiff;
+      // Secondary sort: maintain ID order
+      return a.id - b.id;
+    });
 
   return (
-    <div className="relative pb-32 bg-[#F4F3F0] dark:bg-slate-950 min-h-screen overflow-hidden">
-      {/* 1. TOP BACKGROUND ARCHITECTURAL IMAGE (Modern kitchen with island and three stools - Puscas Adryan / Unsplash ilbLEHMhxMA) */}
-      <div className="absolute top-0 left-0 right-0 h-[380px] sm:h-[420px] overflow-hidden pointer-events-none select-none z-0">
+    <div
+      className="relative pb-32 bg-[#F4F3F0] dark:bg-[#0D111E] text-slate-900 dark:text-[#F0F3FA] min-h-screen overflow-hidden"
+      style={{
+        fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
+      }}
+    >
+      {/* 1. TOP BACKGROUND: Light mode uses hero image, Dark mode uses exact Warm Lamp Light radial gradient */}
+      <div className="absolute top-0 left-0 right-0 h-[380px] sm:h-[420px] overflow-hidden pointer-events-none select-none z-0 dark:hidden">
         <img
           src="/home-hero-bg.jpg"
-          alt="Modern kitchen with island and three stools"
+          alt="Soft peach and cream gradient background"
           className="h-full w-full object-cover object-center scale-[1.0] transition-transform"
         />
-
-        {/* Luminous Top Overlay to ensure high contrast for greeting & bell button */}
-        <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-white/10 to-[#F4F3F0] dark:from-slate-950/65 dark:via-slate-950/75 dark:to-slate-950" />
-
-        {/* Graceful Bottom Gradient Feather: merges the photograph directly into the screen's desaturated shade */}
-        <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#F4F3F0] via-[#F4F3F0]/90 to-transparent dark:from-slate-950 dark:via-slate-950/85" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-[#F4F3F0]" />
+        <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#F4F3F0] via-[#F4F3F0]/90 to-transparent" />
       </div>
 
-      {/* 2. AMBIENT SHADE & LIGHTING BLOOMS ACROSS THE ENTIRE SCREEN */}
-      {/* Subtle desaturated neutral-tint blooms providing soft glass refraction without heavy color cast */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0">
-        {/* Upper soft neutral-stone bloom */}
-        <div className="absolute top-44 -right-24 w-96 h-96 rounded-full bg-gradient-to-br from-[#EAE8E2]/50 to-[#E1DED8]/25 blur-3xl dark:from-slate-800/10 dark:to-transparent" />
-        {/* Mid-left gentle architectural bloom */}
-        <div className="absolute top-[480px] -left-24 w-80 h-80 rounded-full bg-gradient-to-tr from-[#E6E4DE]/40 to-[#EAE9E4]/30 blur-3xl dark:from-slate-800/15 dark:to-slate-900/10" />
-        {/* Lower soft ambient bloom */}
-        <div className="absolute top-[840px] -right-16 w-96 h-96 rounded-full bg-gradient-to-bl from-[#E8E6E0]/35 to-[#DFDDD6]/25 blur-3xl dark:from-slate-800/10 dark:to-transparent" />
+      {/* Dark mode exact Warm Lamp Light ambient background */}
+      <div
+        className="absolute inset-0 pointer-events-none select-none z-0 hidden dark:block"
+        style={{
+          background:
+            'radial-gradient(ellipse 480px 360px at 15% 0, rgba(227, 169, 63, 0.16), rgba(227, 169, 63, 0)), #0D111E',
+        }}
+      />
+
+      {/* 2. AMBIENT SHADE BLOOMS (Only in light mode) */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0 dark:hidden">
+        <div className="absolute top-44 -right-24 w-96 h-96 rounded-full bg-gradient-to-br from-[#EAE8E2]/50 to-[#E1DED8]/25 blur-3xl" />
+        <div className="absolute top-[480px] -left-24 w-80 h-80 rounded-full bg-gradient-to-tr from-[#E6E4DE]/40 to-[#EAE9E4]/30 blur-3xl" />
+        <div className="absolute top-[840px] -right-16 w-96 h-96 rounded-full bg-gradient-to-bl from-[#E8E6E0]/35 to-[#DFDDD6]/25 blur-3xl" />
       </div>
 
-      {/* 3. FOREGROUND CONTENT (Sitting on the architectural image and warm shade) */}
+      {/* 3. FOREGROUND CONTENT */}
       <div className="relative z-10">
         {/* Hero Section with Greeting & Stacked Liquid Glass Notification Card */}
         <HeroGlassSection
@@ -123,26 +147,22 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         {/* If no appliances exist yet, show clean welcoming liquid glass state */}
         {appliances.length === 0 ? (
           <div
-            className="mx-5 mb-5 rounded-[26px] p-8 text-center bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/10"
-            style={{
-              boxShadow:
-                '0 14px 34px -6px rgba(35,28,20,0.08), 0 4px 14px rgba(35,28,20,0.03), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 2px 0 rgba(255, 255, 255, 0.2)',
-            }}
+            className="mx-5 mb-5 rounded-[26px] p-8 text-center bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] shadow-none"
           >
-            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAE7DF] dark:bg-slate-800/80 border border-[#DEDACF]/70 dark:border-white/10 text-slate-700 dark:text-slate-300 shadow-inner">
+            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAE7DF] dark:bg-[#252C47] border border-[#DEDACF]/70 dark:border-transparent text-slate-700 dark:text-[#C9D0E8] shadow-inner">
               <ShieldCheck className="h-7 w-7" />
             </div>
-            <h2 className="text-[17px] font-bold text-slate-900 dark:text-white">
+            <h2 className="text-[17px] font-bold text-slate-900 dark:text-[#F0F3FA]">
               No appliances added yet
             </h2>
-            <p className="mt-1 text-[12px] font-medium leading-relaxed max-w-[280px] mx-auto text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-[12px] font-medium leading-relaxed max-w-[280px] mx-auto text-slate-500 dark:text-[#A6AFC8]">
               Add your appliances to track warranties, service countdowns, and invoices in one secure place.
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
               <button
                 type="button"
                 onClick={onAddAppliance}
-                className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-md transition-transform active:scale-95 cursor-pointer bg-[#1F2A44] dark:bg-white dark:text-[#1F2A44]"
+                className="inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-bold text-white shadow-md transition-transform active:scale-95 cursor-pointer bg-[#1F2A44] dark:bg-[#B4C2FF] dark:text-[#0D111E]"
               >
                 <Plus className="h-4 w-4" />
                 <span>Add appliance</span>
@@ -151,7 +171,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                 <button
                   type="button"
                   onClick={onRestoreDemoAppliances}
-                  className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold border transition-transform active:scale-95 cursor-pointer bg-white/80 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-white/85 shadow-xs"
+                  className="inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-bold border transition-transform active:scale-95 cursor-pointer bg-white/80 dark:bg-[#252C47] text-slate-800 dark:text-[#F0F3FA] border-white/85 dark:border-transparent shadow-xs"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                   <span>Load 5 Demo Appliances</span>
@@ -164,19 +184,22 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             {/* Active Filter notification pill if filtered */}
             {filter !== 'all' && (
               <div
-                className="mx-5 mb-4 flex items-center justify-between rounded-xl px-3.5 py-2 text-xs bg-white/75 dark:bg-slate-800/80 backdrop-blur-xl border border-white/85 dark:border-white/10 text-slate-800 dark:text-slate-200"
-                style={{
-                  boxShadow:
-                    '0 8px 20px -4px rgba(35,28,20,0.06), inset 0 1px 1px 0 rgba(255, 255, 255, 0.9)',
-                }}
+                className="mx-5 mb-4 flex items-center justify-between rounded-xl px-3.5 py-2 text-xs bg-white/75 dark:bg-[#171C30] backdrop-blur-xl border border-white/85 dark:border-white/[0.07] text-slate-800 dark:text-[#F0F3FA]"
               >
                 <span>
-                  Filtering by: <b>{filter === 'yellow' ? 'Expiring soon' : 'Overdue'}</b>
+                  Filtering by:{' '}
+                  <b>
+                    {filter === 'red'
+                      ? 'Overdue & Expired'
+                      : filter === 'yellow'
+                      ? 'Due soon'
+                      : 'All good'}
+                  </b>
                 </span>
                 <button
                   type="button"
                   onClick={() => setFilter('all')}
-                  className="font-semibold underline cursor-pointer text-slate-900 dark:text-white"
+                  className="font-semibold underline cursor-pointer text-[#4A6FA5] hover:text-[#1F2A44] dark:text-[#B4C2FF] dark:hover:text-white ml-2"
                 >
                   Clear filter
                 </button>
@@ -189,24 +212,30 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                 appliances={attentionList.slice(0, 2)}
                 statuses={statuses}
                 onSelectAppliance={onSelectAppliance}
+                onViewAll={() => setFilter('red')}
               />
             )}
 
             {/* All Appliances Section (Liquid Glass Rows) */}
             <section className="px-5 pb-6">
               <div className="mb-3.5 flex items-center justify-between">
-                <h2 className="text-[16px] font-bold tracking-tight text-slate-900 dark:text-white">
-                  All appliances
-                </h2>
-                {/* Add appliance primary action button with 'New' text and Plus icon */}
+                <div className="flex items-center gap-2">
+                  <h2 className="text-[16px] font-bold tracking-tight text-slate-900 dark:text-white">
+                    All appliances
+                  </h2>
+                  <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-[11px] font-bold tracking-tight bg-black/[0.06] dark:bg-white/10 text-slate-700 dark:text-slate-300 border border-black/5 dark:border-white/10 tabular-nums">
+                    {appliances.length}
+                  </span>
+                </div>
+                {/* Add appliance primary action button matching design reference */}
                 <button
                   type="button"
                   onClick={onAddAppliance}
                   aria-label="Add new appliance"
                   title="Add new appliance"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-bold tracking-wide bg-[#1F2A44] dark:bg-white text-white dark:text-[#1F2A44] shadow-[0_4px_12px_rgba(31,42,68,0.22)] dark:shadow-[0_4px_12px_rgba(255,255,255,0.15)] hover:opacity-95 transition-all active:scale-95 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-[40px] sm:h-[44px] px-4 rounded-full text-[14px] sm:text-[15px] font-bold tracking-tight bg-[#1F2A44] dark:bg-[#B4C2FF] text-white dark:text-[#0D111E] shadow-[0_4px_14px_rgba(31,42,68,0.22)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.25)] hover:opacity-95 transition-all active:scale-95 cursor-pointer border-0"
                 >
-                  <Plus className="h-4 w-4" strokeWidth={2.4} />
+                  <Plus className="h-4.5 w-4.5" strokeWidth={2.4} />
                   <span>New</span>
                 </button>
               </div>
@@ -224,11 +253,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   ))
                 ) : (
                   <div
-                    className="px-4 py-8 text-center text-[13px] rounded-[24px] bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/10 text-slate-500"
-                    style={{
-                      boxShadow:
-                        '0 12px 28px -4px rgba(35,28,20,0.06), inset 0 1px 1px 0 rgba(255, 255, 255, 0.9)',
-                    }}
+                    className="px-4 py-8 text-center text-[13px] rounded-[24px] bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] text-slate-500 dark:text-[#A6AFC8] shadow-none"
                   >
                     No appliances found for this filter.
                   </div>

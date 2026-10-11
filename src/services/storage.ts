@@ -91,7 +91,7 @@ export const INITIAL_SETTINGS: UserSettings = {
   rcp: '',
   quiet: true,
   cal: false,
-  theme: 'system',
+  theme: 'dark',
 };
 
 export function loadAppliances(): Appliance[] {
@@ -130,6 +130,7 @@ export function loadSettings(): UserSettings {
     const parsed = JSON.parse(raw);
     return {
       ...INITIAL_SETTINGS,
+      theme: 'dark',
       ...parsed,
       isOnboarded: true,
       isGuest: true,

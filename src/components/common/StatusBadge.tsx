@@ -17,14 +17,14 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
   const getBadgeClasses = () => {
     switch (kind) {
       case 'red':
-        return 'bg-[#F7E0D9] text-[#B3402D] border-[#B3402D]/25 dark:bg-[#2D1820] dark:text-[#EAA599] dark:border-[#EAA599]/30';
+        return 'bg-[#F7E0D9] text-[#B3402D] border-[#B3402D]/25 dark:bg-[rgba(255,125,115,.16)] dark:text-[#FFA39B] dark:border-transparent';
       case 'yellow':
-        return 'bg-[#F6EAD0] text-[#9A6417] border-[#9A6417]/25 dark:bg-[#2E2413] dark:text-[#F3CA7E] dark:border-[#F3CA7E]/30';
+        return 'bg-[#F6EAD0] text-[#9A6417] border-[#9A6417]/25 dark:bg-[rgba(245,194,107,.15)] dark:text-[#F6C873] dark:border-transparent';
       case 'green':
-        return 'bg-[#E7EFE4] text-[#4C7A5A] border-[#4C7A5A]/25 dark:bg-[#132B22] dark:text-[#86CBA2] dark:border-[#86CBA2]/30';
+        return 'bg-[#E7EFE4] text-[#4C7A5A] border-[#4C7A5A]/25 dark:bg-[rgba(120,214,160,.14)] dark:text-[#86DBA8] dark:border-transparent';
       case 'gray':
       default:
-        return 'bg-[#E4E8F0] text-[#334155] border-slate-300/80 dark:bg-[#1D253A] dark:text-[#9EABC0] dark:border-white/10';
+        return 'bg-[#E4E8F0] text-slate-700 border-slate-300/80 dark:bg-[#252C47] dark:text-[#C9D0E8] dark:border-transparent';
     }
   };
 

@@ -7,12 +7,14 @@ interface NeedsAttentionGridProps {
   appliances: Appliance[];
   statuses: Map<number, ApplianceStatus>;
   onSelectAppliance: (id: number) => void;
+  onViewAll?: () => void;
 }
 
 export const NeedsAttentionGrid: React.FC<NeedsAttentionGridProps> = ({
   appliances,
   statuses,
   onSelectAppliance,
+  onViewAll,
 }) => {
   if (appliances.length === 0) return null;
 
@@ -59,9 +61,18 @@ export const NeedsAttentionGrid: React.FC<NeedsAttentionGridProps> = ({
   return (
     <section className="px-5 pb-4">
       <div className="flex items-center justify-between mb-3">
-        <h2 className="text-[16px] font-bold tracking-tight text-slate-900 dark:text-white">
+        <h2 className="text-[18px] sm:text-[20px] font-extrabold tracking-tight text-slate-900 dark:text-[#F0F3FA]">
           Needs attention
         </h2>
+        {onViewAll && (
+          <button
+            type="button"
+            onClick={onViewAll}
+            className="text-[14px] font-semibold text-[#4A6FA5] hover:text-[#1F2A44] dark:text-[#B4C2FF] dark:hover:text-white transition-colors cursor-pointer"
+          >
+            View all
+          </button>
+        )}
       </div>
 
       <div className="grid grid-cols-2 gap-3">
@@ -75,27 +86,23 @@ export const NeedsAttentionGrid: React.FC<NeedsAttentionGridProps> = ({
             <div
               key={appliance.id}
               onClick={() => onSelectAppliance(appliance.id)}
-              className="group relative flex flex-col justify-between h-[126px] p-4 rounded-[24px] bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/15 cursor-pointer transition-all hover:bg-white/85 dark:hover:bg-slate-900/85 active:scale-[0.98]"
-              style={{
-                boxShadow:
-                  '0 14px 32px -4px rgba(35, 28, 20, 0.07), 0 2px 10px rgba(35, 28, 20, 0.03), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 2px 0 rgba(255, 255, 255, 0.2)',
-              }}
+              className="group relative flex flex-col justify-between h-[126px] p-3.5 sm:p-4 rounded-[22px] bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] cursor-pointer transition-all hover:bg-white/85 dark:hover:bg-[#1C223A] active:scale-[0.98] shadow-none"
             >
-              {/* Top Row: Category Icon in Frosted Tan Squircle & Status Pill */}
+              {/* Top Row: Category Icon in Squircle & Status Pill */}
               <div className="flex items-start justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-[13px] bg-[#EAE7DF] dark:bg-slate-800/80 border border-[#DEDACF]/70 dark:border-white/10 text-slate-900 dark:text-slate-100 shadow-inner">
+                <div className="flex h-[44px] w-[44px] items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-[#252C47] border border-[#DEDACF]/70 dark:border-transparent text-slate-900 dark:text-[#C9D0E8] shadow-inner">
                   <CategoryIcon
                     category={appliance.c}
-                    className="h-4.5 w-4.5"
+                    className="h-[22px] w-[22px]"
                     strokeWidth={1.8}
                   />
                 </div>
 
                 <span
-                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wide border ${
+                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-tight border ${
                     isOverdueOrExpired
-                      ? 'bg-[#F7E0D9] dark:bg-[#B3402D]/20 border-[#B3402D]/25 dark:border-[#B3402D]/40 text-[#B3402D] dark:text-[#EAA599]'
-                      : 'bg-[#F6EAD0] dark:bg-[#9A6417]/20 border-[#9A6417]/25 dark:border-[#9A6417]/40 text-[#9A6417] dark:text-[#F3CA7E]'
+                      ? 'bg-[#F7E0D9] dark:bg-[rgba(255,125,115,.16)] border-[#B3402D]/25 dark:border-transparent text-[#B3402D] dark:text-[#FFA39B]'
+                      : 'bg-[#F6EAD0] dark:bg-[rgba(245,194,107,.15)] border-[#9A6417]/25 dark:border-transparent text-[#9A6417] dark:text-[#F6C873]'
                   }`}
                 >
                   {pillText}
@@ -104,10 +111,10 @@ export const NeedsAttentionGrid: React.FC<NeedsAttentionGridProps> = ({
 
               {/* Bottom Content: Name & Subtitle */}
               <div>
-                <b className="block text-[13.5px] font-bold leading-snug text-slate-900 dark:text-white truncate">
+                <b className="block text-[15px] sm:text-[16px] font-bold leading-snug text-slate-900 dark:text-[#F0F3FA] truncate">
                   {getShortTitle(appliance)}
                 </b>
-                <span className="block text-[11px] font-normal text-slate-500 dark:text-slate-400 truncate mt-0.5 tabular-nums">
+                <span className="block text-[13px] font-normal text-slate-500 dark:text-[#A6AFC8] truncate mt-0.5 tabular-nums">
                   {subtitle}
                 </span>
               </div>

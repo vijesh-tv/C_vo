@@ -90,31 +90,27 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
     <div className="space-y-6 px-5 max-w-md mx-auto">
       {/* How to Use Section */}
       <section className="space-y-2.5">
-        <div className="px-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <div className="px-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
           <HelpCircle className="h-3.5 w-3.5" strokeWidth={2} />
           <span>How Coverly Works</span>
         </div>
 
         <div
-          className="rounded-[28px] overflow-hidden divide-y divide-black/5 dark:divide-white/10 bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/15"
-          style={{
-            boxShadow:
-              '0 18px 38px -6px rgba(35,28,20,0.08), 0 4px 14px rgba(35,28,20,0.03), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 2px 0 rgba(255, 255, 255, 0.3)',
-          }}
+          className="rounded-[28px] overflow-hidden divide-y divide-black/5 dark:divide-white/[0.07] bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] shadow-none"
         >
           {howToUseSteps.map((step, idx) => (
             <div
               key={idx}
-              className="flex items-start gap-3.5 p-4.5 transition-colors hover:bg-black/[0.015] dark:hover:bg-white/[0.015]"
+              className="flex items-start gap-3.5 p-4.5 transition-colors hover:bg-black/[0.015] dark:hover:bg-white/[0.02]"
             >
-              <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-slate-800/80 border border-[#DEDACF]/70 dark:border-white/10 shadow-inner mt-0.5">
+              <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-[#252C47] border border-[#DEDACF]/70 dark:border-transparent shadow-inner mt-0.5">
                 {step.icon}
               </div>
               <div className="min-w-0 flex-1">
-                <b className="block text-[14px] font-bold text-slate-900 dark:text-white leading-tight">
+                <b className="block text-[14px] font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
                   {step.title}
                 </b>
-                <p className="mt-1 text-[12px] font-medium text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="mt-1 text-[12px] font-medium text-slate-600 dark:text-[#A6AFC8] leading-relaxed">
                   {step.desc}
                 </p>
               </div>
@@ -125,17 +121,13 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
 
       {/* Frequently Asked Questions */}
       <section className="space-y-2.5">
-        <div className="px-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          <Sparkles className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" strokeWidth={2} />
+        <div className="px-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+          <Sparkles className="h-3.5 w-3.5 text-slate-500 dark:text-[#A6AFC8]" strokeWidth={2} />
           <span>Quick Answers</span>
         </div>
 
         <div
-          className="rounded-[28px] overflow-hidden divide-y divide-black/5 dark:divide-white/10 bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/15"
-          style={{
-            boxShadow:
-              '0 18px 38px -6px rgba(35,28,20,0.08), 0 4px 14px rgba(35,28,20,0.03), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95)',
-          }}
+          className="rounded-[28px] overflow-hidden divide-y divide-black/5 dark:divide-white/[0.07] bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] shadow-none"
         >
           {faqs.map((faq, idx) => {
             const isExpanded = expandedFaq === idx;
@@ -144,19 +136,19 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setExpandedFaq(isExpanded ? null : idx)}
-                  className="w-full flex items-center justify-between p-4.5 text-left cursor-pointer hover:bg-black/[0.015] dark:hover:bg-white/[0.015]"
+                  className="w-full flex items-center justify-between p-4.5 text-left cursor-pointer hover:bg-black/[0.015] dark:hover:bg-white/[0.02]"
                 >
-                  <span className="text-[13.5px] font-bold text-slate-900 dark:text-white pr-3">
+                  <span className="text-[13.5px] font-bold text-slate-900 dark:text-[#F0F3FA] pr-3">
                     {faq.q}
                   </span>
                   {isExpanded ? (
-                    <ChevronUp className="h-4 w-4 text-slate-400 flex-none" />
+                    <ChevronUp className="h-4 w-4 text-slate-400 dark:text-[#A6AFC8] flex-none" />
                   ) : (
-                    <ChevronDown className="h-4 w-4 text-slate-400 flex-none" />
+                    <ChevronDown className="h-4 w-4 text-slate-400 dark:text-[#A6AFC8] flex-none" />
                   )}
                 </button>
                 {isExpanded && (
-                  <div className="px-4.5 pb-4 pt-1 text-[12px] font-medium text-slate-600 dark:text-slate-400 leading-relaxed bg-[#F8F7F4]/60 dark:bg-slate-950/40">
+                  <div className="px-4.5 pb-4 pt-1 text-[12px] font-medium text-slate-600 dark:text-[#A6AFC8] leading-relaxed bg-[#F8F7F4]/60 dark:bg-[#11162A]">
                     {faq.a}
                   </div>
                 )}
@@ -174,27 +166,23 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
         </div>
 
         <div
-          className="rounded-[28px] p-5.5 bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl border border-white/85 dark:border-white/15"
-          style={{
-            boxShadow:
-              '0 18px 38px -6px rgba(35,28,20,0.08), 0 4px 14px rgba(35,28,20,0.03), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 2px 0 rgba(255, 255, 255, 0.3)',
-          }}
+          className="rounded-[28px] p-5.5 bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] shadow-none"
         >
           {isSubmitted ? (
             <div className="text-center py-6 px-2">
-              <div className="mx-auto mb-3 flex h-13 w-13 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/40 shadow-sm">
+              <div className="mx-auto mb-3 flex h-13 w-13 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-[rgba(120,214,160,.14)] dark:text-[#86DBA8] border border-emerald-200/80 dark:border-transparent shadow-sm">
                 <CheckCircle2 className="h-7 w-7" />
               </div>
-              <h3 className="text-[17px] font-extrabold text-slate-900 dark:text-white">
+              <h3 className="text-[17px] font-extrabold text-slate-900 dark:text-[#F0F3FA]">
                 Thank you, {settings.userName}!
               </h3>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-slate-600 dark:text-slate-400 font-medium">
-                Your feedback has been logged. Our engineering team reviews every note. If needed, we will follow up with you at <b className="text-slate-800 dark:text-slate-200">{settings.userEmail}</b>.
+              <p className="mt-2 text-[12.5px] leading-relaxed text-slate-600 dark:text-[#A6AFC8] font-medium">
+                Your feedback has been logged. Our engineering team reviews every note. If needed, we will follow up with you at <b className="text-slate-800 dark:text-[#F0F3FA]">{settings.userEmail}</b>.
               </p>
               <button
                 type="button"
                 onClick={() => setIsSubmitted(false)}
-                className="mt-5 inline-flex items-center justify-center px-5 py-2.5 rounded-full text-[13px] font-bold text-[#1F2A44] dark:text-white bg-[#EAE7DF] dark:bg-slate-800 border border-[#DEDACF] dark:border-white/10 hover:bg-[#E2DFD6] dark:hover:bg-slate-700 transition-colors cursor-pointer"
+                className="mt-5 inline-flex items-center justify-center px-5 py-2.5 rounded-full text-[13px] font-bold text-[#1F2A44] dark:text-[#0D111E] bg-[#EAE7DF] dark:bg-[#B4C2FF] border border-[#DEDACF] dark:border-transparent hover:bg-[#E2DFD6] dark:hover:bg-[#C2CEFF] transition-colors cursor-pointer"
               >
                 Send another message
               </button>
@@ -203,7 +191,7 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
             <form onSubmit={handleSubmitFeedback} className="space-y-4">
               {/* Category Pills */}
               <div>
-                <label className="mb-2 block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <label className="mb-2 block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
                   Feedback Category
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -221,8 +209,8 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
                         onClick={() => setFeedbackType(cat.key as typeof feedbackType)}
                         className={`rounded-[14px] py-2.5 px-3 text-left text-[12px] font-bold transition-all cursor-pointer border ${
                           isSelected
-                            ? 'bg-[#1F2A44] text-white border-[#1F2A44] dark:bg-white dark:text-slate-950 dark:border-white shadow-sm'
-                            : 'bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-slate-200/90 dark:border-slate-700/80 hover:bg-white dark:hover:bg-slate-800'
+                            ? 'bg-[#1F2A44] text-white border-[#1F2A44] dark:bg-[#B4C2FF] dark:text-[#0D111E] dark:border-[#B4C2FF] shadow-sm'
+                            : 'bg-white/80 dark:bg-[#11162A] text-slate-700 dark:text-[#C9D0E8] border-slate-200/90 dark:border-white/10 hover:bg-white dark:hover:bg-[#1C223A]'
                         }`}
                       >
                         {cat.label}
@@ -234,21 +222,21 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
 
               {/* User Email Readonly display */}
               <div className="space-y-1.5">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
                   Your Account Email
                 </label>
                 <input
                   type="email"
                   disabled
                   value={settings.userEmail}
-                  className="h-[46px] w-full rounded-[16px] border px-3.5 text-[13.5px] font-medium opacity-65 cursor-not-allowed bg-slate-100/90 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/70 text-slate-700 dark:text-slate-300"
+                  className="h-[46px] w-full rounded-[16px] border px-3.5 text-[13.5px] font-medium opacity-65 cursor-not-allowed bg-slate-100/90 dark:bg-[#11162A]/60 border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#C9D0E8]"
                 />
               </div>
 
               {/* Message Textarea */}
               <div className="space-y-1.5">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Message Details <span className="text-rose-500">*</span>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+                  Message Details <span className="text-[#FFA39B]">*</span>
                 </label>
                 <textarea
                   required
@@ -256,7 +244,7 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
                   placeholder="Share your thoughts, feature ideas, or any issues you encountered..."
                   value={feedbackText}
                   onChange={(e) => setFeedbackText(e.target.value)}
-                  className="w-full rounded-[16px] border p-3.5 text-[13.5px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-white/20 resize-none bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder:text-slate-400"
+                  className="w-full rounded-[16px] border p-3.5 text-[13.5px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 resize-none bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
                 />
               </div>
 
@@ -264,7 +252,7 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting || !feedbackText.trim()}
-                className="w-full py-3.5 px-4 rounded-full font-bold text-[14.5px] text-white bg-[#1F2A44] dark:bg-white dark:text-slate-950 hover:bg-[#182136] dark:hover:bg-slate-100 shadow-[0_10px_25px_-5px_rgba(31,42,68,0.25)] dark:shadow-[0_10px_25px_-5px_rgba(255,255,255,0.15)] transition-all active:scale-[0.98] disabled:opacity-40 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3.5 px-4 rounded-full font-bold text-[14.5px] text-white bg-[#1F2A44] dark:bg-[#B4C2FF] dark:text-[#0D111E] hover:bg-[#182136] dark:hover:bg-[#C2CEFF] shadow-[0_10px_25px_-5px_rgba(31,42,68,0.25)] dark:shadow-[0_10px_25px_-5px_rgba(180,194,255,0.2)] transition-all active:scale-[0.98] disabled:opacity-40 cursor-pointer flex items-center justify-center gap-2"
               >
                 <Send className="h-4 w-4" />
                 <span>{isSubmitting ? 'Sending...' : 'Submit feedback'}</span>
