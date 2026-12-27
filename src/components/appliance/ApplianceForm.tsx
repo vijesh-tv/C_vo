@@ -3,6 +3,7 @@ import { ArrowLeft, FileText, Camera, Sparkles, ChevronDown, Check, ShieldAlert,
 import { Appliance, ApplianceCategoryKey } from '../../types/appliance';
 import { CATEGORIES } from '../../constants/categories';
 import { describeSuggestion, getSmartSuggestion, getTodayOffsetString } from '../../services/statusEngine';
+import { toPositiveInt } from '../../utils/input';
 import { AiExtractionSheet, ExtractedBillData } from './AiExtractionSheet';
 
 interface ApplianceFormProps {
@@ -67,7 +68,23 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
     return getSmartSuggestion(brand, category, existingAppliances, initialAppliance?.id);
   }, [brand, category, existingAppliances, initialAppliance?.id]);
 
-  const isValid = name.trim().length > 0 && category !== '';
+  const isFutureDate = purchaseDate > getTodayOffsetString(0);
+
+  // When editing, Save also waits until something has changed
+  const hasChanges =
+    !initialAppliance ||
+    name.trim() !== initialAppliance.n ||
+    category !== initialAppliance.c ||
+    brand.trim() !== (initialAppliance.b || '') ||
+    purchaseDate !== (initialAppliance.pd || '') ||
+    warranty !== (initialAppliance.w ?? '') ||
+    serviceInterval !== (initialAppliance.si ?? '') ||
+    price !== (initialAppliance.p ?? '') ||
+    store.trim() !== (initialAppliance.s || '') ||
+    serialNumber.trim() !== (initialAppliance.sn || '') ||
+    notes.trim() !== (initialAppliance.notes || '');
+
+  const canSave = name.trim().length > 0 && category !== '' && !isFutureDate && hasChanges;
 
   const handleApplySuggestion = () => {
     if (smartSuggestion) {
@@ -86,9 +103,16 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
 
     setTimeout(() => {
       setBusyMessage(null);
-      const mockResult = SAMPLE_SCAN[type];
+      const sample = SAMPLE_SCAN[type];
+      // Anything already typed wins, so the sheet shows exactly what will be saved
       setAiSheetData({
-        ...mockResult,
+        n: name.trim() || sample.n,
+        c: category || sample.c,
+        b: brand.trim() || sample.b,
+        pd: purchaseDate || sample.pd,
+        p: price || sample.p,
+        s: store.trim() || sample.s,
+        sn: serialNumber.trim() || sample.sn,
         docName: fileName || (type === 'bill' ? 'Purchase_invoice.pdf' : undefined),
       });
       setIsAiSheetOpen(true);
@@ -114,6 +138,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
       p: aiSheetData.p,
       s: aiSheetData.s,
       sn: aiSheetData.sn,
+      notes: notes.trim() || undefined,
       docs: updatedDocs,
       ls: initialAppliance?.ls,
       serviceHistory: initialAppliance?.serviceHistory,
@@ -170,7 +195,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!isValid) return;
+    if (!canSave) return;
 
     const updatedAppliance: Appliance = {
       id: initialAppliance?.id || Date.now(),
@@ -290,15 +315,18 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
                 type="file"
                 accept="image/*,.pdf"
                 className="hidden"
+                disabled={busyMessage !== null}
                 onChange={(e) => {
                   const file = e.target.files?.[0];
-                  handleSimulateAi('bill', file?.name);
+                  e.target.value = ''; // lets the same file be picked again
+                  if (file) handleSimulateAi('bill', file.name);
                 }}
               />
             </label>
 
             <button
               type="button"
+              disabled={busyMessage !== null}
               onClick={() => handleSimulateAi('scan')}
               className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-[22px] p-4 text-center bg-white/75 dark:bg-[#171C30] backdrop-blur-xl border border-white/85 dark:border-white/[0.07] transition-all hover:bg-white dark:hover:bg-[#1C223A] active:scale-[0.98] shadow-none"
             >
@@ -382,6 +410,11 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
                 onChange={(e) => setPurchaseDate(e.target.value)}
                 className="h-[48px] w-full rounded-[14px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA]"
               />
+              {isFutureDate && (
+                <p role="alert" className="text-caption font-semibold text-[#B3402D] dark:text-[#FFA39B]">
+                  The purchase date can't be in the future
+                </p>
+              )}
             </div>
 
             {/* Warranty & Service Intervals */}
@@ -397,7 +430,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
                     min={1}
                     placeholder="e.g. 24"
                     value={warranty}
-                    onChange={(e) => setWarranty(e.target.value ? Number(e.target.value) : '')}
+                    onChange={(e) => setWarranty(toPositiveInt(e.target.value))}
                     className="h-[48px] w-full rounded-[14px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
                   />
                 </div>
@@ -412,7 +445,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
                     min={1}
                     placeholder="e.g. 12"
                     value={serviceInterval}
-                    onChange={(e) => setServiceInterval(e.target.value ? Number(e.target.value) : '')}
+                    onChange={(e) => setServiceInterval(toPositiveInt(e.target.value))}
                     className="h-[48px] w-full rounded-[14px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
                   />
                 </div>
@@ -445,7 +478,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
                   min={0}
                   placeholder="e.g. 32990"
                   value={price}
-                  onChange={(e) => setPrice(e.target.value ? Number(e.target.value) : '')}
+                  onChange={(e) => setPrice(toPositiveInt(e.target.value))}
                   className="h-[48px] w-full rounded-[14px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
                 />
               </div>
@@ -498,16 +531,17 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
         <div className="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[440px] px-6 pt-3 pb-5 bg-gradient-to-t from-[#F4F3F0] via-[#F4F3F0]/95 to-transparent dark:from-[#0D111E] dark:via-[#0D111E]/95 backdrop-blur-md">
           <button
             type="submit"
-            className="flex h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full font-bold text-body tracking-tight transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] border-0"
+            disabled={!canSave}
+            className="disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none disabled:active:scale-100 flex h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full font-bold text-body tracking-tight transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] border-0"
           >
             <Check className="h-4 w-4" strokeWidth={2.4} />
-            <span>{isEditing ? 'Save Changes' : 'Save appliance'}</span>
+            <span>{isEditing ? 'Save changes' : 'Save appliance'}</span>
           </button>
         </div>
       </form>
 
       {/* AI Extraction Bottom Sheet */}
-      <AiExtractionSheet
+      {isAiSheetOpen && <AiExtractionSheet
         isOpen={isAiSheetOpen}
         data={aiSheetData}
         initialWarranty={warranty}
@@ -520,7 +554,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
         onConfirm={handleAiConfirm}
         onEditAll={handleAiEditAll}
         onClose={() => setIsAiSheetOpen(false)}
-      />
+      />}
     </div>
   );
 };

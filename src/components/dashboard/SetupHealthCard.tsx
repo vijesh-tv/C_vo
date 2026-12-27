@@ -38,8 +38,10 @@ export const SetupHealthCard: React.FC<SetupHealthCardProps> = ({
 
   return (
     <div
-      onClick={onOpenSetup}
-      className={`group/card relative z-10 flex items-start gap-3.5 sm:gap-4 p-4 sm:p-4.5 rounded-[28px] bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] transition-all hover:bg-white/85 dark:hover:bg-[#1C223A] active:scale-[0.99] cursor-pointer overflow-hidden shadow-none ${className}`}
+      onClick={isAllComplete ? undefined : onOpenSetup}
+      className={`group/card relative z-10 flex items-start gap-3.5 sm:gap-4 p-4 sm:p-4.5 rounded-[28px] bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] transition-all overflow-hidden shadow-none ${
+        isAllComplete ? '' : 'hover:bg-white/85 dark:hover:bg-[#1C223A] active:scale-[0.99] cursor-pointer'
+      } ${className}`}
     >
       {/* Optional Dismiss button if dismissable */}
       {onDismiss && (
@@ -98,7 +100,8 @@ export const SetupHealthCard: React.FC<SetupHealthCardProps> = ({
           />
         </div>
 
-        {/* Action Chip matching semantic chip style */}
+        {/* Nothing to open once every detail is in */}
+        {!isAllComplete && (
         <div className="mt-3 flex items-center">
           <button
             type="button"
@@ -107,14 +110,12 @@ export const SetupHealthCard: React.FC<SetupHealthCardProps> = ({
               onOpenSetup();
             }}
             className="inline-flex cursor-pointer items-center rounded-full px-2.5 py-0.5 text-caption font-semibold tracking-wide border transition-all active:scale-95 shadow-none dark:border-transparent"
-            style={{
-              backgroundColor: isAllComplete ? 'var(--gb)' : 'var(--nb)',
-              color: isAllComplete ? 'var(--gt)' : 'var(--ink)',
-            }}
+            style={{ backgroundColor: 'var(--nb)', color: 'var(--ink)' }}
           >
-            {isAllComplete ? 'View configuration' : 'Complete details'}
+            Complete details
           </button>
         </div>
+        )}
       </div>
     </div>
   );

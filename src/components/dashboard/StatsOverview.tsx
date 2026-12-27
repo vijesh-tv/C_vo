@@ -56,11 +56,12 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({ statuses, activeFi
               key={status}
               type="button"
               aria-pressed={activeFilter === status}
+              disabled={count(status) === 0}
               onClick={() => toggle(status)}
-              className={`flex flex-col items-center justify-center py-2 px-1 rounded-[20px] transition-all cursor-pointer ${
+              className={`flex flex-col items-center justify-center py-2 px-1 rounded-[20px] transition-all enabled:cursor-pointer ${
                 activeFilter === status
                   ? active
-                  : 'hover:bg-black/[0.025] dark:hover:bg-white/[0.03] active:scale-[0.98]'
+                  : 'enabled:hover:bg-black/[0.025] dark:enabled:hover:bg-white/[0.03] enabled:active:scale-[0.98]'
               }`}
             >
               <div className={`flex h-[44px] w-[44px] items-center justify-center rounded-full shadow-xs ${tint}`}>

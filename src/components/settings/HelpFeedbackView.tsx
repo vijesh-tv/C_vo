@@ -222,7 +222,8 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
                 </div>
               </div>
 
-              {/* User Email Readonly display */}
+              {/* Only when there is an email to show */}
+              {settings.userEmail && (
               <div className="space-y-1.5">
                 <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
                   Your Account Email
@@ -234,6 +235,7 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
                   className="h-[46px] w-full rounded-[16px] border px-3.5 text-small font-medium opacity-65 cursor-not-allowed bg-slate-100/90 dark:bg-[#11162A]/60 border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#C9D0E8]"
                 />
               </div>
+              )}
 
               {/* Message Textarea */}
               <div className="space-y-1.5">

@@ -73,10 +73,14 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      onAddDocument(file.name);
-      onShowToast(`${file.name} added ✓`);
+    e.target.value = ''; // lets the same file be picked again after removing it
+    if (!file) return;
+    if (docs.includes(file.name)) {
+      onShowToast(`${file.name} is already here`);
+      return;
     }
+    onAddDocument(file.name);
+    onShowToast(`${file.name} added ✓`);
   };
 
   // Shown wherever a detail hasn't been added. Tapping it opens the edit form.

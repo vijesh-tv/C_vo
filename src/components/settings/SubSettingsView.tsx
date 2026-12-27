@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ArrowLeft,
   Check,
@@ -18,7 +18,8 @@ import { ApplianceRow } from '../dashboard/ApplianceRow';
 import { HelpFeedbackView } from './HelpFeedbackView';
 import { ScreenHeader } from '../common/ScreenHeader';
 import { NotificationCard } from '../notifications/NotificationCard';
-import { InputField } from '../common/InputField';
+import { DaysInput } from './DaysInput';
+import { isEmail } from '../../utils/input';
 
 interface SubSettingsViewProps {
   subKey: SubPageKey;
@@ -43,6 +44,8 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
   onPromptGuest,
   onShowToast,
 }) => {
+  const [recipientLeft, setRecipientLeft] = useState(false);
+
   const titles: Record<SubPageKey, string> = {
     rem: 'Reminders',
     setup: 'Complete setup',
@@ -115,30 +118,14 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
             <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
               Warranty ends
             </label>
-            <input
-              type="number"
-              inputMode="numeric"
-              value={settings.w1}
-              onChange={(e) =>
-                onUpdateSettings((s) => ({ ...s, w1: Number(e.target.value) || 0 }))
-              }
-              className="h-[48px] w-full rounded-[16px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA]"
-            />
+            <DaysInput label="First warranty reminder, days before" value={settings.w1} onChange={(days) => onUpdateSettings((s) => ({ ...s, w1: days }))} />
           </div>
 
           <div className="space-y-1.5">
             <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
               And again
             </label>
-            <input
-              type="number"
-              inputMode="numeric"
-              value={settings.w2}
-              onChange={(e) =>
-                onUpdateSettings((s) => ({ ...s, w2: Number(e.target.value) || 0 }))
-              }
-              className="h-[48px] w-full rounded-[16px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA]"
-            />
+            <DaysInput label="Second warranty reminder, days before" value={settings.w2} onChange={(days) => onUpdateSettings((s) => ({ ...s, w2: days }))} />
           </div>
         </div>
 
@@ -146,15 +133,7 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
           <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
             Service due (days before)
           </label>
-          <input
-            type="number"
-            inputMode="numeric"
-            value={settings.sr}
-            onChange={(e) =>
-              onUpdateSettings((s) => ({ ...s, sr: Number(e.target.value) || 0 }))
-            }
-            className="h-[48px] w-full rounded-[16px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA]"
-          />
+          <DaysInput label="Service reminder, days before" value={settings.sr} onChange={(days) => onUpdateSettings((s) => ({ ...s, sr: days }))} />
           <p className="text-caption font-medium text-slate-500 dark:text-[#A6AFC8]">
             Applies to every appliance with a service interval.
           </p>
@@ -197,6 +176,8 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
               Additional recipient (optional)
             </label>
             <input
+              type="email"
+              onBlur={() => setRecipientLeft(true)}
               placeholder="e.g. partner@example.com"
               value={settings.rcp}
               onChange={(e) =>
@@ -204,6 +185,11 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
               }
               className="h-[48px] w-full rounded-[16px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
             />
+            {recipientLeft && settings.rcp.trim() !== '' && !isEmail(settings.rcp) && (
+              <p role="alert" className="text-caption font-semibold text-[#B3402D] dark:text-[#FFA39B]">
+                Enter a full email address, like name@example.com
+              </p>
+            )}
           </div>
         </div>
       </div>
@@ -282,7 +268,7 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
                 type: 'incomplete',
                 title: 'Details missing',
                 description: missingText,
-                isRead: false,
+                isRead: true, // this is a to-do list, so no unread dot
                 priority: 'info',
                 actionLabel: 'Complete setup',
               };

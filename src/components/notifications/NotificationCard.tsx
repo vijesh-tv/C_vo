@@ -120,14 +120,14 @@ export const NotificationCard: React.FC<NotificationCardProps> = ({
       onClick={() => onClick(notification)}
       className={`group/card relative z-10 flex items-start gap-3.5 sm:gap-4 h-auto min-h-[96px] p-4 sm:p-4.5 rounded-[24px] bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] transition-all hover:bg-white/85 dark:hover:bg-[#1C223A] active:scale-[0.99] cursor-pointer overflow-hidden shadow-none ${className}`}
     >
-      {/* Close / Dismiss Button Inside Card on Right - Visible on hover */}
+      {/* Dismiss button, always visible because phones have no hover */}
       {onDismiss && (
         <button
           type="button"
           onClick={handleDismissClick}
           title="Dismiss notification"
           aria-label="Dismiss notification"
-          className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 flex h-6 w-6 sm:h-6.5 sm:w-6.5 items-center justify-center rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-md border border-black/10 dark:border-white/15 text-slate-500 hover:text-slate-800 hover:bg-white dark:text-[#A6AFC8] dark:hover:text-[#F0F3FA] dark:hover:bg-white/20 opacity-0 group-hover/card:opacity-100 transition-opacity duration-150 active:scale-95 cursor-pointer z-30 pointer-events-none group-hover/card:pointer-events-auto"
+          className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 flex h-6 w-6 sm:h-6.5 sm:w-6.5 items-center justify-center rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-md border border-black/10 dark:border-white/15 text-slate-500 hover:text-slate-800 hover:bg-white dark:text-[#A6AFC8] dark:hover:text-[#F0F3FA] dark:hover:bg-white/20 transition-colors active:scale-95 cursor-pointer z-30 after:absolute after:-inset-2.5"
         >
           <X className="h-3.5 w-3.5" strokeWidth={2.2} />
         </button>

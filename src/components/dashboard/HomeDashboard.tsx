@@ -31,7 +31,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   onAddAppliance,
   onRestoreDemoAppliances,
 }) => {
-  const [filter, setFilter] = useState<StatusFilter>('all');
+  const [chosenFilter, setFilter] = useState<StatusFilter>('all');
 
   // Helper to get guaranteed status
   const getApplianceStatus = (a: Appliance): ApplianceStatus => {
@@ -60,6 +60,9 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
     if (f === 'attention') return type === 'Overdue' || type === 'Due soon';
     return type === f;
   };
+
+  // Once nothing matches the chosen filter any more (say, after a service), show everything again
+  const filter = appliances.some((a) => matches(a, chosenFilter)) ? chosenFilter : 'all';
 
   // The top card shows the most urgent item, so the full list leaves it out. A filtered list is
   // always complete, so it matches the count that was tapped.

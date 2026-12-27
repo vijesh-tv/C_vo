@@ -26,7 +26,6 @@ interface ProfileViewProps {
   onNavigateSub: (key: SubPageKey) => void;
   onUpdateSettings?: (updater: (prev: UserSettings) => UserSettings) => void;
   onPromptGuest?: () => void;
-  onOpenLogin?: () => void;
   onSignOut: () => void;
   onResetData: () => void;
   onShowToast: (msg: string) => void;
@@ -38,8 +37,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   statuses,
   onNavigateSub,
   onUpdateSettings,
-  onPromptGuest: _onPromptGuest,
-  onOpenLogin,
+  onPromptGuest,
   onSignOut,
   onResetData,
   onShowToast,
@@ -86,16 +84,20 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             {isGuest ? 'Guest' : settings.userName}
           </h2>
 
-          {/* Action button telling user to Log In / Register instead of email text */}
+          {/* Guests can add their details; everyone else sees their email */}
           <div className="mt-2 flex items-center justify-center">
+            {isGuest ? (
             <button
               type="button"
-              onClick={onOpenLogin}
+              onClick={onPromptGuest}
               className="inline-flex cursor-pointer items-center gap-1.5 px-3 py-1 rounded-full text-caption font-semibold text-[#1F2A44] dark:text-[#F0F3FA] bg-[#E4E8F0] dark:bg-[#252C47] border border-slate-300/80 dark:border-transparent hover:bg-[#d8dde8] dark:hover:bg-[#2e3758] transition-all active:scale-95 shadow-none"
             >
-              <span>Log in or Register</span>
+              <span>Add your details</span>
               <span className="text-caption text-slate-500 dark:text-[#A6AFC8]">→</span>
             </button>
+            ) : (
+              <span className="text-small font-medium text-slate-500 dark:text-[#A6AFC8]">{settings.userEmail}</span>
+            )}
           </div>
         </div>
 
@@ -128,7 +130,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   Reminders
                 </b>
                 <div className="text-caption font-medium text-slate-500 dark:text-[#A6AFC8] leading-snug mt-0.5">
-                  {settings.w1} & {settings.w2} days before expiry
+                  {[...new Set([settings.w1, settings.w2])].sort((a, b) => b - a).join(' & ')} days before expiry
                 </div>
               </div>
               <ChevronRight className="h-4 w-4 flex-none text-slate-400 dark:text-[#6D7796]" />
@@ -292,7 +294,11 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           >
             <div
               onClick={() => {
-                if (window.confirm(`Delete ${appliances.length === 1 ? '1 appliance' : `all ${appliances.length} appliances`} and your settings from this device? This can't be undone.`)) {
+                if (window.confirm(
+                  `Delete ${
+                    appliances.length === 0 ? '' : appliances.length === 1 ? '1 appliance and ' : `all ${appliances.length} appliances and `
+                  }your settings from this device? This can't be undone.`
+                )) {
                   onResetData();
                 }
               }}

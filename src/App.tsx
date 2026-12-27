@@ -38,6 +38,9 @@ export default function App() {
   const [activePage, setActivePage] = useState<ActivePage>('login');
   const [activeSubPage, setActiveSubPage] = useState<SubPageKey>('setup');
   const [previousPage, setPreviousPage] = useState<ActivePage>('home');
+  // Where Back leads, so it returns to the screen the person came from
+  const [detailReturn, setDetailReturn] = useState<ActivePage>('home');
+  const [formReturn, setFormReturn] = useState<ActivePage>('home');
   const [selectedApplianceId, setSelectedApplianceId] = useState<number | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [toastUndo, setToastUndo] = useState<(() => void) | null>(null);
@@ -79,6 +82,11 @@ export default function App() {
       return () => mq.removeEventListener('change', listener);
     }
   }, [settings.theme]);
+
+  // Every screen opens at the top
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [activePage]);
 
   // Save changes to localStorage
   useEffect(() => {
@@ -134,11 +142,13 @@ export default function App() {
 
   const handleSelectAppliance = (id: number) => {
     setSelectedApplianceId(id);
+    setDetailReturn(activePage === 'notifications' ? 'notifications' : 'home');
     setActivePage('detail');
   };
 
   const handleOpenAddForm = () => {
     setSelectedApplianceId(null);
+    setFormReturn(activePage);
     setActivePage('form');
   };
 
@@ -149,6 +159,7 @@ export default function App() {
   };
 
   const handleSaveAppliance = (updated: Appliance, toastMsg: string) => {
+    const isEdit = appliances.some((a) => a.id === updated.id);
     setAppliances((prev) => {
       const exists = prev.some((a) => a.id === updated.id);
       if (exists) {
@@ -157,7 +168,7 @@ export default function App() {
       return [...prev, updated];
     });
     showToast(toastMsg);
-    setActivePage('home');
+    setActivePage(isEdit ? formReturn : 'home');
   };
 
   const handleMarkServiced = (id: number, customDate?: string, note?: string) => {
@@ -268,8 +279,11 @@ export default function App() {
 
   const handleSignOut = () => {
     signOutUser().catch(() => {});
+    if (!settings.isGuest) {
+      setSettings((prev) => ({ ...prev, isGuest: true, userName: 'Guest', userEmail: '' }));
+      showToast('Signed out. Your appliances are still on this device');
+    }
     setActivePage('login');
-    showToast('Navigated to Account / Registration screen');
   };
 
   const selectedAppliance = selectedApplianceId
@@ -333,8 +347,11 @@ export default function App() {
           <ApplianceDetail
             appliance={selectedAppliance}
             status={statusMap.get(selectedAppliance.id)!}
-            onBack={() => setActivePage('home')}
-            onEdit={() => setActivePage('form')}
+            onBack={() => setActivePage(detailReturn)}
+            onEdit={() => {
+              setFormReturn('detail');
+              setActivePage('form');
+            }}
             onMarkServiced={(customDate?: string, note?: string) => handleMarkServiced(selectedAppliance.id, customDate, note)}
             onAddServiceRecord={(rec) => handleAddServiceRecord(selectedAppliance.id, rec)}
             onAddDocument={(doc) => handleAddDocument(selectedAppliance.id, doc)}
@@ -348,13 +365,7 @@ export default function App() {
             initialAppliance={selectedAppliance}
             existingAppliances={appliances}
             onSave={handleSaveAppliance}
-            onCancel={() => {
-              if (selectedApplianceId) {
-                setActivePage('detail');
-              } else {
-                setActivePage('home');
-              }
-            }}
+            onCancel={() => setActivePage(formReturn)}
           />
         )}
 
@@ -366,7 +377,6 @@ export default function App() {
             onNavigateSub={handleNavigateSub}
             onUpdateSettings={(updater) => setSettings(updater)}
             onPromptGuest={handlePromptGuest}
-            onOpenLogin={() => setActivePage('login')}
             onSignOut={handleSignOut}
             onResetData={handleResetData}
             onShowToast={showToast}
@@ -380,7 +390,7 @@ export default function App() {
             }}
             onContinueAsGuest={() => {
               setActivePage('home');
-              showToast('Continuing as Guest');
+              showToast(settings.isGuest ? 'Continuing as Guest' : `Welcome back, ${settings.userName}`);
             }}
             onShowToast={showToast}
           />
@@ -396,6 +406,7 @@ export default function App() {
             onBack={() => setActivePage(previousPage)}
             onSelectIncompleteAppliance={(id) => {
               setSelectedApplianceId(id);
+              setFormReturn('sub');
               setActivePage('form');
             }}
             onPromptGuest={handlePromptGuest}

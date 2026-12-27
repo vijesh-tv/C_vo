@@ -3,6 +3,7 @@ import { CATEGORIES } from '../../constants/categories';
 import { ApplianceCategoryKey } from '../../types/appliance';
 import { describeSuggestion, formatDate, formatPrice } from '../../services/statusEngine';
 import { Sparkles } from 'lucide-react';
+import { toPositiveInt } from '../../utils/input';
 import { ModalShell } from '../common/ModalShell';
 
 export interface ExtractedBillData {
@@ -101,7 +102,7 @@ export const AiExtractionSheet: React.FC<AiExtractionSheetProps> = ({
 
       {/* Still needed from you */}
       <div className="px-1 mb-2.5 text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#8E98B4]">
-        Still needed from you
+        Optional, helps with reminders
       </div>
 
       <div className="grid grid-cols-2 gap-3">
@@ -114,7 +115,7 @@ export const AiExtractionSheet: React.FC<AiExtractionSheetProps> = ({
             inputMode="numeric"
             placeholder="e.g. 24"
             value={warranty}
-            onChange={(e) => setWarranty(e.target.value ? Number(e.target.value) : '')}
+            onChange={(e) => setWarranty(toPositiveInt(e.target.value))}
             className="h-[46px] w-full rounded-[14px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
           />
         </div>
@@ -128,7 +129,7 @@ export const AiExtractionSheet: React.FC<AiExtractionSheetProps> = ({
             inputMode="numeric"
             placeholder="e.g. 6"
             value={serviceInterval}
-            onChange={(e) => setServiceInterval(e.target.value ? Number(e.target.value) : '')}
+            onChange={(e) => setServiceInterval(toPositiveInt(e.target.value))}
             className="h-[46px] w-full rounded-[14px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
           />
         </div>
