@@ -4,6 +4,7 @@ import { Appliance, ApplianceStatus, ServiceRecord } from '../../types/appliance
 import { CATEGORIES } from '../../constants/categories';
 import { formatDate, formatPrice, formatSpan, getTodayOffsetString } from '../../services/statusEngine';
 import { ModalShell } from '../common/ModalShell';
+import { OverflowMenu } from '../common/OverflowMenu';
 import { CategoryIcon } from '../common/CategoryIcon';
 import { SamsungFridgeIllustration } from './SamsungFridgeIllustration';
 import { DocumentCard } from './DocumentCard';
@@ -127,7 +128,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
         <button
           onClick={onBack}
           aria-label="Back"
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/70 dark:bg-[#171C30] backdrop-blur-xl border border-white/85 dark:border-white/[0.08] shadow-[0_4px_16px_rgba(35,28,20,0.06)] dark:shadow-none text-slate-800 dark:text-[#F0F3FA] hover:bg-white dark:hover:bg-[#1C223A] transition-all active:scale-95 cursor-pointer"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-white/70 dark:bg-[#171C30] backdrop-blur-xl border border-white/85 dark:border-white/[0.08] shadow-[0_4px_16px_rgba(35,28,20,0.06)] dark:shadow-none text-slate-800 dark:text-[#F0F3FA] hover:bg-white dark:hover:bg-[#1C223A] transition-all active:scale-95 cursor-pointer"
         >
           <ArrowLeft className="h-5 w-5" strokeWidth={2} />
         </button>
@@ -136,13 +137,13 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
           Appliance details
         </h1>
 
-        <button
-          onClick={onEdit}
-          aria-label="Edit appliance"
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/70 dark:bg-[#171C30] backdrop-blur-xl border border-white/85 dark:border-white/[0.08] shadow-[0_4px_16px_rgba(35,28,20,0.06)] dark:shadow-none text-slate-800 dark:text-[#F0F3FA] hover:bg-white dark:hover:bg-[#1C223A] transition-all active:scale-95 cursor-pointer"
-        >
-          <Edit3 className="h-4.5 w-4.5" strokeWidth={2} />
-        </button>
+        <OverflowMenu
+          label="Appliance options"
+          items={[
+            { label: 'Edit', icon: Edit3, onSelect: onEdit },
+            { label: 'Delete', icon: Trash2, onSelect: () => setIsDeleteOpen(true), destructive: true },
+          ]}
+        />
       </header>
 
       {/* Main Content Area */}
@@ -401,15 +402,6 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
             )}
           </div>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setIsDeleteOpen(true)}
-          className="mx-auto flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-small font-bold text-[#B3402D] dark:text-[#FFA39B] hover:bg-[#F7E0D9]/60 dark:hover:bg-[rgba(255,125,115,.1)] transition-colors"
-        >
-          <Trash2 className="h-4 w-4" strokeWidth={2} />
-          Delete appliance
-        </button>
 
         {/* Fixed Bottom Bar / Sticky CTA Add service details Button */}
         <div className="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-md px-6 pt-3 pb-5 bg-gradient-to-t from-[#F4F3F0] via-[#F4F3F0]/95 to-transparent dark:from-[#0D111E] dark:via-[#0D111E]/95 backdrop-blur-md">
