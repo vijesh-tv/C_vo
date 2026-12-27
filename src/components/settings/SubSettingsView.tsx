@@ -70,7 +70,7 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
               Reminders are off for guests
             </b>
             <p className="mt-1 text-small font-normal leading-relaxed text-slate-600 dark:text-[#A6AFC8]">
-              Add your name and email to save them on this device. This is a demo, so no emails are sent yet.
+              Reminders need a verified email, which isn't available in this demo yet.
             </p>
 
             {/* Status Chip matching system notification tokens */}

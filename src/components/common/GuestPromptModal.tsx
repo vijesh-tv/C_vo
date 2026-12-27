@@ -1,81 +1,50 @@
-import React, { useState } from 'react';
-import { Bell } from 'lucide-react';
+import React from 'react';
+import { Bell, Lock } from 'lucide-react';
 import { ModalShell } from './ModalShell';
 import { InputField } from './InputField';
-import { isEmail } from '../../utils/input';
 
 interface GuestPromptModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSaveProfile: (name: string, email: string) => void;
 }
 
-export const GuestPromptModal: React.FC<GuestPromptModalProps> = ({
-  isOpen,
-  onClose,
-  onSaveProfile,
-}) => {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+/** Accounts are off in this demo, so the form is inactive, the same as on the welcome screen. */
+export const GuestPromptModal: React.FC<GuestPromptModalProps> = ({ isOpen, onClose }) => (
+  <ModalShell
+    isOpen={isOpen}
+    onClose={onClose}
+    type="modal"
+    maxWidth="max-w-[390px]"
+    icon={<Bell className="h-6 w-6" />}
+    title="Add your details"
+  >
+    <p className="-mt-2 text-small leading-relaxed text-slate-600 dark:text-[#A6AFC8]">
+      Accounts aren't available in this demo yet. You can keep using Coverly as a guest.
+    </p>
 
-  return (
-    <ModalShell
-      isOpen={isOpen}
-      onClose={onClose}
-      type="modal"
-      maxWidth="max-w-[390px]"
-      icon={<Bell className="h-6 w-6" />}
-      title="Add your details"
-    >
-      <p className="-mt-2 text-caption font-medium leading-relaxed" style={{ color: 'var(--t2)' }}>
-        Add your name and email to keep your profile on this device. This is a demo, so no emails are sent yet.
-      </p>
+    <div className="mt-4 space-y-3.5">
+      <div className="space-y-3.5 opacity-60">
+        <InputField label="Your Name" placeholder="e.g. Vijesh" disabled />
+        <InputField label="Email Address" type="email" placeholder="e.g. vijesh@example.com" disabled />
+      </div>
 
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (!name.trim() || !isEmail(email)) return;
-          onSaveProfile(name.trim(), email.trim());
-          onClose();
-        }}
-        className="mt-4 space-y-3.5"
-      >
-        <InputField
-          label="Your Name"
-          required
-          placeholder="e.g. Vijesh"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-
-        <InputField
-          label="Email Address"
-          type="email"
-          placeholder="e.g. vijesh@example.com"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-
-        <div className="pt-2">
-          <button
-            type="submit"
-            disabled={!name.trim() || !isEmail(email)}
-            className="flex h-[44px] w-full items-center justify-center gap-2 rounded-full font-bold text-body tracking-tight transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed border-0"
-          >
-            <span>Save profile</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onClose}
-            className="mt-2.5 w-full text-center text-caption font-semibold cursor-pointer transition-opacity hover:opacity-80"
-            style={{ color: 'var(--t3)' }}
-          >
-            Stay as Guest
-          </button>
-        </div>
-      </form>
-    </ModalShell>
-  );
-};
+      <div className="pt-1.5">
+        <button
+          type="button"
+          disabled
+          className="flex h-[44px] w-full cursor-not-allowed items-center justify-center gap-2 rounded-full border border-slate-300 bg-slate-100 text-small font-bold text-slate-500 opacity-50 dark:border-white/10 dark:bg-[#252C47] dark:text-[#A6AFC8]"
+        >
+          <Lock className="h-3.5 w-3.5" />
+          <span>Verify your email</span>
+        </button>
+        <button
+          type="button"
+          onClick={onClose}
+          className="-mb-2 mt-1 h-11 w-full cursor-pointer text-small font-semibold text-slate-600 transition-colors hover:text-slate-900 dark:text-[#A6AFC8] dark:hover:text-[#F0F3FA]"
+        >
+          Stay as Guest
+        </button>
+      </div>
+    </div>
+  </ModalShell>
+);

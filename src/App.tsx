@@ -282,16 +282,6 @@ export default function App() {
     setShowGuestModal(true);
   };
 
-  const handleSaveProfileFromGuest = (name: string, email: string) => {
-    setSettings((prev) => ({
-      ...prev,
-      isGuest: false,
-      userName: name,
-      userEmail: email,
-    }));
-    showToast(`Profile saved on this device, ${name} ✓`);
-  };
-
   const handleSignOut = () => {
     signOutUser().catch(() => {});
     if (!settings.isGuest) {
@@ -434,7 +424,6 @@ export default function App() {
       <GuestPromptModal
         isOpen={showGuestModal}
         onClose={() => setShowGuestModal(false)}
-        onSaveProfile={handleSaveProfileFromGuest}
       />
 
       {/* Floating Bottom Nav - Only on main top-level pages (Home, Profile), hidden on inner pages */}
