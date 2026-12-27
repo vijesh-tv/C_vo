@@ -21,7 +21,7 @@ export const SetupHealthCard: React.FC<SetupHealthCardProps> = ({
 }) => {
   let incompleteCount = 0;
   statuses.forEach((st) => {
-    if (st.kind === 'gray') incompleteCount++;
+    if (st.needsDetails) incompleteCount++;
   });
 
   // If no appliances exist, don't show setup health
@@ -78,13 +78,13 @@ export const SetupHealthCard: React.FC<SetupHealthCardProps> = ({
         </div>
 
         <p className="mt-1 text-[13.5px] sm:text-[14px] font-medium text-slate-800 dark:text-[#C9D0E8] leading-snug">
-          {isAllComplete ? 'All Appliances Protected' : 'Setup Incomplete'}
+          {isAllComplete ? 'All details added' : 'Some details are missing'}
         </p>
 
         <p className="mt-1 text-[12.5px] sm:text-[13px] font-normal text-slate-600 dark:text-[#A6AFC8] leading-relaxed">
           {isAllComplete
-            ? 'All appliances are configured with purchase date and warranty coverage.'
-            : `${incompleteCount} appliance${incompleteCount > 1 ? 's are' : ' is'} missing purchase date or warranty duration.`}
+            ? 'Every appliance has a purchase date and warranty period.'
+            : `${incompleteCount} appliance${incompleteCount > 1 ? 's are' : ' is'} missing a purchase date or warranty period.`}
         </p>
 
         {/* Minimal progress bar matching design system */}

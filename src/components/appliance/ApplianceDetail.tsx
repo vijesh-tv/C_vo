@@ -1,26 +1,11 @@
 import React, { useState } from 'react';
-import {
-  ArrowLeft,
-  Edit3,
-  Upload,
-  ChevronDown,
-  ChevronUp,
-  FileText,
-  Image as ImageIcon,
-  Wrench,
-  MoreVertical,
-  ExternalLink,
-  ArrowUpRight,
-  Eye,
-  Download,
-  Trash2,
-  X,
-} from 'lucide-react';
+import { ArrowLeft, Edit3, Upload, X } from 'lucide-react';
 import { Appliance, ApplianceStatus, ServiceRecord } from '../../types/appliance';
 import { CATEGORIES } from '../../constants/categories';
-import { formatDate, getDaysDiff, getTodayOffsetString } from '../../services/statusEngine';
+import { formatDate, formatPrice, formatSpan, getTodayOffsetString } from '../../services/statusEngine';
 import { CategoryIcon } from '../common/CategoryIcon';
 import { SamsungFridgeIllustration } from './SamsungFridgeIllustration';
+import { DocumentCard } from './DocumentCard';
 
 interface ApplianceDetailProps {
   appliance: Appliance;
@@ -30,6 +15,7 @@ interface ApplianceDetailProps {
   onMarkServiced: (date?: string, note?: string) => void;
   onAddServiceRecord: (record: ServiceRecord) => void;
   onAddDocument: (fileName: string) => void;
+  onRemoveDocument: (fileName: string) => void;
   onShowToast: (msg: string) => void;
 }
 
@@ -39,18 +25,13 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
   onBack,
   onEdit,
   onMarkServiced,
-  onAddServiceRecord,
+  onAddServiceRecord: _onAddServiceRecord,
   onAddDocument,
+  onRemoveDocument,
   onShowToast,
 }) => {
   const category = CATEGORIES[appliance.c] || CATEGORIES.other;
-  const isSamsungFridge =
-    appliance.c === 'fridge' ||
-    (appliance.b && appliance.b.toLowerCase().includes('samsung')) ||
-    appliance.n.toLowerCase().includes('samsung');
-
-  const [activeDocMenu, setActiveDocMenu] = useState<'invoice' | 'warranty' | null>(null);
-  const [deletedDocs, setDeletedDocs] = useState<string[]>([]);
+  const docs = appliance.docs || [];
 
   // Wheel roller date picker & notes bottom sheet state
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
@@ -74,23 +55,18 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
     return `${year}-${mm}-${dd}`;
   };
 
+  const pickedDate = formatDayToIso(pickerYear, pickerMonth, safePickerDay);
+  const pickerError =
+    pickedDate > getTodayOffsetString(0)
+      ? "A completed service can't be in the future"
+      : appliance.pd && pickedDate < appliance.pd
+      ? `This is before you bought it (${formatDate(appliance.pd)})`
+      : null;
+
   const handleFinalConfirm = () => {
-    const isoDate = formatDayToIso(pickerYear, pickerMonth, safePickerDay);
+    const isoDate = pickedDate;
     onMarkServiced(isoDate, serviceNote.trim() || undefined);
     setIsDatePickerOpen(false);
-  };
-
-  const handleDocAction = (action: 'view' | 'download' | 'delete', docType: 'invoice' | 'warranty') => {
-    setActiveDocMenu(null);
-    const docTitle = docType === 'invoice' ? 'invoice.pdf' : 'warranty card.pdf';
-    if (action === 'view') {
-      onShowToast(`Viewing ${docTitle}`);
-    } else if (action === 'download') {
-      onShowToast(`Downloading ${docTitle}`);
-    } else if (action === 'delete') {
-      setDeletedDocs((prev) => [...prev, docType]);
-      onShowToast(`Deleted ${docTitle}`);
-    }
   };
 
   const history = appliance.serviceHistory || [];
@@ -99,12 +75,20 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
     const file = e.target.files?.[0];
     if (file) {
       onAddDocument(file.name);
-      onShowToast(`Document "${file.name}" added ✓`);
+      onShowToast(`${file.name} added ✓`);
     }
   };
 
-  // Helper for warranty days remaining
-  const warrantyDays = status.expiryDate ? getDaysDiff(status.expiryDate) : null;
+  // Shown wherever a detail hasn't been added. Tapping it opens the edit form.
+  const renderMissing = (label = 'Not added') => (
+    <button
+      type="button"
+      onClick={onEdit}
+      className="font-semibold text-[#4A6FA5] dark:text-[#B4C2FF] underline underline-offset-2 decoration-dotted cursor-pointer"
+    >
+      {label}
+    </button>
+  );
 
   return (
     <div className="relative min-h-screen pb-32 bg-[#F4F3F0] dark:bg-[#0D111E] overflow-hidden font-sans">
@@ -151,12 +135,12 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
         {/* Title & Brand Header with Status Chip */}
         <div>
           <h1 className="text-[22px] sm:text-[24px] font-extrabold tracking-tight text-slate-950 dark:text-[#F0F3FA] leading-tight">
-            {isSamsungFridge ? '253L Double Door' : appliance.n}
+            {appliance.n}
           </h1>
 
           <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
             <p className="text-[14px] font-semibold text-slate-700 dark:text-[#A6AFC8]">
-              {category.name} , {appliance.b || 'Samsung'}
+              {appliance.b ? `${appliance.b} · ${category.name}` : category.name}
             </p>
 
             {/* System Status Tag */}
@@ -189,21 +173,21 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
 
         {/* Warranty Status Row (Text kept together) */}
         <div className="mt-5 text-[15px] text-slate-900 dark:text-[#A6AFC8] font-normal">
-          Warranty till{' '}
-          <span className="font-bold text-slate-950 dark:text-[#F0F3FA]">
-            {status.expiryDate ? formatDate(status.expiryDate) : '11 Apr 2029'}
-          </span>
-          <span className="text-slate-600 dark:text-[#8E98B4] font-medium">
-            {warrantyDays !== null ? (
-              warrantyDays < 0 ? (
-                ', Expired'
-              ) : (
-                `, ${warrantyDays} days left`
-              )
-            ) : (
-              ', 914 days left'
-            )}
-          </span>
+          {status.expiryDate === null || status.warrantyDays === null ? (
+            <>Warranty: {renderMissing(appliance.pd ? 'Add warranty period' : 'Add purchase date')}</>
+          ) : (
+            <>
+              {status.warrantyDays < 0 ? 'Warranty ended ' : 'Warranty till '}
+              <span className="font-bold text-slate-950 dark:text-[#F0F3FA]">{formatDate(status.expiryDate)}</span>
+              <span className="text-slate-600 dark:text-[#8E98B4] font-medium">
+                {status.warrantyDays < 0
+                  ? `, ${formatSpan(status.warrantyDays)} ago`
+                  : status.warrantyDays === 0
+                  ? ', ends today'
+                  : `, ${formatSpan(status.warrantyDays)} left`}
+              </span>
+            </>
+          )}
         </div>
 
         {/* Two-Column Middle Section: Appliance Product Visual (Left) & Service Milestones (Right) */}
@@ -211,7 +195,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
           {/* Left Column: Appliance Visual Card */}
           <div className="col-span-6 sm:col-span-5 flex flex-col items-center">
             <div className="w-full max-w-[190px] px-1 py-2 flex items-center justify-center">
-              {isSamsungFridge ? (
+              {appliance.c === 'fridge' ? (
                 <SamsungFridgeIllustration className="w-full h-auto drop-shadow-[0_16px_28px_rgba(0,0,0,0.18)]" />
               ) : (
                 <div className="flex h-44 w-full items-center justify-center rounded-[24px] bg-[#EAE7DF] dark:bg-[#252C47] border border-[#DEDACF]/70 dark:border-transparent text-slate-900 dark:text-[#C9D0E8] shadow-inner">
@@ -229,8 +213,23 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                 Next service:
               </div>
               <div className="text-[15px] font-bold text-slate-950 dark:text-[#F0F3FA] mt-0.5 leading-snug">
-                {status.nextServiceDate ? formatDate(status.nextServiceDate) : '10 Apr 2029'}
+                {status.nextServiceDate !== null ? formatDate(status.nextServiceDate) : renderMissing('Set interval')}
               </div>
+              {status.serviceDays !== null && (
+                <div
+                  className={`text-[12.5px] font-medium mt-0.5 ${
+                    status.serviceDays < 0
+                      ? 'text-[#B3402D] dark:text-[#FFA39B]'
+                      : 'text-slate-500 dark:text-[#8E98B4]'
+                  }`}
+                >
+                  {status.serviceDays < 0
+                    ? `${formatSpan(status.serviceDays)} late`
+                    : status.serviceDays === 0
+                    ? 'Due today'
+                    : `In ${formatSpan(status.serviceDays)}`}
+                </div>
+              )}
             </div>
 
             {/* Last Serviced Date */}
@@ -239,7 +238,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                 Last serviced:
               </div>
               <div className="text-[15px] font-bold text-slate-950 dark:text-[#F0F3FA] mt-0.5 leading-snug">
-                {appliance.ls ? formatDate(appliance.ls) : '10 Apr 2029'}
+                {status.lastServiceDate ? formatDate(status.lastServiceDate) : 'Not yet'}
               </div>
             </div>
 
@@ -249,7 +248,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                 Purchased:
               </div>
               <div className="text-[15px] font-bold text-slate-950 dark:text-[#F0F3FA] mt-0.5 leading-snug">
-                {appliance.pd ? formatDate(appliance.pd) : '10 Apr 2029'}
+                {appliance.pd ? formatDate(appliance.pd) : renderMissing()}
               </div>
             </div>
           </div>
@@ -260,21 +259,21 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
           <div>
             <span className="text-slate-700 dark:text-[#A6AFC8] font-normal">Price: </span>
             <span className="font-bold text-slate-950 dark:text-[#F0F3FA]">
-              {appliance.p ? appliance.p.toLocaleString('en-IN') : '34555'}
+              {appliance.p !== undefined ? formatPrice(appliance.p) : renderMissing()}
             </span>
           </div>
 
           <div>
             <span className="text-slate-700 dark:text-[#A6AFC8] font-normal">Serial number: </span>
             <span className="font-bold text-slate-950 dark:text-[#F0F3FA]">
-              {appliance.sn || 'FGGT4456FF'}
+              {appliance.sn || renderMissing()}
             </span>
           </div>
 
           <div>
             <span className="text-slate-700 dark:text-[#A6AFC8] font-normal">Store/Seller: </span>
             <span className="font-bold text-slate-950 dark:text-[#F0F3FA]">
-              {appliance.s || 'Reliance'}
+              {appliance.s || renderMissing()}
             </span>
           </div>
 
@@ -314,261 +313,26 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
             </label>
           </div>
 
-          {/* Google Drive UI styled Liquid Glass Document Cards */}
           <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-3.5">
-            {/* Card 1: invoice (Google Drive Liquid Glass square style) */}
-            {!deletedDocs.includes('invoice') && (
-              <div
-                onClick={() => onShowToast('Opening invoice.pdf')}
-                className="group/doc cursor-pointer rounded-[22px] bg-[#EEF2F6]/90 dark:bg-[#171C30] backdrop-blur-2xl border border-white/80 dark:border-white/[0.07] p-[12px] transition-all hover:bg-white/95 dark:hover:bg-[#1C223A] active:scale-[0.98] flex flex-col aspect-square w-full min-h-0 select-none gap-2 relative shadow-none"
-              >
-                {/* Top Header: Solid Red Square PDF Badge, Title 'invoice', 3-dots menu */}
-                <div className="flex items-center justify-between gap-1.5 flex-none min-w-0">
-                  <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
-                    {/* Google Drive Red PDF badge */}
-                    <div className="flex h-5 w-5 flex-none items-center justify-center rounded-[5px] bg-[#EA4335] text-white shadow-xs">
-                      <span className="text-[7.5px] font-black tracking-tight leading-none">PDF</span>
-                    </div>
-                    <span className="text-[12.5px] sm:text-[13px] font-semibold text-slate-900 dark:text-[#F0F3FA] truncate">
-                      invoice
-                    </span>
-                  </div>
+            {docs.map((doc) => (
+              <DocumentCard
+                key={doc}
+                fileName={doc}
+                appliance={appliance}
+                status={status}
+                onOpen={() => onShowToast('Only the file name is saved in this demo')}
+                onRemove={() => {
+                  onRemoveDocument(doc);
+                  onShowToast(`Removed ${doc}`);
+                }}
+              />
+            ))}
 
-                  {/* 3-dots Menu Button & Dropdown */}
-                  <div className="relative flex-none">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActiveDocMenu(activeDocMenu === 'invoice' ? null : 'invoice');
-                      }}
-                      className="flex-none -mr-0.5 p-1 rounded-full text-slate-600 hover:text-slate-950 dark:text-[#A6AFC8] dark:hover:text-[#F0F3FA] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
-                      aria-label="Document options"
-                    >
-                      <MoreVertical className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                    </button>
-
-                    {activeDocMenu === 'invoice' && (
-                      <>
-                        <div
-                          className="fixed inset-0 z-30 cursor-default"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setActiveDocMenu(null);
-                          }}
-                        />
-                        <div
-                          onClick={(e) => e.stopPropagation()}
-                          className="absolute right-0 top-full mt-1.5 w-32 rounded-[14px] bg-white dark:bg-[#171C30] border border-black/10 dark:border-white/[0.08] shadow-xl p-1 z-40 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-100"
-                        >
-                          <button
-                            type="button"
-                            onClick={() => handleDocAction('view', 'invoice')}
-                            className="flex w-full items-center gap-2 px-2.5 py-1.5 rounded-[10px] text-[12px] font-medium text-slate-800 dark:text-[#F0F3FA] hover:bg-slate-100 dark:hover:bg-[#252C47] transition-colors cursor-pointer"
-                          >
-                            <Eye className="h-3.5 w-3.5 text-slate-500 dark:text-[#A6AFC8]" />
-                            <span>View</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDocAction('download', 'invoice')}
-                            className="flex w-full items-center gap-2 px-2.5 py-1.5 rounded-[10px] text-[12px] font-medium text-slate-800 dark:text-[#F0F3FA] hover:bg-slate-100 dark:hover:bg-[#252C47] transition-colors cursor-pointer"
-                          >
-                            <Download className="h-3.5 w-3.5 text-slate-500 dark:text-[#A6AFC8]" />
-                            <span>Download</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDocAction('delete', 'invoice')}
-                            className="flex w-full items-center gap-2 px-2.5 py-1.5 rounded-[10px] text-[12px] font-medium text-red-600 dark:text-[#FFA39B] hover:bg-red-50 dark:hover:bg-[rgba(255,125,115,.1)] transition-colors cursor-pointer"
-                          >
-                            <Trash2 className="h-3.5 w-3.5 text-red-500 dark:text-[#FFA39B]" />
-                            <span>Delete</span>
-                          </button>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </div>
-
-                {/* Realistic Miniature Invoice Document Preview */}
-                <div className="w-full flex-1 min-h-0 rounded-[12px] bg-white dark:bg-[#11162A] p-2 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:shadow-none border border-slate-200/80 dark:border-white/[0.08] text-[6.5px] leading-tight text-slate-600 dark:text-[#A6AFC8] font-sans overflow-hidden flex flex-col justify-between">
-                  {/* Invoice Top Header */}
-                  <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/[0.08] pb-1">
-                    <div>
-                      <div className="font-extrabold text-[7px] sm:text-[7.5px] tracking-wide text-slate-900 dark:text-[#F0F3FA] uppercase">
-                        TAX INVOICE
-                      </div>
-                      <div className="text-[5.5px] sm:text-[6px] text-slate-500 dark:text-[#8E98B4]">#INV-84920</div>
-                    </div>
-                    <div className="text-[5.5px] sm:text-[6px] font-semibold text-emerald-600 dark:text-[#86DBA8] bg-emerald-50 dark:bg-[rgba(120,214,160,.14)] px-1 py-0.5 rounded">
-                      PAID
-                    </div>
-                  </div>
-
-                  {/* Invoice Items summary */}
-                  <div className="space-y-1 py-0.5">
-                    <div className="flex justify-between items-center text-[6px] sm:text-[6.5px]">
-                      <span className="font-medium text-slate-800 dark:text-[#C9D0E8] truncate pr-1">
-                        {appliance.n || 'Appliance Unit'}
-                      </span>
-                      <span className="font-bold text-slate-900 dark:text-[#F0F3FA] flex-none">
-                        {appliance.p ? `₹${appliance.p.toLocaleString()}` : '₹34,990'}
-                      </span>
-                    </div>
-                    <div className="flex justify-between text-[5.5px] text-slate-500 dark:text-[#8E98B4]">
-                      <span>Store: {appliance.s || 'Authorized Dealer'}</span>
-                      <span>Qty: 1</span>
-                    </div>
-                  </div>
-
-                  {/* Total & Barcode bottom footer */}
-                  <div className="pt-1 border-t border-dashed border-slate-200 dark:border-white/[0.08] flex items-center justify-between">
-                    <div className="flex gap-0.5 items-end h-2.5">
-                      <span className="w-[1.5px] h-2.5 bg-slate-800 dark:bg-slate-300 inline-block" />
-                      <span className="w-[1px] h-2 bg-slate-800 dark:bg-slate-300 inline-block" />
-                      <span className="w-[2px] h-2.5 bg-slate-800 dark:bg-slate-300 inline-block" />
-                      <span className="w-[1px] h-1.5 bg-slate-800 dark:bg-slate-300 inline-block" />
-                      <span className="w-[1.5px] h-2 bg-slate-800 dark:bg-slate-300 inline-block" />
-                      <span className="w-[2px] h-2.5 bg-slate-800 dark:bg-slate-300 inline-block" />
-                    </div>
-                    <span className="font-extrabold text-[6.5px] sm:text-[7px] text-slate-950 dark:text-[#F0F3FA]">
-                      Verified
-                    </span>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Card 2: warranty card (Google Drive Liquid Glass square style) */}
-            {!deletedDocs.includes('warranty') && (
-              <div
-                onClick={() => onShowToast('Opening warranty card.pdf')}
-                className="group/doc cursor-pointer rounded-[22px] bg-[#EEF2F6]/90 dark:bg-[#171C30] backdrop-blur-2xl border border-white/80 dark:border-white/[0.07] p-[12px] transition-all hover:bg-white/95 dark:hover:bg-[#1C223A] active:scale-[0.98] flex flex-col aspect-square w-full min-h-0 select-none gap-2 relative shadow-none"
-              >
-                {/* Top Header: Solid Red Square PDF Badge, Title 'warranty card', 3-dots menu */}
-                <div className="flex items-center justify-between gap-1.5 flex-none min-w-0">
-                  <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
-                    {/* Google Drive Red PDF badge */}
-                    <div className="flex h-5 w-5 flex-none items-center justify-center rounded-[5px] bg-[#EA4335] text-white shadow-xs">
-                      <span className="text-[7.5px] font-black tracking-tight leading-none">PDF</span>
-                    </div>
-                    <span className="text-[12.5px] sm:text-[13px] font-semibold text-slate-900 dark:text-[#F0F3FA] truncate">
-                      warranty card
-                    </span>
-                  </div>
-
-                  {/* 3-dots Menu Button & Dropdown */}
-                  <div className="relative flex-none">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActiveDocMenu(activeDocMenu === 'warranty' ? null : 'warranty');
-                      }}
-                      className="flex-none -mr-0.5 p-1 rounded-full text-slate-600 hover:text-slate-950 dark:text-[#A6AFC8] dark:hover:text-[#F0F3FA] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
-                      aria-label="Document options"
-                    >
-                      <MoreVertical className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                    </button>
-
-                    {activeDocMenu === 'warranty' && (
-                      <>
-                        <div
-                          className="fixed inset-0 z-30 cursor-default"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setActiveDocMenu(null);
-                          }}
-                        />
-                        <div
-                          onClick={(e) => e.stopPropagation()}
-                          className="absolute right-0 top-full mt-1.5 w-32 rounded-[14px] bg-white dark:bg-[#171C30] border border-black/10 dark:border-white/[0.08] shadow-xl p-1 z-40 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-100"
-                        >
-                          <button
-                            type="button"
-                            onClick={() => handleDocAction('view', 'warranty')}
-                            className="flex w-full items-center gap-2 px-2.5 py-1.5 rounded-[10px] text-[12px] font-medium text-slate-800 dark:text-[#F0F3FA] hover:bg-slate-100 dark:hover:bg-[#252C47] transition-colors cursor-pointer"
-                          >
-                            <Eye className="h-3.5 w-3.5 text-slate-500 dark:text-[#A6AFC8]" />
-                            <span>View</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDocAction('download', 'warranty')}
-                            className="flex w-full items-center gap-2 px-2.5 py-1.5 rounded-[10px] text-[12px] font-medium text-slate-800 dark:text-[#F0F3FA] hover:bg-slate-100 dark:hover:bg-[#252C47] transition-colors cursor-pointer"
-                          >
-                            <Download className="h-3.5 w-3.5 text-slate-500 dark:text-[#A6AFC8]" />
-                            <span>Download</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDocAction('delete', 'warranty')}
-                            className="flex w-full items-center gap-2 px-2.5 py-1.5 rounded-[10px] text-[12px] font-medium text-red-600 dark:text-[#FFA39B] hover:bg-red-50 dark:hover:bg-[rgba(255,125,115,.1)] transition-colors cursor-pointer"
-                          >
-                            <Trash2 className="h-3.5 w-3.5 text-red-500 dark:text-[#FFA39B]" />
-                            <span>Delete</span>
-                          </button>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </div>
-
-                {/* Realistic Miniature Warranty Certificate Document Preview */}
-                <div className="w-full flex-1 min-h-0 rounded-[12px] bg-white dark:bg-[#11162A] p-2 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:shadow-none border border-slate-200/80 dark:border-white/[0.08] text-[6.5px] leading-tight text-slate-600 dark:text-[#A6AFC8] font-sans overflow-hidden flex flex-col justify-between">
-                  {/* Warranty Top Header */}
-                  <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/[0.08] pb-1">
-                    <div>
-                      <div className="font-extrabold text-[7px] sm:text-[7.5px] tracking-wide text-blue-900 dark:text-[#B4C2FF] uppercase">
-                        WARRANTY
-                      </div>
-                      <div className="text-[5.5px] sm:text-[6px] text-slate-500 dark:text-[#8E98B4]">Certificate of Cover</div>
-                    </div>
-                    <div className="text-[5.5px] sm:text-[6px] font-bold text-amber-700 dark:text-[#F6C873] bg-amber-50 dark:bg-[rgba(245,194,107,.15)] px-1 py-0.5 rounded border border-amber-200/50 dark:border-transparent">
-                      {appliance.w ? `${appliance.w} Mo` : '24 Mo'}
-                    </div>
-                  </div>
-
-                  {/* Serial & Coverage Details */}
-                  <div className="space-y-1 py-0.5">
-                    <div className="flex justify-between items-center text-[6px] sm:text-[6.5px]">
-                      <span className="font-medium text-slate-700 dark:text-[#C9D0E8]">Model ID:</span>
-                      <span className="font-mono font-semibold text-slate-900 dark:text-[#F0F3FA] truncate pl-1">
-                        {appliance.sn || 'SN-7840192A'}
-                      </span>
-                    </div>
-                    <div className="text-[5.5px] text-slate-500 dark:text-[#8E98B4] truncate">
-                      Comprehensive parts & labor warranty
-                    </div>
-                  </div>
-
-                  {/* Official Stamp & Security Seal */}
-                  <div className="pt-1 border-t border-slate-200 dark:border-white/[0.08] flex items-center justify-between">
-                    <span className="text-[5.5px] text-slate-500 dark:text-[#8E98B4] uppercase font-semibold">
-                      Authorized Seal
-                    </span>
-                    <div className="flex items-center gap-1">
-                      <span className="h-2 w-2 rounded-full border border-blue-600 dark:border-[#B4C2FF] flex items-center justify-center text-[4px] font-black text-blue-600 dark:text-[#B4C2FF]">
-                        ✓
-                      </span>
-                      <span className="font-bold text-[6px] text-blue-700 dark:text-[#B4C2FF]">
-                        Active
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Empty state if both documents are deleted */}
-            {deletedDocs.includes('invoice') && deletedDocs.includes('warranty') && (
+            {docs.length === 0 && (
               <div className="col-span-2 py-6 px-4 text-center rounded-[20px] bg-[#EEF2F6]/60 dark:bg-[#171C30]/60 border border-dashed border-slate-300 dark:border-white/10">
-                <p className="text-[13px] font-semibold text-slate-600 dark:text-[#A6AFC8]">
-                  No documents attached
-                </p>
-                <p className="text-[11px] text-slate-400 dark:text-[#6D7796] mt-0.5">
-                  Tap the + button above to upload an invoice or warranty card
+                <p className="text-[13px] font-semibold text-slate-600 dark:text-[#A6AFC8]">No documents yet</p>
+                <p className="text-[12px] text-slate-500 dark:text-[#8E98B4] mt-0.5">
+                  Tap Upload to add an invoice or warranty card
                 </p>
               </div>
             )}
@@ -593,11 +357,11 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                       <b className="font-bold text-slate-900 dark:text-[#F0F3FA]">
                         {formatDate(record.date)}
                       </b>
-                      {record.cost && (
+                      {record.cost ? (
                         <span className="font-bold text-[#4C7A5A] dark:text-[#86DBA8]">
-                          ₹{record.cost.toLocaleString('en-IN')}
+                          {formatPrice(record.cost)}
                         </span>
-                      )}
+                      ) : null}
                     </div>
                     {record.technician && (
                       <p className="mt-0.5 text-[12px] font-medium text-slate-600 dark:text-[#A6AFC8]">
@@ -617,7 +381,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
               </div>
             ) : (
               <p className="text-center text-[12.5px] font-medium text-slate-500 dark:text-[#A6AFC8] py-3">
-                No previous service records logged yet.
+                No services recorded yet.
               </p>
             )}
           </div>
@@ -748,11 +512,18 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                   </div>
                 </div>
 
+                {pickerError && (
+                  <p role="alert" className="mt-3 text-center text-[12.5px] font-semibold text-[#B3402D] dark:text-[#FFA39B]">
+                    {pickerError}
+                  </p>
+                )}
+
                 {/* OK Action Button */}
                 <button
                   type="button"
+                  disabled={pickerError !== null}
                   onClick={() => setSheetStep('notes')}
-                  className="w-full py-3.5 rounded-full font-bold text-[15px] text-white bg-[#1F2A44] hover:bg-[#151D30] dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_8px_24px_rgba(31,42,68,0.22)] dark:shadow-[0_8px_24px_rgba(180,194,255,0.2)] transition-all active:scale-[0.98] cursor-pointer mt-6"
+                  className="disabled:opacity-40 disabled:cursor-not-allowed w-full py-3.5 rounded-full font-bold text-[15px] text-white bg-[#1F2A44] hover:bg-[#151D30] dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_8px_24px_rgba(31,42,68,0.22)] dark:shadow-[0_8px_24px_rgba(180,194,255,0.2)] transition-all active:scale-[0.98] cursor-pointer mt-6"
                 >
                   OK
                 </button>
@@ -794,7 +565,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                       Service Date
                     </span>
                     <span className="text-[15px] font-bold text-slate-900 dark:text-[#F0F3FA] mt-0.5 block">
-                      {formatDate(formatDayToIso(pickerYear, pickerMonth, safePickerDay))}
+                      {formatDate(pickedDate)}
                     </span>
                   </div>
                   <button

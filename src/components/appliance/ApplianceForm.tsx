@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { ArrowLeft, FileText, Camera, Sparkles, ChevronDown, Check, ShieldAlert, Plus, Minus } from 'lucide-react';
 import { Appliance, ApplianceCategoryKey } from '../../types/appliance';
 import { CATEGORIES } from '../../constants/categories';
-import { getSmartSuggestion, getTodayOffsetString } from '../../services/statusEngine';
+import { describeSuggestion, getSmartSuggestion, getTodayOffsetString } from '../../services/statusEngine';
 import { AiExtractionSheet, ExtractedBillData } from './AiExtractionSheet';
 
 interface ApplianceFormProps {
@@ -12,20 +12,21 @@ interface ApplianceFormProps {
   onCancel: () => void;
 }
 
-const MOCK_AI_EXTRACTION: Record<'bill' | 'scan', ExtractedBillData> = {
+// Scanning isn't built yet: these are example results, and the screens label them as samples.
+const SAMPLE_SCAN: Record<'bill' | 'scan', ExtractedBillData> = {
   bill: {
-    n: 'Samsung Double Door Refrigerator',
-    b: 'Samsung',
-    c: 'fridge',
+    n: 'Living room TV',
+    b: 'Sony',
+    c: 'tv',
     pd: getTodayOffsetString(-20),
-    p: 42500,
-    s: 'Vijay Sales, Kochi',
+    p: 54990,
+    s: 'Vijay Sales',
   },
   scan: {
-    n: 'LG 1.5 Ton Split AC',
-    b: 'LG',
-    c: 'ac',
-    sn: 'LS-Q18YNZA',
+    n: 'Bathroom geyser',
+    b: 'AO Smith',
+    c: 'gy',
+    sn: 'HSE-SDS-15',
   },
 };
 
@@ -81,11 +82,11 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
 
   const handleSimulateAi = (type: 'bill' | 'scan', fileName?: string) => {
     setPendingDocName(fileName || (type === 'bill' ? 'Purchase_invoice.pdf' : null));
-    setBusyMessage(type === 'bill' ? '✨ Reading your invoice…' : '✨ Looking up barcode…');
+    setBusyMessage('Loading a sample result…');
 
     setTimeout(() => {
       setBusyMessage(null);
-      const mockResult = MOCK_AI_EXTRACTION[type];
+      const mockResult = SAMPLE_SCAN[type];
       setAiSheetData({
         ...mockResult,
         docName: fileName || (type === 'bill' ? 'Purchase_invoice.pdf' : undefined),
@@ -351,7 +352,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
             {aiFilledKeys.size > 0 && (
               <div className="flex items-center gap-1.5 text-[11.5px] font-semibold text-[#1F2A44] dark:text-[#B4C2FF] px-1">
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>Information extracted from document — verify below.</span>
+                <span>Sample details filled in. Change them to match yours.</span>
               </div>
             )}
 
@@ -377,6 +378,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
               <input
                 type="date"
                 value={purchaseDate}
+                max={getTodayOffsetString(0)}
                 onChange={(e) => setPurchaseDate(e.target.value)}
                 className="h-[48px] w-full rounded-[14px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA]"
               />
@@ -392,6 +394,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
                   <input
                     type="number"
                     inputMode="numeric"
+                    min={1}
                     placeholder="e.g. 24"
                     value={warranty}
                     onChange={(e) => setWarranty(e.target.value ? Number(e.target.value) : '')}
@@ -406,6 +409,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
                   <input
                     type="number"
                     inputMode="numeric"
+                    min={1}
                     placeholder="e.g. 12"
                     value={serviceInterval}
                     onChange={(e) => setServiceInterval(e.target.value ? Number(e.target.value) : '')}
@@ -423,11 +427,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
                 >
                   <span className="flex-none">💡</span>
                   <span className="flex-1 truncate">
-                    {smartSuggestion.serviceMonths > 0
-                      ? `Usually service is every ${smartSuggestion.serviceMonths} months. Tap to apply`
-                      : smartSuggestion.warrantyMonths > 0
-                      ? `Usually warranty is ${smartSuggestion.warrantyMonths} months. Tap to apply`
-                      : 'Apply typical suggestion. Tap to apply'}
+                    {describeSuggestion(smartSuggestion)}
                   </span>
                 </button>
               )}
@@ -442,7 +442,8 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
                 <input
                   type="number"
                   inputMode="numeric"
-                  placeholder="0"
+                  min={0}
+                  placeholder="e.g. 32990"
                   value={price}
                   onChange={(e) => setPrice(e.target.value ? Number(e.target.value) : '')}
                   className="h-[48px] w-full rounded-[14px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"

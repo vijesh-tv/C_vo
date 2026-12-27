@@ -85,17 +85,17 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
             </div>
             <div className="min-w-0 flex-1">
               <b className="block text-[14px] font-bold leading-tight text-slate-900 dark:text-[#F0F3FA]">
-                Reminders inactive for Guest Mode
+                Reminders are off for guests
               </b>
               <p className="mt-1 text-[12px] font-medium leading-relaxed text-[#9A6417] dark:text-[#F6C873]/90">
-                To receive warranty expiry emails and service alerts, register your account or provide your name and email.
+                Add your name and email to save them on this device. This is a demo, so no emails are sent yet.
               </p>
               <button
                 type="button"
                 onClick={onPromptGuest}
                 className="mt-3.5 inline-flex cursor-pointer items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11.5px] font-bold text-white bg-[#1F2A44] dark:bg-[#B4C2FF] dark:text-[#0D111E] transition-all active:scale-95 shadow-[0_4px_12px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_12px_rgba(180,194,255,0.2)]"
               >
-                <span>Activate Reminders</span>
+                <span>Add your details</span>
                 <span>→</span>
               </button>
             </div>
@@ -167,7 +167,7 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
             className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA]"
           />
           <p className="text-[11px] font-medium text-slate-500 dark:text-[#A6AFC8]">
-            New appliances will automatically begin tracking with this lead time.
+            Applies to every appliance with a service interval.
           </p>
         </div>
       </div>
@@ -198,6 +198,7 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
             <input
               disabled
               value={settings.userEmail}
+              placeholder="No email added yet"
               className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium opacity-60 cursor-not-allowed bg-slate-100 dark:bg-[#11162A]/60 border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#C9D0E8]"
             />
           </div>
@@ -265,18 +266,17 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
 
   // Calendar Sync Sub-screen
   const renderCalendar = () => {
-    const now = Date.now();
     const upcomingEvents: { title: string; date: number }[] = [];
 
     appliances.forEach((a) => {
       const st = statuses.get(a.id);
-      if (st?.expiryDate && st.expiryDate > now) {
+      if (st?.expiryDate && st.warrantyDays! >= 0) {
         upcomingEvents.push({
           title: `${a.n} · warranty ends`,
           date: st.expiryDate,
         });
       }
-      if (st?.nextServiceDate && st.nextServiceDate > now) {
+      if (st?.nextServiceDate && st.serviceDays! >= 0) {
         upcomingEvents.push({
           title: `${a.n} · service due`,
           date: st.nextServiceDate,
@@ -300,20 +300,20 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
               Google Calendar
             </b>
             <span className="text-[11px] font-medium" style={{ color: 'var(--t2)' }}>
-              {settings.cal ? 'Connected (simulated)' : 'Add warranty and service dates'}
+              {settings.cal ? 'Demo: showing what would sync' : 'Add warranty and service dates'}
             </span>
           </div>
           {renderSwitch(settings.cal, () => {
             const next = !settings.cal;
             onUpdateSettings((s) => ({ ...s, cal: next }));
-            onShowToast(next ? 'Google Calendar connected ✓' : 'Calendar disconnected');
+            onShowToast(next ? 'Calendar preview on (demo)' : 'Calendar preview off');
           })}
         </div>
 
         {settings.cal ? (
           <div>
             <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--t2)' }}>
-              Next events added to calendar
+              Dates that would sync
             </div>
             <div
               className="divide-y overflow-hidden rounded-2xl"
@@ -343,7 +343,7 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
           </div>
         ) : (
           <p className="text-[12px] font-medium" style={{ color: 'var(--t2)' }}>
-            Dates sync as all-day events, so reminders reach you outside email too.
+            Turn on to see which dates would be added. This demo isn't connected to Google Calendar.
           </p>
         )}
       </div>
@@ -429,7 +429,7 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
   const renderSetupHealth = () => {
     const incomplete = appliances.filter((a) => {
       const st = statuses.get(a.id);
-      return st?.kind === 'gray';
+      return st?.needsDetails;
     });
 
     return (
@@ -440,10 +440,10 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
             {incomplete.map((a) => {
               const missingFields: string[] = [];
               if (!a.pd) missingFields.push('purchase date');
-              if (!a.w) missingFields.push('warranty duration');
+              if (!a.w) missingFields.push('warranty period');
               const missingText =
                 missingFields.length > 0
-                  ? `Missing ${missingFields.join(' and ')}. Add details to enable warranty tracking & alerts.`
+                  ? `Add the ${missingFields.join(' and ')} to track when the warranty ends.`
                   : 'Add details to enable automated reminders and warranty tracking.';
 
               const incompleteNotif: AppNotification = {
@@ -452,7 +452,7 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
                 applianceName: a.n,
                 applianceCategory: a.c,
                 type: 'incomplete',
-                title: 'Finish setup',
+                title: 'Details missing',
                 description: missingText,
                 isRead: false,
                 priority: 'info',
@@ -477,10 +477,10 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
               <CheckCircle2 className="h-7 w-7" strokeWidth={2} />
             </div>
             <b className="block text-[16px] font-bold text-slate-900 dark:text-[#F0F3FA]">
-              100% Configured! 🎉
+              All details added
             </b>
             <p className="mt-1 text-[12.5px] font-medium text-slate-500 dark:text-[#A6AFC8] max-w-xs mx-auto">
-              Every appliance in your home has its warranty and service tracking fully active.
+              Every appliance has a purchase date and warranty period.
             </p>
           </div>
         )}

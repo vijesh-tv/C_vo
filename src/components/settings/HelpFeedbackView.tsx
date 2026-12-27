@@ -39,7 +39,7 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
     {
       icon: <FileText className="h-5 w-5 text-slate-800 dark:text-slate-200" strokeWidth={1.8} />,
       title: '1. Add Appliances & Upload Bills',
-      desc: 'Tap (+) to add appliances. Upload invoices or bills using the primary Upload button. Coverly keeps receipts secure in your Document Vault for future warranty claims.',
+      desc: 'Tap (+) to add appliances. Upload invoices or bills using the primary Upload button. In this demo only the file name is saved, not the file itself.',
     },
     {
       icon: <ShieldCheck className="h-5 w-5 text-emerald-700 dark:text-emerald-400" strokeWidth={1.8} />,
@@ -61,15 +61,15 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
   const faqs = [
     {
       q: 'What do the 5 statuses mean?',
-      a: 'Overdue means a scheduled service date has passed. Due soon alerts you within 30 days of warranty expiration or service. Expired indicates warranty has ended with no overdue service. Incomplete means purchase date or warranty duration is missing. All good means everything is up to date.',
+      a: 'Each appliance shows one status, the most pressing first. Overdue: the service date has passed. Due soon: a service is due or the warranty ends within 30 days. Incomplete: the purchase date or warranty period is missing. Expired: the warranty has ended. All good: covered, with nothing due.',
     },
     {
       q: 'How do I log a completed service?',
-      a: 'Open the appliance page and tap the sticky "Add service details" button at the bottom. Select the service date, add any optional technician or cost notes, and save.',
+      a: 'Open the appliance page and tap the sticky "Add service details" button at the bottom. Select the service date, add a note if you like, and save.',
     },
     {
       q: 'Where are my uploaded warranty invoices stored?',
-      a: 'Uploaded PDF documents and receipt images are attached directly to each appliance record and previewable under the Documents section anytime.',
+      a: "This demo saves only the file name against the appliance, on this device. The file itself isn't uploaded or stored, so keep your original.",
     },
   ];
 
@@ -82,7 +82,7 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
       setIsSubmitting(false);
       setIsSubmitted(true);
       setFeedbackText('');
-      onShowToast('Feedback sent successfully! Thank you ✓');
+      onShowToast('Thanks! Feedback isn\'t sent in this demo');
     }, 600);
   };
 
@@ -174,10 +174,10 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
                 <CheckCircle2 className="h-7 w-7" />
               </div>
               <h3 className="text-[17px] font-extrabold text-slate-900 dark:text-[#F0F3FA]">
-                Thank you, {settings.userName}!
+                Thank you{settings.isGuest ? '' : `, ${settings.userName}`}!
               </h3>
               <p className="mt-2 text-[12.5px] leading-relaxed text-slate-600 dark:text-[#A6AFC8] font-medium">
-                Your feedback has been logged. Our engineering team reviews every note. If needed, we will follow up with you at <b className="text-slate-800 dark:text-[#F0F3FA]">{settings.userEmail}</b>.
+                This is a demo, so your note wasn't sent anywhere.
               </p>
               <button
                 type="button"

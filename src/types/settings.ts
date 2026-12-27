@@ -28,6 +28,7 @@ export interface AppNotification {
   type: 'service_overdue' | 'service_due' | 'warranty_expiring' | 'warranty_expired' | 'incomplete' | 'system';
   title: string;
   description: string;
+  summary?: string; // Short version for the home card, where only one line fits
   timeAgo?: string;
   isRead: boolean;
   priority: 'urgent' | 'warning' | 'info';

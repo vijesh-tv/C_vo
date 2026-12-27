@@ -1,12 +1,12 @@
 import React from 'react';
 import { Appliance, ApplianceStatus } from '../../types/appliance';
 import { CategoryIcon } from '../common/CategoryIcon';
-import { getDaysDiff } from '../../services/statusEngine';
 
 interface NeedsAttentionGridProps {
   appliances: Appliance[];
   statuses: Map<number, ApplianceStatus>;
   onSelectAppliance: (id: number) => void;
+  totalCount?: number;
   onViewAll?: () => void;
 }
 
@@ -14,49 +14,10 @@ export const NeedsAttentionGrid: React.FC<NeedsAttentionGridProps> = ({
   appliances,
   statuses,
   onSelectAppliance,
+  totalCount = appliances.length,
   onViewAll,
 }) => {
   if (appliances.length === 0) return null;
-
-  // Friendly title formatter matching the visual design
-  const getShortTitle = (a: Appliance) => {
-    if (a.c === 'wp' && (a.n.toLowerCase().includes('water') || a.n.toLowerCase().includes('ro') || a.n.toLowerCase().includes('purifier'))) {
-      return 'Water Purifier';
-    }
-    if (a.c === 'ac') {
-      return a.n.includes('AC') ? (a.n.length > 20 ? 'AC Master Bedroom' : a.n) : 'AC Master Bedroom';
-    }
-    if (a.c === 'wm') {
-      return 'Washing Machine';
-    }
-    if (a.c === 'fridge') {
-      return 'Refrigerator';
-    }
-    if (a.c === 'mw') {
-      return 'Microwave';
-    }
-    return a.n;
-  };
-
-  // Get concise subtitle matching the design (e.g. "Service overdue, 29 days" / "Warranty end, 15 days")
-  const getSubtitle = (st: ApplianceStatus) => {
-    if (st.nextServiceDate && st.nextServiceDate < Date.now()) {
-      const overdueDays = Math.max(1, -getDaysDiff(st.nextServiceDate));
-      return `Service overdue, ${overdueDays} days`;
-    }
-    if (st.expiryDate && st.expiryDate < Date.now()) {
-      return 'Warranty expired';
-    }
-    if (st.expiryDate) {
-      const daysLeft = Math.max(0, getDaysDiff(st.expiryDate));
-      return `Warranty end, ${daysLeft} days`;
-    }
-    if (st.nextServiceDate) {
-      const daysLeft = Math.max(0, getDaysDiff(st.nextServiceDate));
-      return `Service in ${daysLeft} days`;
-    }
-    return st.headline;
-  };
 
   return (
     <section className="px-5 pb-4">
@@ -70,7 +31,7 @@ export const NeedsAttentionGrid: React.FC<NeedsAttentionGridProps> = ({
             onClick={onViewAll}
             className="text-[14px] font-semibold text-[#4A6FA5] hover:text-[#1F2A44] dark:text-[#B4C2FF] dark:hover:text-white transition-colors cursor-pointer"
           >
-            View all
+            View all {totalCount}
           </button>
         )}
       </div>
@@ -80,13 +41,12 @@ export const NeedsAttentionGrid: React.FC<NeedsAttentionGridProps> = ({
           const st = statuses.get(Number(appliance.id));
           const pillText = st?.pillText || 'Due soon';
           const isOverdueOrExpired = st?.statusType === 'Overdue' || st?.statusType === 'Expired';
-          const subtitle = st ? getSubtitle(st) : '';
 
           return (
             <div
               key={appliance.id}
               onClick={() => onSelectAppliance(appliance.id)}
-              className="group relative flex flex-col justify-between h-[126px] p-3.5 sm:p-4 rounded-[22px] bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] cursor-pointer transition-all hover:bg-white/85 dark:hover:bg-[#1C223A] active:scale-[0.98] shadow-none"
+              className="group relative flex flex-col gap-3 min-h-[126px] p-3.5 sm:p-4 rounded-[22px] bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] cursor-pointer transition-all hover:bg-white/85 dark:hover:bg-[#1C223A] active:scale-[0.98] shadow-none"
             >
               {/* Top Row: Category Icon in Squircle & Status Pill */}
               <div className="flex items-start justify-between">
@@ -112,10 +72,10 @@ export const NeedsAttentionGrid: React.FC<NeedsAttentionGridProps> = ({
               {/* Bottom Content: Name & Subtitle */}
               <div>
                 <b className="block text-[15px] sm:text-[16px] font-bold leading-snug text-slate-900 dark:text-[#F0F3FA] truncate">
-                  {getShortTitle(appliance)}
+                  {appliance.n}
                 </b>
-                <span className="block text-[13px] font-normal text-slate-500 dark:text-[#A6AFC8] truncate mt-0.5 tabular-nums">
-                  {subtitle}
+                <span className="block text-[13px] font-normal text-slate-500 dark:text-[#A6AFC8] leading-snug mt-0.5 tabular-nums">
+                  {st?.detail}
                 </span>
               </div>
             </div>

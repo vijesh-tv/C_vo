@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { CATEGORIES } from '../../constants/categories';
 import { ApplianceCategoryKey } from '../../types/appliance';
-import { formatDate } from '../../services/statusEngine';
+import { describeSuggestion, formatDate, formatPrice } from '../../services/statusEngine';
 import { Sparkles, Check } from 'lucide-react';
 import { CategoryIcon } from '../common/CategoryIcon';
 import { ModalShell } from '../common/ModalShell';
@@ -58,7 +58,7 @@ export const AiExtractionSheet: React.FC<AiExtractionSheetProps> = ({
       ),
     },
     data.pd ? { label: 'Purchase date', value: formatDate(data.pd) } : null,
-    data.p ? { label: 'Price', value: `₹${data.p.toLocaleString('en-IN')}` } : null,
+    data.p ? { label: 'Price', value: formatPrice(data.p) } : null,
     data.s ? { label: 'Store', value: data.s } : null,
     data.sn ? { label: 'Model / Serial', value: data.sn } : null,
   ].filter(Boolean) as { label: string; value: React.ReactNode }[];
@@ -80,11 +80,11 @@ export const AiExtractionSheet: React.FC<AiExtractionSheetProps> = ({
       <div className="flex items-center gap-2">
         <Sparkles className="h-5 w-5" style={{ color: 'var(--ac)' }} />
         <h2 className="text-[17px] font-bold" style={{ color: 'var(--ink)' }}>
-          AI found these details
+          Sample scan result
         </h2>
       </div>
       <p className="mt-0.5 text-[11px] font-medium" style={{ color: 'var(--t2)' }}>
-        Quick check — do they look right?
+        Scanning isn't live in this demo. These are example details, not read from your file.
       </p>
 
         {/* Extracted Details Card */}
@@ -113,7 +113,7 @@ export const AiExtractionSheet: React.FC<AiExtractionSheetProps> = ({
                     color: 'var(--ac)',
                   }}
                 >
-                  AI
+                  Sample
                 </span>
               </div>
             </div>
@@ -178,11 +178,7 @@ export const AiExtractionSheet: React.FC<AiExtractionSheetProps> = ({
           >
             <span>💡</span>
             <span className="flex-1 truncate">
-              {smartSuggestion.serviceMonths > 0
-                ? `Usually service is every ${smartSuggestion.serviceMonths} months. Tap to apply`
-                : smartSuggestion.warrantyMonths > 0
-                ? `Usually warranty is ${smartSuggestion.warrantyMonths} months. Tap to apply`
-                : 'Apply typical suggestion. Tap to apply'}
+              {describeSuggestion(smartSuggestion)}
             </span>
           </button>
         )}
@@ -193,7 +189,7 @@ export const AiExtractionSheet: React.FC<AiExtractionSheetProps> = ({
           className="mt-4.5 mb-1.5 h-[50px] w-full cursor-pointer rounded-full font-semibold text-[15px] text-white transition-transform active:scale-[0.98]"
           style={{ backgroundColor: 'var(--btn)' }}
         >
-          Looks good, save
+          Save sample appliance
         </button>
 
         <button

@@ -51,9 +51,12 @@ export type SystemStatusType =
 export interface ApplianceStatus {
   kind: StatusKind;
   statusType: SystemStatusType;
-  headline: string;
   pillText: SystemStatusType;
+  detail: string; // One short line that explains the status, used on every screen
   expiryDate: number | null; // epoch ms
   nextServiceDate: number | null; // epoch ms
-  needsDetails?: boolean;
+  lastServiceDate: string | null; // YYYY-MM-DD
+  warrantyDays: number | null; // days until the warranty ends (negative = ended)
+  serviceDays: number | null; // days until the next service (negative = late)
+  needsDetails: boolean; // purchase date or warranty period is missing
 }

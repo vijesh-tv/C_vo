@@ -1,6 +1,6 @@
 import { Appliance, ApplianceStatus } from '../types/appliance';
 import { AppNotification } from '../types/settings';
-import { getDaysDiff, formatSpan } from './statusEngine';
+import { DUE_SOON_DAYS, formatDate, formatShortDate, formatSpan, toIsoDate } from './statusEngine';
 
 const STORAGE_KEY_READ_NOTIFS = 'homeguard_read_notif_ids';
 
@@ -23,6 +23,10 @@ export function saveReadNotificationIds(ids: Set<string>): void {
   }
 }
 
+/**
+ * One alert per thing that needs attention. An appliance can have two at once,
+ * for example a late service and a warranty that is about to end.
+ */
 export function generateNotifications(
   appliances: Appliance[],
   statuses: Map<number, ApplianceStatus>,
@@ -34,133 +38,95 @@ export function generateNotifications(
     const st = statuses.get(appliance.id);
     if (!st) return;
 
-    // 1. Overdue: Service date has passed
-    if (st.statusType === 'Overdue' && st.nextServiceDate) {
-      const daysOverdue = -getDaysDiff(st.nextServiceDate);
-      const id = `notif-overdue-${appliance.id}-${appliance.ls || 'none'}`;
+    const add = (n: Omit<AppNotification, 'applianceId' | 'applianceName' | 'applianceCategory' | 'isRead'>) =>
       notifs.push({
-        id,
+        ...n,
         applianceId: appliance.id,
         applianceName: appliance.n,
         applianceCategory: appliance.c,
-        statusType: 'Overdue',
-        type: 'service_overdue',
-        title: 'Service overdue',
-        description: `Service date has passed by ${formatSpan(daysOverdue)}. Schedule maintenance to keep your appliance running smoothly.`,
-        timeAgo: 'now',
-        isRead: readIds.has(id),
-        priority: 'urgent',
-        actionLabel: 'Mark serviced',
+        isRead: readIds.has(n.id),
       });
-    }
 
-    // 2. Due soon: Warranty ends or service is due within 30 days
-    else if (st.statusType === 'Due soon') {
-      const warDays = st.expiryDate ? getDaysDiff(st.expiryDate) : null;
-      const svcDays = st.nextServiceDate ? getDaysDiff(st.nextServiceDate) : null;
+    // The due date is part of the id, so the next service or warranty raises a new, unread alert
+    const key = (ts: number) => `${appliance.id}-${toIsoDate(new Date(ts))}`;
 
-      const isWarSoon = warDays !== null && warDays >= 0 && warDays <= 30;
-      const isSvcSoon = svcDays !== null && svcDays >= 0 && svcDays <= 30;
-
-      const id = `notif-duesoon-${appliance.id}`;
-
-      let title = 'Due soon';
-      let description = 'Warranty ends or service is due within 30 days.';
-      let actionLabel = 'View details';
-
-      if (isWarSoon && isSvcSoon) {
-        title = `Warranty (${warDays}d) & Service (${svcDays}d) due soon`;
-        description = `Warranty expires in ${warDays} days and scheduled service is due in ${svcDays} days.`;
-        actionLabel = 'Check appliance';
-      } else if (isWarSoon) {
-        title = `Warranty ending in ${warDays} days`;
-        description = `Standard coverage closes soon. Review warranty card or book pre-expiry inspection.`;
-        actionLabel = 'Check warranty';
-      } else if (isSvcSoon) {
-        title = `Service due in ${svcDays} days`;
-        description = `Periodic maintenance check is approaching within 30 days.`;
-        actionLabel = 'Mark serviced';
+    // 1. Service
+    if (st.nextServiceDate !== null && st.serviceDays !== null) {
+      const due = formatDate(st.nextServiceDate);
+      if (st.serviceDays < 0) {
+        add({
+          id: `service-late-${key(st.nextServiceDate)}`,
+          statusType: 'Overdue',
+          type: 'service_overdue',
+          title: 'Service overdue',
+          summary: `Was due ${formatShortDate(st.nextServiceDate)}, ${formatSpan(st.serviceDays)} late`,
+          description: `This was due on ${due}, ${formatSpan(st.serviceDays)} ago. Book a service to keep it running well.`,
+          priority: 'urgent',
+          actionLabel: 'Mark serviced',
+        });
+      } else if (st.serviceDays <= DUE_SOON_DAYS) {
+        const when = st.serviceDays === 0 ? 'today' : `in ${formatSpan(st.serviceDays)}`;
+        add({
+          id: `service-due-${key(st.nextServiceDate)}`,
+          statusType: 'Due soon',
+          type: 'service_due',
+          title: `Service due ${when}`,
+          summary: `Due on ${due}`,
+          description: `The next service is due on ${due}.`,
+          priority: 'warning',
+          actionLabel: 'Mark serviced',
+        });
       }
-
-      notifs.push({
-        id,
-        applianceId: appliance.id,
-        applianceName: appliance.n,
-        applianceCategory: appliance.c,
-        statusType: 'Due soon',
-        type: isSvcSoon ? 'service_due' : 'warranty_expiring',
-        title,
-        description,
-        timeAgo: 'now',
-        isRead: readIds.has(id),
-        priority: 'warning',
-        actionLabel,
-      });
     }
 
-    // 3. Expired: Warranty has ended and nothing is overdue
-    else if (st.statusType === 'Expired') {
-      const id = `notif-expired-${appliance.id}`;
-      notifs.push({
-        id,
-        applianceId: appliance.id,
-        applianceName: appliance.n,
-        applianceCategory: appliance.c,
-        statusType: 'Expired',
-        type: 'warranty_expired',
-        title: 'Warranty expired',
-        description: 'Warranty has ended and nothing is overdue. Consider extended warranty or AMC.',
-        timeAgo: 'now',
-        isRead: readIds.has(id),
-        priority: 'urgent',
-        actionLabel: 'View details',
-      });
+    // 2. Warranty
+    if (st.expiryDate !== null && st.warrantyDays !== null) {
+      const ends = formatDate(st.expiryDate);
+      if (st.warrantyDays < 0) {
+        add({
+          id: `warranty-ended-${key(st.expiryDate)}`,
+          statusType: 'Expired',
+          type: 'warranty_expired',
+          title: 'Warranty ended',
+          summary: `Ended on ${ends}`,
+          description: `Cover ended on ${ends}. Consider an extended warranty or an AMC.`,
+          priority: 'info',
+          actionLabel: 'View details',
+        });
+      } else if (st.warrantyDays <= DUE_SOON_DAYS) {
+        const when = st.warrantyDays === 0 ? 'today' : `in ${formatSpan(st.warrantyDays)}`;
+        add({
+          id: `warranty-ending-${key(st.expiryDate)}`,
+          statusType: 'Due soon',
+          type: 'warranty_expiring',
+          title: `Warranty ends ${when}`,
+          summary: `Covered until ${ends}`,
+          description: `Cover ends on ${ends}. If anything needs fixing, claim it before then.`,
+          priority: 'warning',
+          actionLabel: 'Check warranty',
+        });
+      }
     }
 
-    // 4. Incomplete: Date or warranty missing
-    else if (st.statusType === 'Incomplete') {
-      const id = `notif-setup-${appliance.id}`;
-      notifs.push({
-        id,
-        applianceId: appliance.id,
-        applianceName: appliance.n,
-        applianceCategory: appliance.c,
+    // 3. Missing details
+    if (st.needsDetails) {
+      const missing = [!appliance.pd && 'purchase date', !appliance.w && 'warranty period'].filter(Boolean).join(' and ');
+      add({
+        id: `details-${appliance.id}-${missing.replace(/ /g, '-')}`,
         statusType: 'Incomplete',
         type: 'incomplete',
-        title: 'Incomplete details',
-        description: !appliance.pd
-          ? 'Purchase date missing. Add purchase date to start tracking coverage.'
-          : 'Warranty period missing. Add warranty months to track expiry.',
-        timeAgo: 'now',
-        isRead: readIds.has(id),
+        title: 'Details missing',
+        summary: `Add ${missing}`,
+        description: `Add the ${missing} to track when the warranty ends.`,
         priority: 'info',
-        actionLabel: 'Complete setup',
+        actionLabel: 'Add details',
       });
     }
   });
 
-  // 5. All Good Digest / System Shield notification
-  const digestId = 'notif-system-digest';
-  const totalAllGood = appliances.filter((a) => statuses.get(a.id)?.statusType === 'All good').length;
-  notifs.push({
-    id: digestId,
-    type: 'system',
-    applianceName: 'All Household Appliances',
-    applianceCategory: 'other',
-    statusType: 'All good',
-    title: 'All good',
-    description: `${totalAllGood} of ${appliances.length} appliances are in good standing with active warranty and up-to-date service.`,
-    timeAgo: 'now',
-    isRead: readIds.has(digestId),
-    priority: 'info',
-  });
-
-  // Sort by priority (urgent > warning > info) then unread status
-  return notifs.sort((a, b) => {
-    const pWeight = { urgent: 0, warning: 1, info: 2 };
-    if (pWeight[a.priority] !== pWeight[b.priority]) {
-      return pWeight[a.priority] - pWeight[b.priority];
-    }
-    return (a.isRead ? 1 : 0) - (b.isRead ? 1 : 0);
-  });
+  // Most urgent first, then unread before read
+  const weight = { urgent: 0, warning: 1, info: 2 };
+  return notifs.sort(
+    (a, b) => weight[a.priority] - weight[b.priority] || Number(a.isRead) - Number(b.isRead)
+  );
 }

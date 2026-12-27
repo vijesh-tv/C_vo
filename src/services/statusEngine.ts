@@ -3,138 +3,177 @@ import { BRAND_DEFAULTS, CATEGORIES } from '../constants/categories';
 
 export const ONE_DAY_MS = 86_400_000;
 
-export function getTodayOffsetString(daysOffset: number): string {
-  const d = new Date(Date.now() + daysOffset * ONE_DAY_MS);
-  return d.toISOString().slice(0, 10);
+/** Warranty or service this many days away (or fewer) counts as "Due soon". */
+export const DUE_SOON_DAYS = 30;
+
+/* --------------------------------------------------------------------------
+   Dates. Everything is a whole calendar day in the user's own time zone, so
+   "due today" is never shown as overdue and counts don't drift by a day.
+   -------------------------------------------------------------------------- */
+
+function startOfDay(value: number | string | Date): Date {
+  if (typeof value === 'string') {
+    const [y, m, d] = value.slice(0, 10).split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+  const x = new Date(value);
+  return new Date(x.getFullYear(), x.getMonth(), x.getDate());
 }
 
+export function toIsoDate(d: Date): string {
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${mm}-${dd}`;
+}
+
+export function getTodayOffsetString(daysOffset: number): string {
+  const d = startOfDay(new Date());
+  d.setDate(d.getDate() + daysOffset);
+  return toIsoDate(d);
+}
+
+/** Adds calendar months, keeping to the last day of shorter months (31 Jan + 1 = 28 Feb). */
 export function addMonths(dateStr: string, months: number): number {
-  const x = new Date(dateStr);
-  x.setMonth(x.getMonth() + months);
-  return x.getTime();
+  const base = startOfDay(dateStr);
+  const target = new Date(base.getFullYear(), base.getMonth() + months, 1);
+  const lastDay = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+  target.setDate(Math.min(base.getDate(), lastDay));
+  return target.getTime();
 }
 
 export function formatDate(timestampOrStr: number | string): string {
-  const d = new Date(timestampOrStr);
-  return d.toLocaleDateString('en-IN', {
+  return startOfDay(timestampOrStr).toLocaleDateString('en-IN', {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
   });
 }
 
+/** Day and month only, for lines where the year is obvious. */
+export function formatShortDate(timestamp: number): string {
+  return startOfDay(timestamp).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+}
+
+/** Whole days from today: 0 = today, negative = past. */
 export function getDaysDiff(timestamp: number): number {
-  return Math.round((timestamp - Date.now()) / ONE_DAY_MS);
+  return Math.round((startOfDay(timestamp).getTime() - startOfDay(new Date()).getTime()) / ONE_DAY_MS);
 }
 
-export function formatSpan(daysDiff: number): string {
-  if (daysDiff > 60) {
-    return `${Math.round(daysDiff / 30)} months`;
-  }
-  return `${daysDiff} days`;
+export function formatSpan(days: number): string {
+  const n = Math.abs(days);
+  if (n > 60) return `${Math.round(n / 30.44)} months`;
+  return n === 1 ? '1 day' : `${n} days`;
 }
 
+export function formatPrice(amount: number): string {
+  return `₹${amount.toLocaleString('en-IN')}`;
+}
+
+/* --------------------------------------------------------------------------
+   Status
+   -------------------------------------------------------------------------- */
+
+/** Most recent service, taken from the history so the two can't disagree. */
+export function getLastServiceDate(appliance: Appliance): string | null {
+  const dates = (appliance.serviceHistory || []).map((r) => r.date);
+  if (appliance.ls) dates.push(appliance.ls);
+  return dates.length > 0 ? dates.sort()[dates.length - 1] : null;
+}
+
+/**
+ * Each appliance gets exactly one status, the most pressing first:
+ * Overdue > Due soon > Incomplete > Expired > All good.
+ */
 export function calculateApplianceStatus(appliance: Appliance): ApplianceStatus {
-  const now = Date.now();
   const expiryDate = appliance.pd && appliance.w ? addMonths(appliance.pd, appliance.w) : null;
-  const baseServiceDate = appliance.ls || appliance.pd;
-  const nextServiceDate =
-    appliance.si && baseServiceDate
-      ? addMonths(baseServiceDate, appliance.si)
-      : null;
+  const lastServiceDate = getLastServiceDate(appliance);
+  const serviceBase = lastServiceDate || appliance.pd;
+  const nextServiceDate = appliance.si && serviceBase ? addMonths(serviceBase, appliance.si) : null;
 
-  // 1. Incomplete: Date or warranty missing
-  if (!appliance.pd) {
-    return {
-      kind: 'gray',
-      statusType: 'Incomplete',
-      headline: 'Add purchase date to track warranty →',
-      pillText: 'Incomplete',
-      expiryDate,
-      nextServiceDate,
-      needsDetails: true,
-    };
-  }
+  const warrantyDays = expiryDate !== null ? getDaysDiff(expiryDate) : null;
+  const serviceDays = nextServiceDate !== null ? getDaysDiff(nextServiceDate) : null;
+  const needsDetails = !appliance.pd || !appliance.w;
 
-  if (!appliance.w) {
-    return {
-      kind: 'gray',
-      statusType: 'Incomplete',
-      headline: 'Add warranty period →',
-      pillText: 'Incomplete',
-      expiryDate,
-      nextServiceDate,
-      needsDetails: true,
-    };
-  }
-
-  // Helper checks
-  const isServiceOverdue = Boolean(nextServiceDate && nextServiceDate < now);
-  const isWarrantyExpired = Boolean(expiryDate && expiryDate < now);
-
-  // 2. Overdue: Service date has passed
-  if (isServiceOverdue && nextServiceDate) {
-    const overdueDays = -getDaysDiff(nextServiceDate);
-    return {
-      kind: 'red',
-      statusType: 'Overdue',
-      headline: `Service overdue by ${formatSpan(overdueDays)}`,
-      pillText: 'Overdue',
-      expiryDate,
-      nextServiceDate,
-    };
-  }
-
-  // 3. Due soon: Warranty ends or service is due within 30 days
-  const warrantyDaysLeft = expiryDate ? getDaysDiff(expiryDate) : null;
-  const serviceDaysLeft = nextServiceDate ? getDaysDiff(nextServiceDate) : null;
-
-  const isWarrantyDueSoon =
-    warrantyDaysLeft !== null && warrantyDaysLeft >= 0 && warrantyDaysLeft <= 30;
-  const isServiceDueSoon =
-    serviceDaysLeft !== null && serviceDaysLeft >= 0 && serviceDaysLeft <= 30;
-
-  if (isWarrantyDueSoon || isServiceDueSoon) {
-    let headline = 'Maintenance due soon';
-    if (isWarrantyDueSoon && isServiceDueSoon) {
-      headline = `Warranty (${warrantyDaysLeft}d) & Service (${serviceDaysLeft}d) due soon`;
-    } else if (isWarrantyDueSoon) {
-      headline = `Warranty ends in ${warrantyDaysLeft} days`;
-    } else if (isServiceDueSoon) {
-      headline = `Service due in ${serviceDaysLeft} days`;
-    }
-
-    return {
-      kind: 'yellow',
-      statusType: 'Due soon',
-      headline,
-      pillText: 'Due soon',
-      expiryDate,
-      nextServiceDate,
-    };
-  }
-
-  // 4. Expired: Warranty has ended and nothing is overdue
-  if (isWarrantyExpired && !isServiceOverdue) {
-    return {
-      kind: 'red',
-      statusType: 'Expired',
-      headline: 'Warranty expired',
-      pillText: 'Expired',
-      expiryDate,
-      nextServiceDate,
-    };
-  }
-
-  // 5. All good: Everything else
-  return {
-    kind: 'green',
-    statusType: 'All good',
-    headline: expiryDate ? `Warranty till ${formatDate(expiryDate)}` : 'All good',
-    pillText: 'All good',
+  const common = {
     expiryDate,
     nextServiceDate,
+    lastServiceDate,
+    warrantyDays,
+    serviceDays,
+    needsDetails,
   };
+
+  // 1. Overdue: the service date has passed
+  if (serviceDays !== null && serviceDays < 0) {
+    return {
+      ...common,
+      kind: 'red',
+      statusType: 'Overdue',
+      pillText: 'Overdue',
+      detail: `Service ${formatSpan(serviceDays)} late`,
+    };
+  }
+
+  // 2. Due soon: service or warranty end is within DUE_SOON_DAYS
+  const serviceSoon = serviceDays !== null && serviceDays <= DUE_SOON_DAYS;
+  const warrantySoon = warrantyDays !== null && warrantyDays >= 0 && warrantyDays <= DUE_SOON_DAYS;
+  if (serviceSoon || warrantySoon) {
+    const serviceFirst = serviceSoon && (!warrantySoon || serviceDays! <= warrantyDays!);
+    return {
+      ...common,
+      kind: 'yellow',
+      statusType: 'Due soon',
+      pillText: 'Due soon',
+      detail: serviceFirst
+        ? serviceDays === 0
+          ? 'Service due today'
+          : `Service in ${formatSpan(serviceDays!)}`
+        : warrantyDays === 0
+        ? 'Warranty ends today'
+        : `Warranty ends in ${formatSpan(warrantyDays!)}`,
+    };
+  }
+
+  // 3. Incomplete: not enough details to track the warranty
+  if (needsDetails) {
+    return {
+      ...common,
+      kind: 'gray',
+      statusType: 'Incomplete',
+      pillText: 'Incomplete',
+      detail: !appliance.pd ? 'Add purchase date' : 'Add warranty period',
+    };
+  }
+
+  // 4. Expired: the warranty has ended
+  if (warrantyDays !== null && warrantyDays < 0) {
+    return {
+      ...common,
+      kind: 'red',
+      statusType: 'Expired',
+      pillText: 'Expired',
+      detail: `Warranty ended ${formatDate(expiryDate!)}`,
+    };
+  }
+
+  // 5. All good
+  return {
+    ...common,
+    kind: 'green',
+    statusType: 'All good',
+    pillText: 'All good',
+    detail: `Warranty till ${formatDate(expiryDate!)}`,
+  };
+}
+
+/* --------------------------------------------------------------------------
+   Suggestions
+   -------------------------------------------------------------------------- */
+
+export interface SmartSuggestion {
+  warrantyMonths: number;
+  serviceMonths: number;
+  source: string;
 }
 
 export function getSmartSuggestion(
@@ -142,7 +181,7 @@ export function getSmartSuggestion(
   categoryKey: string,
   existingAppliances: Appliance[],
   excludeId?: number | null
-): { warrantyMonths: number; serviceMonths: number; source: string } | null {
+): SmartSuggestion | null {
   if (!categoryKey) return null;
   const b = (brand || '').trim().toLowerCase();
 
@@ -188,4 +227,12 @@ export function getSmartSuggestion(
   }
 
   return null;
+}
+
+/** Says everything the suggestion will fill in, e.g. "Typical: 12-month warranty, service every 6 months". */
+export function describeSuggestion(s: SmartSuggestion): string {
+  const parts: string[] = [];
+  if (s.warrantyMonths > 0) parts.push(`${s.warrantyMonths}-month warranty`);
+  if (s.serviceMonths > 0) parts.push(`service every ${s.serviceMonths} months`);
+  return `Typical: ${parts.join(', ')}. Tap to fill in`;
 }

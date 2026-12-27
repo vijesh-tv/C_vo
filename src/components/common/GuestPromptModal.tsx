@@ -24,24 +24,24 @@ export const GuestPromptModal: React.FC<GuestPromptModalProps> = ({
       type="modal"
       maxWidth="max-w-[390px]"
       icon={<Bell className="h-6 w-6" />}
-      title="Provide details to set reminders"
+      title="Add your details"
     >
       <p className="-mt-2 text-[12px] font-medium leading-relaxed" style={{ color: 'var(--t2)' }}>
-        Guest users cannot set reminders. To receive warranty expiration alerts and periodic service notifications, verified email is required.
+        Add your name and email to keep your profile on this device. This is a demo, so no emails are sent yet.
       </p>
 
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          const trimmedName = name.trim() || 'Vijesh';
-          const trimmedEmail = email.trim() || 'vijesh@example.com';
-          onSaveProfile(trimmedName, trimmedEmail);
+          if (!name.trim() || !email.trim()) return;
+          onSaveProfile(name.trim(), email.trim());
           onClose();
         }}
         className="mt-4 space-y-3.5"
       >
         <InputField
           label="Your Name"
+          required
           placeholder="e.g. Vijesh"
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -53,18 +53,19 @@ export const GuestPromptModal: React.FC<GuestPromptModalProps> = ({
           placeholder="e.g. vijesh@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          helperText="Receive warranty expiration and service alerts."
+          required
         />
 
         <div className="pt-2">
           <button
             type="submit"
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl text-xs font-bold text-white transition-all active:scale-[0.98] cursor-pointer shadow-sm hover:opacity-95"
+            disabled={!name.trim() || !email.trim()}
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl text-xs font-bold text-white transition-all active:scale-[0.98] cursor-pointer shadow-sm hover:opacity-95 disabled:opacity-40 disabled:cursor-not-allowed"
             style={{
               backgroundColor: 'var(--btn)',
             }}
           >
-            <span>Save Profile & Enable Alerts</span>
+            <span>Save profile</span>
           </button>
 
           <button

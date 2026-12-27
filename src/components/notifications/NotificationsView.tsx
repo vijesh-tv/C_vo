@@ -141,7 +141,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
               You're all caught up! 🎉
             </b>
             <p className="mt-1.5 text-xs text-slate-500 dark:text-[#A6AFC8] max-w-[280px] mx-auto">
-              No pending alerts. All your appliances are protected and on schedule.
+              Nothing needs your attention right now.
             </p>
           </div>
         )}

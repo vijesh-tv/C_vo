@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { Appliance, ApplianceStatus } from './types/appliance';
+import { Appliance, ApplianceStatus, ServiceRecord } from './types/appliance';
 import { UserSettings, ActivePage, SubPageKey } from './types/settings';
 import {
   loadAppliances,
@@ -25,6 +25,12 @@ import {
   generateNotifications,
 } from './services/notificationEngine';
 import { signOutUser } from './services/firebase';
+
+/** Adds a service, newest first, and keeps "last serviced" on the latest date even if an older one is logged. */
+function withServiceRecord(a: Appliance, record: ServiceRecord): Appliance {
+  const serviceHistory = [record, ...(a.serviceHistory || [])].sort((x, y) => y.date.localeCompare(x.date));
+  return { ...a, serviceHistory, ls: serviceHistory[0].date };
+}
 
 export default function App() {
   const [appliances, setAppliances] = useState<Appliance[]>(loadAppliances);
@@ -72,14 +78,6 @@ export default function App() {
     }
   }, [settings.theme]);
 
-  // Clean stale read notif IDs if all demo notifications were marked read in an earlier prototype session
-  useEffect(() => {
-    if (readNotifIds.size >= 5) {
-      setReadNotifIds(new Set());
-      saveReadNotificationIds(new Set());
-    }
-  }, []);
-
   // Save changes to localStorage
   useEffect(() => {
     saveAppliances(appliances);
@@ -92,13 +90,6 @@ export default function App() {
   useEffect(() => {
     saveReadNotificationIds(readNotifIds);
   }, [readNotifIds]);
-
-  // Ensure 5 demo appliances are always loaded in demo mode
-  useEffect(() => {
-    if (appliances.length < 5) {
-      setAppliances(INITIAL_APPLIANCES);
-    }
-  }, [appliances.length]);
 
   // Compute status map for all appliances
   const statusMap = useMemo(() => {
@@ -179,37 +170,23 @@ export default function App() {
     setAppliances((prev) =>
       prev.map((a) => {
         if (a.id === id) {
-          const currentHistory = a.serviceHistory || [];
-          return {
-            ...a,
-            ls: today,
-            serviceHistory: [
-              {
-                id: `sh-${Date.now()}`,
-                date: today,
-                note: note?.trim() || 'Routine service completed',
-              },
-              ...currentHistory,
-            ],
-          };
+          return withServiceRecord(a, {
+            id: `sh-${Date.now()}`,
+            date: today,
+            note: note?.trim() || 'Routine service',
+          });
         }
         return a;
       })
     );
-    showToast(`Marked serviced on ${formatDate(today)} ✓`);
+    showToast(`Service on ${formatDate(today)} saved ✓`);
   };
 
-  const handleAddServiceRecord = (id: number, record: import('./types/appliance').ServiceRecord) => {
+  const handleAddServiceRecord = (id: number, record: ServiceRecord) => {
     setAppliances((prev) =>
       prev.map((a) => {
         if (a.id === id) {
-          const currentHistory = a.serviceHistory || [];
-          const shouldUpdateLs = !a.ls || record.date >= a.ls;
-          return {
-            ...a,
-            ls: shouldUpdateLs ? record.date : a.ls,
-            serviceHistory: [record, ...currentHistory],
-          };
+          return withServiceRecord(a, record);
         }
         return a;
       })
@@ -223,7 +200,7 @@ export default function App() {
           const docs = a.docs || [];
           return {
             ...a,
-            docs: [...docs, fileName],
+            docs: docs.includes(fileName) ? docs : [...docs, fileName],
           };
         }
         return a;
@@ -231,22 +208,22 @@ export default function App() {
     );
   };
 
+  const handleRemoveDocument = (id: number, fileName: string) => {
+    setAppliances((prev) =>
+      prev.map((a) => (a.id === id ? { ...a, docs: (a.docs || []).filter((d) => d !== fileName) } : a))
+    );
+  };
+
   const handleResetData = () => {
-    const onboardingSettings: UserSettings = {
-      ...INITIAL_SETTINGS,
-      isOnboarded: false,
-      isGuest: false,
-      userName: '',
-      userEmail: '',
-    };
-    setAppliances(INITIAL_APPLIANCES);
-    setSettings(onboardingSettings);
-    saveAppliances(INITIAL_APPLIANCES);
-    saveSettings(onboardingSettings);
+    const resetSettings: UserSettings = { ...INITIAL_SETTINGS, theme: settings.theme };
+    setAppliances([]);
+    setSettings(resetSettings);
+    saveAppliances([]);
+    saveSettings(resetSettings);
     setDismissedNotifIds(new Set());
     setReadNotifIds(new Set());
     saveReadNotificationIds(new Set());
-    showToast('Reset back to onboarding screen ✓');
+    showToast('All data deleted from this device ✓');
     setActivePage('login');
   };
 
@@ -289,7 +266,7 @@ export default function App() {
       userName: name,
       userEmail: email,
     }));
-    showToast(`Profile saved! Reminders unlocked for ${name} ✓`);
+    showToast(`Profile saved on this device, ${name} ✓`);
   };
 
   const handleSignOut = () => {
@@ -336,7 +313,7 @@ export default function App() {
               setDismissedNotifIds(new Set());
               setReadNotifIds(new Set());
               saveReadNotificationIds(new Set());
-              showToast('5 Demo Appliances & Alerts Restored ✓');
+              showToast('Sample appliances added ✓');
             }}
             onPromptGuest={handlePromptGuest}
             onShowToast={showToast}
@@ -371,6 +348,7 @@ export default function App() {
             onMarkServiced={(customDate?: string, note?: string) => handleMarkServiced(selectedAppliance.id, customDate, note)}
             onAddServiceRecord={(rec) => handleAddServiceRecord(selectedAppliance.id, rec)}
             onAddDocument={(doc) => handleAddDocument(selectedAppliance.id, doc)}
+            onRemoveDocument={(doc) => handleRemoveDocument(selectedAppliance.id, doc)}
             onShowToast={showToast}
           />
         )}

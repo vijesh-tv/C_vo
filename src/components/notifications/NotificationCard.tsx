@@ -159,7 +159,7 @@ export const NotificationCard: React.FC<NotificationCardProps> = ({
 
         {/* Appliance Name */}
         <p className="mt-1 text-[13.5px] sm:text-[14px] font-semibold text-slate-900 dark:text-[#F0F3FA] leading-snug">
-          {notification.applianceName || 'Household Protection'}
+          {notification.applianceName}
         </p>
 
         {/* Description body */}

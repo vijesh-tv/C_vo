@@ -83,7 +83,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           </div>
 
           <h2 className="text-[19px] font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
-            Guest User
+            {isGuest ? 'Guest' : settings.userName}
           </h2>
 
           {/* Action button telling user to Log In / Register instead of email text */}
@@ -151,7 +151,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   </b>
                   <div className="text-[11.5px] font-medium text-slate-500 dark:text-[#A6AFC8] leading-snug mt-0.5">
                     {settings.cal ? (
-                      <span className="font-semibold text-[#4C7A5A] dark:text-[#86DBA8]">Connected (Google Calendar)</span>
+                      'Preview on, not connected to Google'
                     ) : (
                       'Sync warranty & service dates'
                     )}
@@ -170,7 +170,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   if (onUpdateSettings) {
                     onUpdateSettings((s) => ({ ...s, cal: next }));
                   }
-                  onShowToast(next ? 'Google Calendar connected ✓' : 'Calendar sync disabled');
+                  onShowToast(next ? 'Calendar preview on (demo)' : 'Calendar preview off');
                 }}
                 className={`relative inline-flex h-6.5 w-11 flex-none cursor-pointer rounded-full p-0.5 transition-colors duration-200 ease-in-out focus:outline-none ${
                   settings.cal
@@ -264,10 +264,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             {/* About */}
             <div className="flex items-center justify-between px-4.5 py-3.5">
               <b className="text-[13.5px] font-bold text-slate-900 dark:text-[#F0F3FA]">
-                Coverly Edition
+                Version
               </b>
               <span className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-[#E4E8F0] text-slate-700 dark:bg-[#252C47] dark:text-[#C9D0E8] border border-slate-300/80 dark:border-transparent">
-                v1.0 Production
+                1.0 demo
               </span>
             </div>
 
@@ -294,7 +294,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           >
             <div
               onClick={() => {
-                if (window.confirm('Reset all appliances back to default state?')) {
+                if (window.confirm(`Delete ${appliances.length === 1 ? '1 appliance' : `all ${appliances.length} appliances`} and your settings from this device? This can't be undone.`)) {
                   onResetData();
                 }
               }}
@@ -302,10 +302,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             >
               <div>
                 <b className="block text-[13.5px] font-bold text-[#B3402D] dark:text-[#FFA39B]">
-                  Delete account and all data
+                  Delete all data
                 </b>
                 <span className="text-[11px] font-medium text-slate-500 dark:text-[#A6AFC8]">
-                  Permanently clears local appliances and caches
+                  Removes every appliance and setting from this device
                 </span>
               </div>
               <Trash2 className="h-4.5 w-4.5 text-[#B3402D] dark:text-[#FFA39B] flex-none" />

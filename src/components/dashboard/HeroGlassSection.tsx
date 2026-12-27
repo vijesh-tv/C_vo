@@ -161,7 +161,7 @@ export const HeroGlassSection: React.FC<HeroGlassSectionProps> = ({
               onClick={onNotificationClick}
               className="text-[12px] font-medium text-[#4A6FA5] hover:text-[#1F2A44] dark:text-[#B4C2FF] dark:hover:text-[#F0F3FA] transition-colors cursor-pointer"
             >
-              View all
+              View all {stackItems.length}
             </button>
           </div>
 
@@ -206,7 +206,7 @@ export const HeroGlassSection: React.FC<HeroGlassSectionProps> = ({
               </div>
 
               {/* Typography matching current dark design system tokens */}
-              <div className="min-w-0 flex-1 pr-6 sm:pr-8 flex flex-col justify-start pt-0.5">
+              <div className="min-w-0 flex-1 flex flex-col justify-start pt-0.5">
                 <div className="min-w-0">
                   <b className="block text-[15px] sm:text-[16px] font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight truncate">
                     {currentNotif.title}
@@ -214,11 +214,11 @@ export const HeroGlassSection: React.FC<HeroGlassSectionProps> = ({
                 </div>
 
                 <p className="mt-1 text-[13.5px] sm:text-[14px] font-semibold text-slate-800 dark:text-[#F0F3FA] leading-snug truncate">
-                  {currentNotif.applianceName || 'Household Protection'}
+                  {currentNotif.applianceName}
                 </p>
 
                 <p className="mt-0.5 text-[12.5px] sm:text-[13px] font-normal text-slate-500 dark:text-[#A6AFC8] leading-snug truncate">
-                  {currentNotif.description}
+                  {currentNotif.summary || currentNotif.description}
                 </p>
               </div>
 

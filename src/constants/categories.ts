@@ -12,10 +12,12 @@ export const CATEGORIES: Record<ApplianceCategoryKey, CategoryInfo> = {
 };
 
 // Known brand + category heuristics: [warranty months, service interval months]
+// Warranty is the cover on the whole product, not longer part-only cover such as a compressor.
+// 0 service months = no routine service, as for TVs.
 export const BRAND_DEFAULTS: Record<string, [number, number]> = {
-  'lg|ac': [60, 6],
-  'voltas|ac': [60, 6],
-  'daikin|ac': [60, 6],
+  'lg|ac': [12, 6],
+  'voltas|ac': [12, 6],
+  'daikin|ac': [12, 6],
   'samsung|fridge': [12, 12],
   'lg|fridge': [12, 12],
   'whirlpool|fridge': [12, 12],
@@ -25,7 +27,7 @@ export const BRAND_DEFAULTS: Record<string, [number, number]> = {
   'ifb|wm': [12, 12],
   'lg|wm': [12, 12],
   'samsung|wm': [12, 12],
-  'sony|tv': [12, 12],
-  'samsung|tv': [12, 12],
-  'lg|tv': [12, 12],
+  'sony|tv': [12, 0],
+  'samsung|tv': [12, 0],
+  'lg|tv': [12, 0],
 };

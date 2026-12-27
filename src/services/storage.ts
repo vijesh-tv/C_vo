@@ -4,72 +4,90 @@ import { getTodayOffsetString } from './statusEngine';
 
 const STORAGE_KEY_APPLIANCES = 'homeguard_appliances';
 const STORAGE_KEY_SETTINGS = 'homeguard_settings';
+const STORAGE_KEY_VERSION = 'coverly_data_version';
+const DATA_VERSION = '2';
 
+/**
+ * Sample home shown on first use: one appliance in each status.
+ * Dates are relative to today so the statuses are right whenever it is opened.
+ */
 export const INITIAL_APPLIANCES: Appliance[] = [
-  // 1. Normal / Active Protection (Green)
+  // All good
   {
     id: 1,
-    n: 'Samsung 253L Double Door Refrigerator',
+    n: 'Kitchen fridge',
     c: 'fridge',
     b: 'Samsung',
-    pd: '2026-04-10',
-    w: 36,
+    pd: getTodayOffsetString(-200),
+    w: 24,
     si: 12,
-    ls: '2026-04-10',
-    p: 34555,
-    s: 'Reliance',
-    sn: 'FGGT4456FF',
-    docs: ['dyson_vaccum_cleaner_tax_invoice.pdf', 'invoice.pdf'],
+    p: 78990,
+    s: 'Reliance Digital',
+    sn: 'RF-FD-58014',
+    docs: ['fridge-invoice.pdf', 'fridge-warranty-card.pdf'],
+    notes: '580 L, French door',
   },
-  // 2. Warranty Expiring Soon (Yellow - ends in ~15 days)
+  // Due soon: warranty ends in about two weeks
   {
     id: 2,
-    n: 'LG 1.5 Ton 5 Star Split AC',
+    n: 'Bedroom AC',
     c: 'ac',
     b: 'LG',
     pd: getTodayOffsetString(-350),
     w: 12,
     si: 6,
     ls: getTodayOffsetString(-120),
+    serviceHistory: [
+      { id: 'demo-ac-1', date: getTodayOffsetString(-120), note: 'Filters cleaned, gas pressure checked', cost: 599 },
+    ],
     p: 44500,
     s: 'Croma',
     sn: 'MS-Q18YNZA',
-    docs: ['LG_AC_TaxInvoice.pdf'],
+    docs: ['ac-invoice.pdf', 'ac-warranty-card.pdf'],
+    notes: '1.5 ton, 5 star, split',
   },
-  // 3. Service Due / Overdue (Red - filter service overdue by 1 month)
+  // Overdue: filter service is about a month late
   {
     id: 3,
-    n: 'Kent Grand Plus RO Water Purifier',
+    n: 'Water purifier',
     c: 'wp',
     b: 'Kent',
     pd: getTodayOffsetString(-240),
-    w: 24,
+    w: 12,
     si: 3,
     ls: getTodayOffsetString(-120),
+    serviceHistory: [
+      { id: 'demo-wp-1', date: getTodayOffsetString(-120), note: 'Sediment and carbon filters replaced', cost: 1450 },
+    ],
     p: 18500,
-    s: 'Amazon Retail',
+    s: 'Amazon',
     sn: 'KNT-RO-94812',
-    docs: ['Installation_Receipt.pdf'],
+    docs: ['purifier-invoice.pdf'],
   },
-  // 4. Warranty Expired (Red - 2-year warranty expired)
+  // Expired: two-year warranty has ended, service is up to date
   {
     id: 4,
-    n: 'Bosch Serie 6 Front Load Washing Machine',
+    n: 'Washing machine',
     c: 'wm',
     b: 'Bosch',
     pd: getTodayOffsetString(-850),
     w: 24,
     si: 12,
     ls: getTodayOffsetString(-300),
+    serviceHistory: [
+      { id: 'demo-wm-2', date: getTodayOffsetString(-300), note: 'Drum cleaned, inlet filter checked', cost: 850 },
+      { id: 'demo-wm-1', date: getTodayOffsetString(-660), note: 'First yearly service' },
+    ],
     p: 38990,
     s: 'Vijay Sales',
     sn: 'WAT28461IN',
-    docs: ['VijaySales_Invoice.pdf'],
+    docs: ['washer-invoice.pdf', 'washer-warranty-card.pdf'],
+    notes: '8 kg, front load',
   },
-  // 5. No Warranty Details Added (Gray - incomplete setup)
+  // Incomplete: no warranty period yet
   {
     id: 5,
-    n: 'IFB 30L Convection Microwave',
+    n: 'Microwave',
     c: 'mw',
     b: 'IFB',
     pd: getTodayOffsetString(-45),
@@ -77,8 +95,30 @@ export const INITIAL_APPLIANCES: Appliance[] = [
     p: 15400,
     s: 'Flipkart',
     docs: [],
+    notes: '30 L, convection',
   },
 ];
+
+/** Names the first version of the sample data used, so saved copies can be refreshed. */
+const OLD_SAMPLE_NAMES: Record<number, string> = {
+  1: 'Samsung 253L Double Door Refrigerator',
+  2: 'LG 1.5 Ton 5 Star Split AC',
+  3: 'Kent Grand Plus RO Water Purifier',
+  4: 'Bosch Serie 6 Front Load Washing Machine',
+  5: 'IFB 30L Convection Microwave',
+};
+
+/** Refreshes old sample appliances and leaves everything the user added alone. */
+function migrateAppliances(saved: Appliance[]): Appliance[] {
+  return saved.map((a) => {
+    const sample = OLD_SAMPLE_NAMES[a.id] === a.n ? INITIAL_APPLIANCES.find((x) => x.id === a.id) : null;
+    if (sample) return sample;
+    if (a.ls && !(a.serviceHistory && a.serviceHistory.length > 0)) {
+      return { ...a, serviceHistory: [{ id: `sh-${a.id}`, date: a.ls, note: 'Service recorded' }] };
+    }
+    return a;
+  });
+}
 
 export const INITIAL_SETTINGS: UserSettings = {
   isOnboarded: true,
@@ -97,18 +137,22 @@ export const INITIAL_SETTINGS: UserSettings = {
 export function loadAppliances(): Appliance[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY_APPLIANCES);
-    if (!raw) {
+    const parsed = raw ? JSON.parse(raw) : null;
+
+    // First visit (or unreadable data): start with the sample home
+    if (!Array.isArray(parsed)) {
       saveAppliances(INITIAL_APPLIANCES);
       return INITIAL_APPLIANCES;
     }
-    const parsed = JSON.parse(raw);
-    // If the array has at least 5 appliances, use it
-    if (Array.isArray(parsed) && parsed.length >= 5) {
-      return parsed;
+
+    if (localStorage.getItem(STORAGE_KEY_VERSION) !== DATA_VERSION) {
+      const migrated = migrateAppliances(parsed);
+      saveAppliances(migrated);
+      return migrated;
     }
-    // If fewer than 5 items or corrupted, replenish with all 5 demo appliances
-    saveAppliances(INITIAL_APPLIANCES);
-    return INITIAL_APPLIANCES;
+
+    // Otherwise show exactly what the user has, even if that is nothing
+    return parsed;
   } catch (err) {
     console.error('Failed to load appliances from localStorage', err);
     return INITIAL_APPLIANCES;
@@ -118,6 +162,7 @@ export function loadAppliances(): Appliance[] {
 export function saveAppliances(appliances: Appliance[]): void {
   try {
     localStorage.setItem(STORAGE_KEY_APPLIANCES, JSON.stringify(appliances));
+    localStorage.setItem(STORAGE_KEY_VERSION, DATA_VERSION);
   } catch (err) {
     console.error('Failed to save appliances to localStorage', err);
   }
@@ -128,15 +173,13 @@ export function loadSettings(): UserSettings {
     const raw = localStorage.getItem(STORAGE_KEY_SETTINGS);
     if (!raw) return INITIAL_SETTINGS;
     const parsed = JSON.parse(raw);
-    return {
-      ...INITIAL_SETTINGS,
-      theme: 'dark',
-      ...parsed,
-      isOnboarded: true,
-      isGuest: true,
-      userName: 'Guest',
-      userEmail: 'guest@email.com',
-    };
+    const merged: UserSettings = { ...INITIAL_SETTINGS, ...parsed, isOnboarded: true };
+
+    // Someone is a guest until they have saved both a name and an email.
+    // 'guest@email.com' was a made-up placeholder in earlier versions.
+    const hasProfile =
+      !merged.isGuest && Boolean(merged.userName) && Boolean(merged.userEmail) && merged.userEmail !== 'guest@email.com';
+    return hasProfile ? merged : { ...merged, isGuest: true, userName: 'Guest', userEmail: '' };
   } catch (err) {
     console.error('Failed to load settings from localStorage', err);
     return INITIAL_SETTINGS;
