@@ -201,6 +201,21 @@ export default function App() {
     );
   };
 
+  const handleDeleteAppliance = (id: number) => {
+    const index = appliances.findIndex((a) => a.id === id);
+    if (index < 0) return;
+    const removed = appliances[index];
+    setAppliances((prev) => prev.filter((a) => a.id !== id));
+    setSelectedApplianceId(null);
+    setActivePage(detailReturn);
+    showToast(`${removed.n} deleted`, () => {
+      setAppliances((prev) =>
+        prev.some((a) => a.id === id) ? prev : [...prev.slice(0, index), removed, ...prev.slice(index)]
+      );
+      showToast(`${removed.n} is back`);
+    });
+  };
+
   const handleAddDocument = (id: number, fileName: string) => {
     setAppliances((prev) =>
       prev.map((a) => {
@@ -355,6 +370,7 @@ export default function App() {
             onMarkServiced={(customDate?: string, note?: string) => handleMarkServiced(selectedAppliance.id, customDate, note)}
             onAddServiceRecord={(rec) => handleAddServiceRecord(selectedAppliance.id, rec)}
             onAddDocument={(doc) => handleAddDocument(selectedAppliance.id, doc)}
+            onDelete={() => handleDeleteAppliance(selectedAppliance.id)}
             onRemoveDocument={(doc) => handleRemoveDocument(selectedAppliance.id, doc)}
             onShowToast={showToast}
           />

@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Calendar, Edit3, Upload, X } from 'lucide-react';
+import { ArrowLeft, Calendar, Edit3, Trash2, Upload, X } from 'lucide-react';
 import { Appliance, ApplianceStatus, ServiceRecord } from '../../types/appliance';
 import { CATEGORIES } from '../../constants/categories';
 import { formatDate, formatPrice, formatSpan, getTodayOffsetString } from '../../services/statusEngine';
+import { ModalShell } from '../common/ModalShell';
 import { CategoryIcon } from '../common/CategoryIcon';
 import { SamsungFridgeIllustration } from './SamsungFridgeIllustration';
 import { DocumentCard } from './DocumentCard';
@@ -16,6 +17,7 @@ interface ApplianceDetailProps {
   onAddServiceRecord: (record: ServiceRecord) => void;
   onAddDocument: (fileName: string) => void;
   onRemoveDocument: (fileName: string) => void;
+  onDelete: () => void;
   onShowToast: (msg: string) => void;
 }
 
@@ -28,6 +30,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
   onAddServiceRecord: _onAddServiceRecord,
   onAddDocument,
   onRemoveDocument,
+  onDelete,
   onShowToast,
 }) => {
   const category = CATEGORIES[appliance.c] || CATEGORIES.other;
@@ -70,6 +73,14 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
   };
 
   const history = appliance.serviceHistory || [];
+
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const alsoDeleted = [
+    history.length > 0 && `${history.length} service ${history.length === 1 ? 'record' : 'records'}`,
+    docs.length > 0 && `${docs.length} ${docs.length === 1 ? 'document' : 'documents'}`,
+  ]
+    .filter(Boolean)
+    .join(' and ');
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -391,6 +402,15 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
           </div>
         </div>
 
+        <button
+          type="button"
+          onClick={() => setIsDeleteOpen(true)}
+          className="mx-auto flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-small font-bold text-[#B3402D] dark:text-[#FFA39B] hover:bg-[#F7E0D9]/60 dark:hover:bg-[rgba(255,125,115,.1)] transition-colors"
+        >
+          <Trash2 className="h-4 w-4" strokeWidth={2} />
+          Delete appliance
+        </button>
+
         {/* Fixed Bottom Bar / Sticky CTA Add service details Button */}
         <div className="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-md px-6 pt-3 pb-5 bg-gradient-to-t from-[#F4F3F0] via-[#F4F3F0]/95 to-transparent dark:from-[#0D111E] dark:via-[#0D111E]/95 backdrop-blur-md">
           <button
@@ -636,6 +656,31 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
           </div>
         </>
       )}
+
+      <ModalShell
+        isOpen={isDeleteOpen}
+        onClose={() => setIsDeleteOpen(false)}
+        maxWidth="max-w-[390px]"
+        title={`Delete ${appliance.n}?`}
+      >
+        <p className="-mt-2 text-small leading-relaxed text-slate-600 dark:text-[#A6AFC8]">
+          {alsoDeleted ? `This also deletes its ${alsoDeleted}.` : 'This removes it from your appliances.'}
+        </p>
+        <button
+          type="button"
+          onClick={onDelete}
+          className="mt-5 flex h-[44px] w-full cursor-pointer items-center justify-center rounded-full border-0 text-body font-bold tracking-tight transition-all active:scale-[0.98] bg-[#B3402D] hover:bg-[#9A3525] text-white dark:bg-[#FFA39B] dark:hover:bg-[#FFB5AE] dark:text-[#0D111E]"
+        >
+          Delete
+        </button>
+        <button
+          type="button"
+          onClick={() => setIsDeleteOpen(false)}
+          className="mt-1 h-11 w-full cursor-pointer text-small font-semibold text-slate-600 hover:text-slate-900 dark:text-[#A6AFC8] dark:hover:text-[#F0F3FA]"
+        >
+          Keep it
+        </button>
+      </ModalShell>
     </div>
   );
 };
