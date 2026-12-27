@@ -221,9 +221,9 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   onClick={onAddAppliance}
                   aria-label="Add new appliance"
                   title="Add new appliance"
-                  className="inline-flex items-center gap-1.5 h-[40px] sm:h-[44px] px-4 rounded-full text-[14px] sm:text-[15px] font-bold tracking-tight bg-[#1F2A44] dark:bg-[#B4C2FF] text-white dark:text-[#0D111E] shadow-[0_4px_14px_rgba(31,42,68,0.22)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.25)] hover:opacity-95 transition-all active:scale-95 cursor-pointer border-0"
+                  className="inline-flex items-center gap-1.5 h-[32px] sm:h-[34px] px-3.5 rounded-full text-[13px] font-bold tracking-tight bg-[#1F2A44] dark:bg-[#B4C2FF] text-white dark:text-[#0D111E] shadow-[0_2px_10px_rgba(31,42,68,0.18)] dark:shadow-[0_2px_12px_rgba(180,194,255,0.22)] hover:opacity-95 transition-all active:scale-95 cursor-pointer border-0"
                 >
-                  <Plus className="h-4.5 w-4.5" strokeWidth={2.4} />
+                  <Plus className="h-3.5 w-3.5" strokeWidth={2.4} />
                   <span>New</span>
                 </button>
               </div>

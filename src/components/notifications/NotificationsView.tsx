@@ -66,6 +66,21 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
 
   return (
     <div className="relative min-h-screen pb-32 bg-[#F4F3F0] dark:bg-[#0D111E] overflow-hidden">
+      {/* Ambient Lighting Blooms (light mode only) */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0 dark:hidden">
+        <div className="absolute top-10 -right-20 w-80 h-80 rounded-full bg-gradient-to-br from-[#EAE8E2]/60 to-[#E1DED8]/30 blur-3xl" />
+        <div className="absolute top-96 -left-20 w-72 h-72 rounded-full bg-gradient-to-tr from-[#E6E4DE]/50 to-[#EAE9E4]/30 blur-3xl" />
+      </div>
+
+      {/* Dark mode exact Warm Lamp Light ambient background matching Home & Profile */}
+      <div
+        className="absolute inset-0 pointer-events-none select-none z-0 hidden dark:block"
+        style={{
+          background:
+            'radial-gradient(ellipse 480px 360px at 15% 0, rgba(227, 169, 63, 0.12), rgba(227, 169, 63, 0)), #0D111E',
+        }}
+      />
+
       {/* Top Header Row with Back Button, Title & Action Pills */}
       <header className="sticky top-0 z-20 flex items-center justify-between px-5 pt-5 pb-3 backdrop-blur-xl bg-[#F4F3F0]/80 dark:bg-[#0D111E]/90 border-b border-black/5 dark:border-white/[0.07] transition-colors">
         {/* Left Back Button */}

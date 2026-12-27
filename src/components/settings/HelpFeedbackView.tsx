@@ -34,6 +34,8 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
 
+  const isFormValid = feedbackText.trim().length > 0;
+
   // Updated steps aligning with recent features (Add service details, upload bill button, 5 system statuses)
   const howToUseSteps = [
     {
@@ -248,11 +250,11 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
                 />
               </div>
 
-              {/* Submit CTA - Signature Design System Pill */}
+              {/* Submit CTA - Inactive until mandatory fields are filled */}
               <button
                 type="submit"
-                disabled={isSubmitting || !feedbackText.trim()}
-                className="w-full py-3.5 px-4 rounded-full font-bold text-[14.5px] text-white bg-[#1F2A44] dark:bg-[#B4C2FF] dark:text-[#0D111E] hover:bg-[#182136] dark:hover:bg-[#C2CEFF] shadow-[0_10px_25px_-5px_rgba(31,42,68,0.25)] dark:shadow-[0_10px_25px_-5px_rgba(180,194,255,0.2)] transition-all active:scale-[0.98] disabled:opacity-40 cursor-pointer flex items-center justify-center gap-2"
+                disabled={isSubmitting || !isFormValid}
+                className="flex h-[44px] w-full items-center justify-center gap-2 rounded-full font-bold text-[14.5px] tracking-tight transition-all active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none disabled:active:scale-100 bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] border-0"
               >
                 <Send className="h-4 w-4" />
                 <span>{isSubmitting ? 'Sending...' : 'Submit feedback'}</span>

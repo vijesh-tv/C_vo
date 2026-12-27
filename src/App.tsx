@@ -414,6 +414,12 @@ export default function App() {
         )}
       </main>
 
+      <GuestPromptModal
+        isOpen={showGuestModal}
+        onClose={() => setShowGuestModal(false)}
+        onSaveProfile={handleSaveProfileFromGuest}
+      />
+
       {/* Floating Bottom Nav - Only on main top-level pages (Home, Profile), hidden on inner pages */}
       {(activePage === 'home' || activePage === 'profile') && (
         <BottomNav

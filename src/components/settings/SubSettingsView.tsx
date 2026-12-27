@@ -1,20 +1,17 @@
 import React from 'react';
 import {
   ArrowLeft,
-  Calendar,
   Check,
   ExternalLink,
   CheckCircle2,
   Moon,
-  Sun,
-  Laptop,
   Bell,
   Mail,
   Clock,
   UserPlus,
   AlertCircle,
 } from 'lucide-react';
-import { SubPageKey, UserSettings, ThemeMode, AppNotification } from '../../types/settings';
+import { SubPageKey, UserSettings, AppNotification } from '../../types/settings';
 import { Appliance, ApplianceStatus } from '../../types/appliance';
 import { formatDate } from '../../services/statusEngine';
 import { ApplianceRow } from '../dashboard/ApplianceRow';
@@ -48,55 +45,47 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
 }) => {
   const titles: Record<SubPageKey, string> = {
     rem: 'Reminders',
-    cal: 'Calendar sync',
-    app: 'Appearance',
     setup: 'Complete setup',
     help: 'Help & feedback',
   };
 
-  // Switch Toggle Helper
-  const renderSwitch = (checked: boolean, onToggle: () => void) => (
-    <button
-      type="button"
-      onClick={onToggle}
-      className={`relative h-7 w-12 flex-none cursor-pointer rounded-full transition-colors ${
-        checked ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-700'
-      }`}
-    >
-      <span
-        className={`absolute top-0.5 left-0.5 h-6 w-6 rounded-full bg-white shadow-md transition-transform duration-200 ${
-          checked ? 'translate-x-5' : 'translate-x-0'
-        }`}
-      />
-    </button>
-  );
-
   // Reminders Sub-screen
   const renderReminders = () => (
     <div className="space-y-4 px-5 pt-1">
-      {/* Guest Mode Warning Card */}
+      {/* Guest Mode Warning Card matching system NotificationCard style */}
       {settings.isGuest && onPromptGuest && (
         <div
-          className="rounded-[28px] p-5 bg-[#F6EAD0]/90 dark:bg-[rgba(245,194,107,.15)] backdrop-blur-xl border border-[#9A6417]/25 dark:border-[rgba(245,194,107,.25)] text-[#9A6417] dark:text-[#F6C873] shadow-none"
+          className="group/card relative z-10 flex items-start gap-3.5 sm:gap-4 p-4 sm:p-4.5 rounded-[24px] bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] transition-all hover:bg-white/85 dark:hover:bg-[#1C223A] shadow-none"
         >
-          <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-[#252C47] border border-[#DEDACF]/70 dark:border-transparent text-[#9A6417] dark:text-[#F6C873] shadow-inner mt-0.5">
-              <AlertCircle className="h-5 w-5" strokeWidth={2} />
+          {/* Squircle Icon Container matching notification cards in dark mode */}
+          <div className="flex h-[48px] w-[48px] sm:h-[50px] sm:w-[50px] flex-none items-center justify-center rounded-[16px] bg-[#EAE7DF] dark:bg-[#252C47] border border-[#DEDACF]/70 dark:border-transparent text-slate-800 dark:text-[#C9D0E8] shadow-inner mt-0.5">
+            <AlertCircle className="h-6 w-6 text-slate-800 dark:text-[#C9D0E8]" strokeWidth={1.8} />
+          </div>
+
+          <div className="min-w-0 flex-1 pt-0.5">
+            <b className="block text-[15px] sm:text-[16px] font-bold leading-tight text-slate-900 dark:text-[#F0F3FA]">
+              Reminders are off for guests
+            </b>
+            <p className="mt-1 text-[12.5px] sm:text-[13px] font-normal leading-relaxed text-slate-600 dark:text-[#A6AFC8]">
+              Add your name and email to save them on this device. This is a demo, so no emails are sent yet.
+            </p>
+
+            {/* Status Chip matching system notification tokens */}
+            <div className="mt-2.5 flex items-center">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-tight border shadow-none shrink-0 bg-[#F6EAD0] dark:bg-[rgba(245,194,107,.15)] text-[#9A6417] dark:text-[#F6C873] border-[#9A6417]/25 dark:border-transparent">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#9A6417] dark:bg-[#F6C873]" />
+                <span>Guest mode</span>
+              </span>
             </div>
-            <div className="min-w-0 flex-1">
-              <b className="block text-[14px] font-bold leading-tight text-slate-900 dark:text-[#F0F3FA]">
-                Reminders are off for guests
-              </b>
-              <p className="mt-1 text-[12px] font-medium leading-relaxed text-[#9A6417] dark:text-[#F6C873]/90">
-                Add your name and email to save them on this device. This is a demo, so no emails are sent yet.
-              </p>
+
+            <div className="mt-3">
               <button
                 type="button"
                 onClick={onPromptGuest}
-                className="mt-3.5 inline-flex cursor-pointer items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11.5px] font-bold text-white bg-[#1F2A44] dark:bg-[#B4C2FF] dark:text-[#0D111E] transition-all active:scale-95 shadow-[0_4px_12px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_12px_rgba(180,194,255,0.2)]"
+                className="inline-flex items-center gap-1.5 h-[32px] sm:h-[34px] px-3.5 rounded-full text-[13px] font-bold tracking-tight bg-[#1F2A44] dark:bg-[#B4C2FF] text-white dark:text-[#0D111E] shadow-[0_2px_10px_rgba(31,42,68,0.18)] dark:shadow-[0_2px_12px_rgba(180,194,255,0.22)] hover:opacity-95 transition-all active:scale-95 cursor-pointer border-0"
               >
                 <span>Add your details</span>
-                <span>→</span>
+                <span className="text-[14px]">→</span>
               </button>
             </div>
           </div>
@@ -264,167 +253,6 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
     </div>
   );
 
-  // Calendar Sync Sub-screen
-  const renderCalendar = () => {
-    const upcomingEvents: { title: string; date: number }[] = [];
-
-    appliances.forEach((a) => {
-      const st = statuses.get(a.id);
-      if (st?.expiryDate && st.warrantyDays! >= 0) {
-        upcomingEvents.push({
-          title: `${a.n} · warranty ends`,
-          date: st.expiryDate,
-        });
-      }
-      if (st?.nextServiceDate && st.serviceDays! >= 0) {
-        upcomingEvents.push({
-          title: `${a.n} · service due`,
-          date: st.nextServiceDate,
-        });
-      }
-    });
-
-    upcomingEvents.sort((a, b) => a.date - b.date);
-
-    return (
-      <div className="space-y-4 px-5">
-        <div
-          className="flex items-center justify-between rounded-2xl p-4"
-          style={{
-            backgroundColor: 'var(--sf)',
-            boxShadow: 'var(--sh)',
-          }}
-        >
-          <div>
-            <b className="block text-[13px] font-semibold" style={{ color: 'var(--ink)' }}>
-              Google Calendar
-            </b>
-            <span className="text-[11px] font-medium" style={{ color: 'var(--t2)' }}>
-              {settings.cal ? 'Demo: showing what would sync' : 'Add warranty and service dates'}
-            </span>
-          </div>
-          {renderSwitch(settings.cal, () => {
-            const next = !settings.cal;
-            onUpdateSettings((s) => ({ ...s, cal: next }));
-            onShowToast(next ? 'Calendar preview on (demo)' : 'Calendar preview off');
-          })}
-        </div>
-
-        {settings.cal ? (
-          <div>
-            <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--t2)' }}>
-              Dates that would sync
-            </div>
-            <div
-              className="divide-y overflow-hidden rounded-2xl"
-              style={{
-                backgroundColor: 'var(--sf)',
-                boxShadow: 'var(--sh)',
-                borderColor: 'var(--bd)',
-              }}
-            >
-              {upcomingEvents.length > 0 ? (
-                upcomingEvents.slice(0, 6).map((ev, i) => (
-                  <div key={i} className="flex items-center justify-between px-4 py-3 text-[13px]">
-                    <span className="font-medium text-[12px]" style={{ color: 'var(--t2)' }}>
-                      {ev.title}
-                    </span>
-                    <b className="font-semibold text-right" style={{ color: 'var(--ink)' }}>
-                      {formatDate(ev.date)}
-                    </b>
-                  </div>
-                ))
-              ) : (
-                <div className="p-4 text-center text-xs" style={{ color: 'var(--t2)' }}>
-                  No upcoming deadlines found.
-                </div>
-              )}
-            </div>
-          </div>
-        ) : (
-          <p className="text-[12px] font-medium" style={{ color: 'var(--t2)' }}>
-            Turn on to see which dates would be added. This demo isn't connected to Google Calendar.
-          </p>
-        )}
-      </div>
-    );
-  };
-
-  // Appearance Sub-screen
-  const renderAppearance = () => {
-    const steps: { mode: ThemeMode; label: string; icon: React.ReactNode }[] = [
-      {
-        mode: 'dark',
-        label: 'DARK',
-        icon: <Moon className="h-4 w-4" strokeWidth={2.2} />,
-      },
-      {
-        mode: 'system',
-        label: 'SYSTEM',
-        icon: <Laptop className="h-4 w-4" strokeWidth={2.2} />,
-      },
-      {
-        mode: 'light',
-        label: 'LIGHT',
-        icon: <Sun className="h-4 w-4" strokeWidth={2.2} />,
-      },
-    ];
-
-    return (
-      <div className="space-y-6 px-5 pt-3">
-        {/* Toggle Container Card in Frosted Glass */}
-        <div
-          className="rounded-[28px] p-6 text-center bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] shadow-none"
-        >
-          <div className="mb-4">
-            <b className="block text-[16px] font-bold text-slate-900 dark:text-[#F0F3FA]">
-              Interface Appearance
-            </b>
-            <p className="mt-1 text-[12px] font-normal text-slate-500 dark:text-[#A6AFC8]">
-              Choose your preferred visual theme across devices
-            </p>
-          </div>
-
-          {/* 3-Step Pill Toggle matching user screenshot - only active item shows text */}
-          <div className="inline-flex items-center p-1 rounded-full bg-white/90 dark:bg-[#11162A] border border-black/10 dark:border-white/[0.08] shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
-            {steps.map((step) => {
-              const active = settings.theme === step.mode;
-              return (
-                <button
-                  key={step.mode}
-                  type="button"
-                  onClick={() => {
-                    onUpdateSettings((s) => ({ ...s, theme: step.mode }));
-                    onShowToast(`Appearance set to ${step.label.toLowerCase()}`);
-                  }}
-                  title={`${step.label} mode`}
-                  aria-label={`${step.label} mode`}
-                  className={`flex items-center justify-center transition-all duration-200 cursor-pointer select-none active:scale-95 ${
-                    active
-                      ? 'gap-2 px-4 py-2 rounded-full text-[12px] font-bold tracking-wider bg-[#141517] text-white dark:bg-[#B4C2FF] dark:text-[#0D111E] shadow-[0_4px_14px_rgba(0,0,0,0.2)]'
-                      : 'h-9 w-9 rounded-full text-slate-500 hover:text-slate-900 dark:text-[#A6AFC8] dark:hover:text-[#F0F3FA]'
-                  }`}
-                >
-                  <span className={active ? 'text-white dark:text-[#0D111E]' : 'text-slate-500 dark:text-[#A6AFC8]'}>
-                    {step.icon}
-                  </span>
-                  {active && <span>{step.label}</span>}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-5 text-[11.5px] font-medium text-slate-500 dark:text-[#A6AFC8]">
-            Currently active:{' '}
-            <b className="font-semibold text-slate-800 dark:text-[#F0F3FA] capitalize">
-              {settings.theme} mode
-            </b>
-          </div>
-        </div>
-      </div>
-    );
-  };
-
   // Setup Health Sub-screen (Complete setup)
   const renderSetupHealth = () => {
     const incomplete = appliances.filter((a) => {
@@ -496,6 +324,15 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
         <div className="absolute top-96 -left-20 w-72 h-72 rounded-full bg-gradient-to-tr from-[#E6E4DE]/50 to-[#EAE9E4]/30 blur-3xl" />
       </div>
 
+      {/* Dark mode exact Warm Lamp Light ambient background matching Home & Profile */}
+      <div
+        className="absolute inset-0 pointer-events-none select-none z-0 hidden dark:block"
+        style={{
+          background:
+            'radial-gradient(ellipse 480px 360px at 15% 0, rgba(227, 169, 63, 0.12), rgba(227, 169, 63, 0)), #0D111E',
+        }}
+      />
+
       {/* Top Header */}
       <ScreenHeader
         title={titles[subKey]}
@@ -504,8 +341,6 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
 
       <div className="relative z-10 pt-2">
         {subKey === 'rem' && renderReminders()}
-        {subKey === 'cal' && renderCalendar()}
-        {subKey === 'app' && renderAppearance()}
         {subKey === 'setup' && renderSetupHealth()}
         {subKey === 'help' && (
           <HelpFeedbackView settings={settings} onShowToast={onShowToast} />

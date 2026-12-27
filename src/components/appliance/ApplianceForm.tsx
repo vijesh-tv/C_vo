@@ -494,13 +494,13 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
           </div>
         )}
 
-        {/* Fixed Bottom Bar / Sticky CTA Save Button matching design: #B4C2FF with #0D111E text in dark mode */}
-        <div className="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[440px] px-6 pt-4 pb-6 bg-gradient-to-t from-[#F4F3F0] via-[#F4F3F0]/95 to-transparent dark:from-[#0D111E] dark:via-[#0D111E]/95 backdrop-blur-md">
+        {/* Fixed Bottom Bar / Sticky CTA Save Button matching primary button design system */}
+        <div className="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[440px] px-6 pt-3 pb-5 bg-gradient-to-t from-[#F4F3F0] via-[#F4F3F0]/95 to-transparent dark:from-[#0D111E] dark:via-[#0D111E]/95 backdrop-blur-md">
           <button
             type="submit"
-            disabled={!isValid}
-            className="flex h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-full font-bold text-[15px] transition-all disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.98] bg-[#1F2A44] hover:bg-[#151D30] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_8px_24px_rgba(31,42,68,0.25)] dark:shadow-[0_8px_24px_rgba(180,194,255,0.2)]"
+            className="flex h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full font-bold text-[14.5px] tracking-tight transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] border-0"
           >
+            <Check className="h-4 w-4" strokeWidth={2.4} />
             <span>{isEditing ? 'Save Changes' : 'Save appliance'}</span>
           </button>
         </div>

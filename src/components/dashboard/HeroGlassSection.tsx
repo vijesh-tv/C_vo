@@ -13,7 +13,6 @@ import {
   Camera,
   ShieldCheck,
   X,
-  ChevronRight,
 } from 'lucide-react';
 import { AppNotification } from '../../types/settings';
 import { ApplianceCategoryKey } from '../../types/appliance';
@@ -220,11 +219,6 @@ export const HeroGlassSection: React.FC<HeroGlassSectionProps> = ({
                 <p className="mt-0.5 text-[12.5px] sm:text-[13px] font-normal text-slate-500 dark:text-[#A6AFC8] leading-snug truncate">
                   {currentNotif.summary || currentNotif.description}
                 </p>
-              </div>
-
-              {/* Right Chevron Indicator matching design system */}
-              <div className="flex-none self-center pl-1 text-slate-400 dark:text-[#6D7796]">
-                <ChevronRight className="h-5 w-5" strokeWidth={1.8} />
               </div>
             </div>
           </div>

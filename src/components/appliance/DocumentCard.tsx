@@ -30,7 +30,7 @@ export const DocumentCard: React.FC<DocumentCardProps> = ({ fileName, appliance,
   const isCovered = status.warrantyDays !== null && status.warrantyDays >= 0;
 
   return (
-    <div className="group/doc rounded-[22px] bg-[#EEF2F6]/90 dark:bg-[#171C30] backdrop-blur-2xl border border-white/80 dark:border-white/[0.07] p-[12px] transition-all hover:bg-white/95 dark:hover:bg-[#1C223A] flex flex-col aspect-square w-full min-h-0 select-none gap-2 relative shadow-none">
+    <div className="group/doc rounded-[22px] bg-[#EEF2F6]/90 dark:bg-[#171C30] backdrop-blur-2xl border border-white/80 dark:border-white/[0.07] p-2 transition-all hover:bg-white/95 dark:hover:bg-[#1C223A] flex flex-col aspect-square w-full min-h-0 select-none gap-2 relative shadow-none">
       <div className="flex items-center justify-between gap-1.5 flex-none min-w-0">
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
           <div

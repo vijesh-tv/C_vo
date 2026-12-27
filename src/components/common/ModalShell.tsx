@@ -50,29 +50,22 @@ export const ModalShell: React.FC<ModalShellProps> = ({
 
       {/* Content Container */}
       <div
-        className={`relative z-10 w-full ${maxWidth} shadow-2xl transition-all ${
+        className={`relative z-10 w-full ${maxWidth} shadow-2xl transition-all bg-[#F4F3F0] dark:bg-[#11162A] border-slate-200/80 dark:border-white/[0.08] ${
           isDrawer
-            ? 'rounded-t-[22px] px-5 pt-5 pb-[calc(20px+env(safe-area-inset-bottom,0px))] max-h-[90vh] overflow-y-auto animate-in slide-in-from-bottom duration-250 sm:border-x sm:border-t'
-            : 'rounded-2xl p-6 animate-in fade-in zoom-in-95 duration-200 sm:border'
+            ? 'rounded-t-[28px] px-6 pt-5 pb-[calc(24px+env(safe-area-inset-bottom,0px))] max-h-[90vh] overflow-y-auto animate-in slide-in-from-bottom duration-250 sm:border-x sm:border-t'
+            : 'rounded-[28px] p-6 animate-in fade-in zoom-in-95 duration-200 sm:border'
         } ${className}`}
-        style={{
-          backgroundColor: isDrawer ? 'var(--bg)' : 'var(--sf)',
-          borderColor: 'var(--bd)',
-        }}
       >
         {/* Drawer drag handle */}
         {isDrawer && (
-          <div
-            className="mx-auto mb-3 h-1 w-10 rounded-full"
-            style={{ backgroundColor: 'var(--bd)' }}
-          />
+          <div className="mx-auto mb-4 h-1.5 w-11 rounded-full bg-slate-300 dark:bg-white/20" />
         )}
 
         {/* Close Button */}
         <button
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer"
+          className="absolute top-4.5 right-4.5 flex h-8 w-8 items-center justify-center rounded-full bg-black/5 dark:bg-white/10 text-slate-500 hover:text-slate-900 dark:text-[#A6AFC8] dark:hover:text-[#F0F3FA] transition-colors cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
