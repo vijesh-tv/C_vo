@@ -8,7 +8,8 @@ interface CoverlyLogoProps {
 
 /**
  * Official App Brand Logo:
- * Solid squircle with integrated lightning-bolt cutout and rightward horizontal channel forming a stylized 'C'.
+ * An appliance front whose door is the letter C, with a control bar and indicator light.
+ * Inlined (not an <img>) so its colors follow the app's light / dark theme.
  */
 export const CoverlyLogo: React.FC<CoverlyLogoProps> = ({
   className = 'h-8 w-8',
@@ -24,27 +25,21 @@ export const CoverlyLogo: React.FC<CoverlyLogoProps> = ({
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       style={size ? { width: size, height: size } : undefined}
-      aria-label="App logo"
+      role="img"
+      aria-label="Coverly"
     >
+      {/* Body, with the C door and control bar cut out */}
       <path
-        d="M 64 26
-           C 100 26, 136 26, 156 38
-           C 176 50, 184 72, 184 100
-           C 184 128, 176 150, 156 162
-           C 136 174, 100 174, 64 174
-           C 28 174, 16 154, 16 100
-           C 16 46, 28 26, 64 26 Z
-           M 112 56
-           L 68 114
-           H 98
-           L 88 160
-           L 122 114
-           H 186
-           V 100
-           H 108
-           L 112 56 Z"
-        className={isMono ? 'fill-current' : 'fill-slate-900 dark:fill-white'}
+        d="M64 16H136A38 38 0 0 1 174 54V146A38 38 0 0 1 136 184H64A38 38 0 0 1 26 146V54A38 38 0 0 1 64 16ZM135.61 149.39A49.5 49.5 0 1 1 135.61 80.61A11.5 11.5 0 0 1 119.06 96.59A26.5 26.5 0 1 0 119.06 133.41A11.5 11.5 0 0 1 135.61 149.39ZM61 37H89A7 7 0 0 1 89 51H61A7 7 0 0 1 61 37Z"
+        className={isMono ? 'fill-current' : 'fill-[#1F2A44] dark:fill-[#F0F3FA]'}
         fillRule="evenodd"
+      />
+      {/* Indicator light */}
+      <circle
+        cx="138"
+        cy="44"
+        r="10"
+        className={isMono ? 'fill-current opacity-40' : 'fill-[#B4C2FF] dark:fill-[#4A6FA5]'}
       />
     </svg>
   );

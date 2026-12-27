@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, Lock } from 'lucide-react';
+import { CoverlyLogo } from '../common/CoverlyLogo';
 
 interface OnboardingViewProps {
   onComplete: (name: string, email: string) => void;
@@ -40,11 +41,7 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
       <div className="relative z-10 px-6 pt-10 text-center max-w-md mx-auto w-full">
         {/* Official Brand Mark Logo */}
         <div className="mx-auto mb-5 flex items-center justify-center text-slate-900 dark:text-[#F0F3FA]">
-          <img
-            src="/coverly-mark.svg"
-            alt="Coverly"
-            className="w-[96px] h-[96px] object-contain text-slate-900 dark:text-[#F0F3FA]"
-          />
+          <CoverlyLogo size={96} />
         </div>
 
         <h1 className="text-[26px] sm:text-[28px] font-extrabold tracking-tight text-slate-900 dark:text-[#F0F3FA] leading-tight">

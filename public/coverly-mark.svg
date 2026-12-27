@@ -1,25 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
-  <!-- Outer Squircle with smooth continuous curvature, filled with #121316 -->
-  <!-- Inner cutout: upward sharp lightning point, downward sharp lightning point, with horizontal rightward gap to right border -->
-  <!-- Using fill-rule="evenodd" so cutout is completely transparent, adapting to any background -->
   <path
-    d="M 64 26
-       C 100 26, 136 26, 156 38
-       C 176 50, 184 72, 184 100
-       C 184 128, 176 150, 156 162
-       C 136 174, 100 174, 64 174
-       C 28 174, 16 154, 16 100
-       C 16 46, 28 26, 64 26 Z
-       M 112 56
-       L 68 114
-       H 98
-       L 88 160
-       L 122 114
-       H 186
-       V 100
-       H 108
-       L 112 56 Z"
-    fill="currentColor"
+    fill="#1F2A44"
     fill-rule="evenodd"
+    d="M64 16H136A38 38 0 0 1 174 54V146A38 38 0 0 1 136 184H64A38 38 0 0 1 26 146V54A38 38 0 0 1 64 16ZM135.61 149.39A49.5 49.5 0 1 1 135.61 80.61A11.5 11.5 0 0 1 119.06 96.59A26.5 26.5 0 1 0 119.06 133.41A11.5 11.5 0 0 1 135.61 149.39ZM61 37H89A7 7 0 0 1 89 51H61A7 7 0 0 1 61 37Z"
   />
+  <circle cx="138" cy="44" r="10" fill="#B4C2FF" />
 </svg>
