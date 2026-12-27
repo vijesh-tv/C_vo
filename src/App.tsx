@@ -18,7 +18,7 @@ import { SubSettingsView } from './components/settings/SubSettingsView';
 import { NotificationsView } from './components/notifications/NotificationsView';
 import { OnboardingView } from './components/onboarding/OnboardingView';
 import { GuestPromptModal } from './components/common/GuestPromptModal';
-import { INITIAL_APPLIANCES, INITIAL_SETTINGS } from './services/storage';
+import { INITIAL_APPLIANCES } from './services/storage';
 import {
   getReadNotificationIds,
   saveReadNotificationIds,
@@ -237,19 +237,6 @@ export default function App() {
     );
   };
 
-  const handleResetData = () => {
-    const resetSettings: UserSettings = { ...INITIAL_SETTINGS, theme: settings.theme };
-    setAppliances([]);
-    setSettings(resetSettings);
-    saveAppliances([]);
-    saveSettings(resetSettings);
-    setDismissedNotifIds(new Set());
-    setReadNotifIds(new Set());
-    saveReadNotificationIds(new Set());
-    showToast('All data deleted from this device ✓');
-    setActivePage('login');
-  };
-
   const handleOnboardComplete = (name: string, email: string) => {
     setSettings((prev) => ({
       ...prev,
@@ -384,7 +371,6 @@ export default function App() {
             onUpdateSettings={(updater) => setSettings(updater)}
             onPromptGuest={handlePromptGuest}
             onSignOut={handleSignOut}
-            onResetData={handleResetData}
             onShowToast={showToast}
           />
         )}
@@ -415,7 +401,6 @@ export default function App() {
               setFormReturn('sub');
               setActivePage('form');
             }}
-            onPromptGuest={handlePromptGuest}
             onShowToast={showToast}
           />
         )}

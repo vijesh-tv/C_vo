@@ -3,7 +3,6 @@ import {
   FileText,
   ShieldCheck,
   Wrench,
-  CheckCircle2,
   Bell,
   Send,
   HelpCircle,
@@ -20,21 +19,15 @@ import { UserSettings } from '../../types/settings';
 
 interface HelpFeedbackViewProps {
   settings: UserSettings;
-  onShowToast: (msg: string) => void;
 }
 
 export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
   settings,
-  onShowToast,
 }) => {
   // Feedback form state
   const [feedbackType, setFeedbackType] = useState<'feature' | 'bug' | 'question' | 'other'>('feature');
   const [feedbackText, setFeedbackText] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
-
-  const isFormValid = feedbackText.trim().length > 0;
 
   // Updated steps aligning with recent features (Add service details, upload bill button, 5 system statuses)
   const howToUseSteps = [
@@ -74,19 +67,6 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
       a: "This demo saves only the file name against the appliance, on this device. The file itself isn't uploaded or stored, so keep your original.",
     },
   ];
-
-  const handleSubmitFeedback = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!feedbackText.trim()) return;
-
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-      setFeedbackText('');
-      onShowToast('Thanks! Feedback isn\'t sent in this demo');
-    }, 600);
-  };
 
   return (
     <div className="space-y-6 px-5 max-w-md mx-auto">
@@ -170,27 +150,11 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
         <div
           className="rounded-[28px] p-5.5 bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] shadow-none"
         >
-          {isSubmitted ? (
-            <div className="text-center py-6 px-2">
-              <div className="mx-auto mb-3 flex h-13 w-13 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-[rgba(120,214,160,.14)] dark:text-[#86DBA8] border border-emerald-200/80 dark:border-transparent shadow-sm">
-                <CheckCircle2 className="h-7 w-7" />
-              </div>
-              <h3 className="text-title font-extrabold text-slate-900 dark:text-[#F0F3FA]">
-                Thank you{settings.isGuest ? '' : `, ${settings.userName}`}!
-              </h3>
-              <p className="mt-2 text-small leading-relaxed text-slate-600 dark:text-[#A6AFC8] font-medium">
-                This is a demo, so your note wasn't sent anywhere.
+          <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
+              <p className="text-small leading-relaxed text-slate-600 dark:text-[#A6AFC8]">
+                Feedback can't be sent in this demo yet.
               </p>
-              <button
-                type="button"
-                onClick={() => setIsSubmitted(false)}
-                className="mt-5 inline-flex items-center justify-center px-5 py-2.5 rounded-full text-small font-bold text-[#1F2A44] dark:text-[#0D111E] bg-[#EAE7DF] dark:bg-[#B4C2FF] border border-[#DEDACF] dark:border-transparent hover:bg-[#E2DFD6] dark:hover:bg-[#C2CEFF] transition-colors cursor-pointer"
-              >
-                Send another message
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmitFeedback} className="space-y-4">
+
               {/* Category Pills */}
               <div>
                 <label className="mb-2 block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
@@ -252,17 +216,16 @@ export const HelpFeedbackView: React.FC<HelpFeedbackViewProps> = ({
                 />
               </div>
 
-              {/* Submit CTA - Inactive until mandatory fields are filled */}
+              {/* Always inactive: there is nowhere to send feedback in this demo */}
               <button
                 type="submit"
-                disabled={isSubmitting || !isFormValid}
+                disabled
                 className="flex h-[44px] w-full items-center justify-center gap-2 rounded-full font-bold text-body tracking-tight transition-all active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none disabled:active:scale-100 bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] border-0"
               >
                 <Send className="h-4 w-4" />
-                <span>{isSubmitting ? 'Sending...' : 'Submit feedback'}</span>
+                <span>Submit feedback</span>
               </button>
             </form>
-          )}
         </div>
       </section>
     </div>

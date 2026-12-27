@@ -69,10 +69,10 @@ export const SetupHealthCard: React.FC<SetupHealthCardProps> = ({
       </div>
 
       {/* Typography & Details matching Notification Cards */}
-      <div className="min-w-0 flex-1 pr-6 sm:pr-8 flex flex-col justify-start pt-0.5">
+      <div className={`min-w-0 flex-1 flex flex-col justify-start pt-0.5 ${onDismiss ? 'pr-6 sm:pr-8' : ''}`}>
         <div className="flex items-start justify-between gap-2">
           <b className="text-body font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
-            Setup health · {percentage}%
+            Appliance details · {percentage}%
           </b>
           <span className="text-caption font-normal text-slate-400 dark:text-[#8E98B4] whitespace-nowrap flex-none">
             {completedCount}/{appliances.length} ready

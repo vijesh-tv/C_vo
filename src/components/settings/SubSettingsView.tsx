@@ -29,7 +29,6 @@ interface SubSettingsViewProps {
   onUpdateSettings: (updater: (prev: UserSettings) => UserSettings) => void;
   onBack: () => void;
   onSelectIncompleteAppliance: (id: number) => void;
-  onPromptGuest?: () => void;
   onShowToast: (msg: string) => void;
 }
 
@@ -41,7 +40,6 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
   onUpdateSettings,
   onBack,
   onSelectIncompleteAppliance,
-  onPromptGuest,
   onShowToast,
 }) => {
   const [recipientLeft, setRecipientLeft] = useState(false);
@@ -56,7 +54,7 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
   const renderReminders = () => (
     <div className="space-y-4 px-5 pt-1">
       {/* Guest Mode Warning Card matching system NotificationCard style */}
-      {settings.isGuest && onPromptGuest && (
+      {settings.isGuest && (
         <div
           className="group/card relative z-10 flex items-start gap-3.5 sm:gap-4 p-4 sm:p-4.5 rounded-[24px] bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] transition-all hover:bg-white/85 dark:hover:bg-[#1C223A] shadow-none"
         >
@@ -79,17 +77,6 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
                 <span className="h-1.5 w-1.5 rounded-full bg-[#9A6417] dark:bg-[#F6C873]" />
                 <span>Guest mode</span>
               </span>
-            </div>
-
-            <div className="mt-3">
-              <button
-                type="button"
-                onClick={onPromptGuest}
-                className="inline-flex items-center gap-1.5 h-[32px] sm:h-[34px] px-3.5 rounded-full text-small font-bold tracking-tight bg-[#1F2A44] dark:bg-[#B4C2FF] text-white dark:text-[#0D111E] shadow-[0_2px_10px_rgba(31,42,68,0.18)] dark:shadow-[0_2px_12px_rgba(180,194,255,0.22)] hover:opacity-95 transition-all active:scale-95 cursor-pointer border-0"
-              >
-                <span>Add your details</span>
-                <span className="text-body">→</span>
-              </button>
             </div>
           </div>
         </div>
@@ -329,7 +316,7 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
         {subKey === 'rem' && renderReminders()}
         {subKey === 'setup' && renderSetupHealth()}
         {subKey === 'help' && (
-          <HelpFeedbackView settings={settings} onShowToast={onShowToast} />
+          <HelpFeedbackView settings={settings} />
         )}
       </div>
     </div>

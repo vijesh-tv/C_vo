@@ -27,7 +27,6 @@ interface ProfileViewProps {
   onUpdateSettings?: (updater: (prev: UserSettings) => UserSettings) => void;
   onPromptGuest?: () => void;
   onSignOut: () => void;
-  onResetData: () => void;
   onShowToast: (msg: string) => void;
 }
 
@@ -39,7 +38,6 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   onUpdateSettings,
   onPromptGuest,
   onSignOut,
-  onResetData,
   onShowToast,
 }) => {
   const isGuest = settings.isGuest;
@@ -151,39 +149,21 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     Calendar sync
                   </b>
                   <div className="text-caption font-medium text-slate-500 dark:text-[#A6AFC8] leading-snug mt-0.5">
-                    {settings.cal ? (
-                      'Demo only, not connected to Google'
-                    ) : (
-                      'Sync warranty & service dates'
-                    )}
+                    Not available in this demo yet
                   </div>
                 </div>
               </div>
 
-              {/* Toggle Switch directly on the right side */}
+              {/* Always off: there is no calendar to connect to in this demo */}
               <button
                 type="button"
                 role="switch"
-                aria-checked={settings.cal}
-                aria-label="Toggle Calendar sync"
-                onClick={() => {
-                  const next = !settings.cal;
-                  if (onUpdateSettings) {
-                    onUpdateSettings((s) => ({ ...s, cal: next }));
-                  }
-                  onShowToast(next ? 'Calendar sync on (demo only)' : 'Calendar sync off');
-                }}
-                className={`relative inline-flex h-6.5 w-11 flex-none cursor-pointer rounded-full p-0.5 transition-colors duration-200 ease-in-out focus:outline-none ${
-                  settings.cal
-                    ? 'bg-[#1F2A44] dark:bg-[#B4C2FF]'
-                    : 'bg-slate-300 dark:bg-[#252C47]'
-                }`}
+                aria-checked={false}
+                aria-label="Calendar sync"
+                disabled
+                className="relative inline-flex h-6.5 w-11 flex-none cursor-not-allowed rounded-full p-0.5 opacity-50 bg-slate-300 dark:bg-[#252C47]"
               >
-                <span
-                  className={`pointer-events-none inline-block h-5.5 w-5.5 rounded-full bg-white dark:bg-[#0D111E] shadow-sm transition-transform duration-200 ease-in-out ${
-                    settings.cal ? 'translate-x-4.5' : 'translate-x-0'
-                  }`}
-                />
+                <span className="pointer-events-none inline-block h-5.5 w-5.5 rounded-full bg-white dark:bg-[#0D111E] shadow-sm" />
               </button>
             </div>
 
@@ -274,12 +254,20 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             {/* Sign Out / Exit Guest */}
             <div
               onClick={onSignOut}
-              className="flex items-center justify-between px-4.5 py-3.5 transition-colors cursor-pointer hover:bg-rose-50/50 dark:hover:bg-[rgba(255,125,115,.08)] active:bg-rose-50 dark:active:bg-[rgba(255,125,115,.14)]"
+              className={`flex items-center justify-between px-4.5 py-3.5 transition-colors cursor-pointer ${
+                isGuest
+                  ? 'hover:bg-black/[0.02] dark:hover:bg-white/[0.02] active:bg-black/[0.04]'
+                  : 'hover:bg-rose-50/50 dark:hover:bg-[rgba(255,125,115,.08)] active:bg-rose-50 dark:active:bg-[rgba(255,125,115,.14)]'
+              }`}
             >
-              <b className="text-small font-bold text-[#B3402D] dark:text-[#FFA39B]">
-                {isGuest ? 'Exit Guest Mode' : 'Sign out'}
+              <b className={`text-small font-bold ${isGuest ? 'text-slate-900 dark:text-[#F0F3FA]' : 'text-[#B3402D] dark:text-[#FFA39B]'}`}>
+                {isGuest ? 'Back to welcome screen' : 'Sign out'}
               </b>
-              <LogOut className="h-4 w-4 text-[#B3402D] dark:text-[#FFA39B]" />
+              {isGuest ? (
+                <ChevronRight className="h-4 w-4 text-slate-400 dark:text-[#6D7796]" />
+              ) : (
+                <LogOut className="h-4 w-4 text-[#B3402D] dark:text-[#FFA39B]" />
+              )}
             </div>
           </div>
         </div>
@@ -292,18 +280,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <div
             className="rounded-[28px] overflow-hidden bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] shadow-none"
           >
-            <div
-              onClick={() => {
-                if (window.confirm(
-                  `Delete ${
-                    appliances.length === 0 ? '' : appliances.length === 1 ? '1 appliance and ' : `all ${appliances.length} appliances and `
-                  }your settings from this device? This can't be undone.`
-                )) {
-                  onResetData();
-                }
-              }}
-              className="flex cursor-pointer items-center justify-between px-4.5 py-3.5 transition-colors hover:bg-rose-50/50 dark:hover:bg-[rgba(255,125,115,.08)] active:bg-rose-50 dark:active:bg-[rgba(255,125,115,.14)]"
-            >
+            {/* Shown for the design only: tapping it does nothing in this demo */}
+            <div className="flex items-center justify-between px-4.5 py-3.5">
               <div>
                 <b className="block text-small font-bold text-[#B3402D] dark:text-[#FFA39B]">
                   Delete all data
