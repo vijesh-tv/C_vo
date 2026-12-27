@@ -58,5 +58,6 @@ export interface ApplianceStatus {
   lastServiceDate: string | null; // YYYY-MM-DD
   warrantyDays: number | null; // days until the warranty ends (negative = ended)
   serviceDays: number | null; // days until the next service (negative = late)
+  focus: 'service' | 'warranty' | null; // What makes it Overdue or Due soon
   needsDetails: boolean; // purchase date or warranty period is missing
 }

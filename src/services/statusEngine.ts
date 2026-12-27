@@ -100,6 +100,7 @@ export function calculateApplianceStatus(appliance: Appliance): ApplianceStatus 
     lastServiceDate,
     warrantyDays,
     serviceDays,
+    focus: null,
     needsDetails,
   };
 
@@ -107,6 +108,7 @@ export function calculateApplianceStatus(appliance: Appliance): ApplianceStatus 
   if (serviceDays !== null && serviceDays < 0) {
     return {
       ...common,
+      focus: 'service',
       kind: 'red',
       statusType: 'Overdue',
       pillText: 'Overdue',
@@ -121,6 +123,7 @@ export function calculateApplianceStatus(appliance: Appliance): ApplianceStatus 
     const serviceFirst = serviceSoon && (!warrantySoon || serviceDays! <= warrantyDays!);
     return {
       ...common,
+      focus: serviceFirst ? 'service' : 'warranty',
       kind: 'yellow',
       statusType: 'Due soon',
       pillText: 'Due soon',

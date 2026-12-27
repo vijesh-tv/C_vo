@@ -1,49 +1,35 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Plus, ShieldCheck, RefreshCw } from 'lucide-react';
 import { Appliance, ApplianceStatus, SystemStatusType } from '../../types/appliance';
-import { UserSettings, AppNotification } from '../../types/settings';
-import { HeroGlassSection } from './HeroGlassSection';
+import { UserSettings } from '../../types/settings';
+import { HomeHeader } from './HomeHeader';
+import { DoThisNextCard, NothingDueCard } from './DoThisNextCard';
 import { StatsOverview, StatusFilter } from './StatsOverview';
-import { NeedsAttentionGrid } from './NeedsAttentionGrid';
 import { ApplianceRow } from './ApplianceRow';
-import { calculateApplianceStatus } from '../../services/statusEngine';
+import { calculateApplianceStatus, formatDate } from '../../services/statusEngine';
 
 interface HomeDashboardProps {
   appliances: Appliance[];
   statuses: Map<number, ApplianceStatus>;
   settings: UserSettings;
-  notifications: AppNotification[];
   unreadCount?: number;
-  dismissedIds?: Set<string>;
-  onDismissNotification?: (id: string) => void;
   onOpenNotifications: () => void;
   onSelectAppliance: (id: number) => void;
-  onOpenSetup: () => void;
-  onMarkNotificationRead: (id: string) => void;
   onMarkServiced: (id: number) => void;
   onAddAppliance: () => void;
   onRestoreDemoAppliances?: () => void;
-  onPromptGuest?: () => void;
-  onShowToast: (msg: string) => void;
 }
 
 export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   appliances,
   statuses,
   settings,
-  notifications,
   unreadCount = 0,
-  dismissedIds,
-  onDismissNotification,
   onOpenNotifications,
   onSelectAppliance,
-  onOpenSetup: _onOpenSetup,
-  onMarkNotificationRead,
-  onMarkServiced: _onMarkServiced,
+  onMarkServiced,
   onAddAppliance,
   onRestoreDemoAppliances,
-  onPromptGuest: _onPromptGuest,
-  onShowToast: _onShowToast,
 }) => {
   const [filter, setFilter] = useState<StatusFilter>('all');
 
@@ -75,9 +61,32 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
     return type === f;
   };
 
-  // Needs attention = has a deadline that has passed or is close
+  // The top card shows the most urgent item, so the full list leaves it out. A filtered list is
+  // always complete, so it matches the count that was tapped.
   const attentionList = sortedAppliances.filter((a) => matches(a, 'attention'));
-  const displayedList = sortedAppliances.filter((a) => matches(a, filter));
+  const nextUp: Appliance | undefined = attentionList[0];
+  const displayedList =
+    filter === 'all' ? sortedAppliances.filter((a) => a !== nextUp) : sortedAppliances.filter((a) => matches(a, filter));
+  const listTitle =
+    filter === 'all' ? (nextUp ? 'Other appliances' : 'All appliances') : filter === 'attention' ? 'Needs attention' : filter;
+
+  // Nearest future date, for when nothing needs attention
+  const upcoming = appliances
+    .flatMap((a) => {
+      const st = getApplianceStatus(a);
+      return [
+        { a, what: 'service', date: st.nextServiceDate, days: st.serviceDays },
+        { a, what: 'warranty ends', date: st.expiryDate, days: st.warrantyDays },
+      ];
+    })
+    .filter((e) => e.days !== null && e.days >= 0)
+    .sort((x, y) => x.days! - y.days!)[0];
+
+  const listRef = useRef<HTMLElement>(null);
+  const showAttention = () => {
+    setFilter('attention');
+    listRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <div
@@ -115,21 +124,29 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
 
       {/* 3. FOREGROUND CONTENT */}
       <div className="relative z-10">
-        {/* Hero Section with Greeting & Stacked Liquid Glass Notification Card */}
-        <HeroGlassSection
-          userName={settings.userName}
-          isGuest={settings.isGuest}
-          notifications={notifications}
-          unreadCount={unreadCount}
-          dismissedIds={dismissedIds}
-          onDismissNotification={onDismissNotification}
-          onNotificationClick={onOpenNotifications}
-          onSelectAppliance={onSelectAppliance}
-          onMarkNotificationRead={onMarkNotificationRead}
-        />
+        <HomeHeader userName={settings.userName} unreadCount={unreadCount} onNotificationClick={onOpenNotifications} />
 
-        {/* Liquid Glass 3-Column Stats Card (Overdue, Expiring Soon, All Good) */}
-        <div className="pt-2 sm:pt-2.5">
+        {/* One job: what to deal with now */}
+        {nextUp ? (
+          <DoThisNextCard
+            appliance={nextUp}
+            status={getApplianceStatus(nextUp)}
+            moreCount={attentionList.length - 1}
+            onOpen={() => onSelectAppliance(nextUp.id)}
+            onMarkServiced={() => onMarkServiced(nextUp.id)}
+            onShowMore={showAttention}
+          />
+        ) : (
+          appliances.length > 0 && (
+            <NothingDueCard
+              next={upcoming ? `${upcoming.a.n} ${upcoming.what}, ${formatDate(upcoming.date!)}` : null}
+              onOpen={upcoming ? () => onSelectAppliance(upcoming.a.id) : undefined}
+            />
+          )
+        )}
+
+        {/* Counts, which also filter the list */}
+        <div className="pt-3">
           <StatsOverview
             statuses={statuses}
             activeFilter={filter}
@@ -174,58 +191,26 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </div>
         ) : (
           <>
-            {/* Active Filter notification pill if filtered */}
-            {filter !== 'all' && (
-              <div
-                className="mx-5 mb-4 flex items-center justify-between rounded-xl px-3.5 py-2 text-xs bg-white/75 dark:bg-[#171C30] backdrop-blur-xl border border-white/85 dark:border-white/[0.07] text-slate-800 dark:text-[#F0F3FA]"
-              >
-                <span>
-                  Showing <b>{filter === 'attention' ? 'Needs attention' : filter}</b> · {displayedList.length} of{' '}
-                  {appliances.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setFilter('all')}
-                  className="font-semibold underline cursor-pointer text-[#4A6FA5] hover:text-[#1F2A44] dark:text-[#B4C2FF] dark:hover:text-white ml-2"
-                >
-                  Clear filter
-                </button>
-              </div>
-            )}
-
-            {/* Needs Attention Section (2-Column Liquid Glass Grid) */}
-            {filter === 'all' && attentionList.length > 0 && (
-              <NeedsAttentionGrid
-                appliances={attentionList.slice(0, 2)}
-                statuses={statuses}
-                onSelectAppliance={onSelectAppliance}
-                totalCount={attentionList.length}
-                onViewAll={attentionList.length > 2 ? () => setFilter('attention') : undefined}
-              />
-            )}
-
-            {/* All Appliances Section (Liquid Glass Rows) */}
-            <section className="px-5 pb-6">
+            {(displayedList.length > 0 || filter !== 'all') && (
+            <section ref={listRef} className="px-5 pt-1 pb-6 scroll-mt-4">
               <div className="mb-3.5 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <h2 className="text-[16px] font-bold tracking-tight text-slate-900 dark:text-white">
-                    {filter === 'all' ? 'All appliances' : filter === 'attention' ? 'Needs attention' : filter}
+                    {listTitle}
                   </h2>
                   <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-[11px] font-bold tracking-tight bg-black/[0.06] dark:bg-white/10 text-slate-700 dark:text-slate-300 border border-black/5 dark:border-white/10 tabular-nums">
                     {displayedList.length}
                   </span>
                 </div>
-                {/* Add appliance primary action button matching design reference */}
-                <button
-                  type="button"
-                  onClick={onAddAppliance}
-                  aria-label="Add new appliance"
-                  title="Add new appliance"
-                  className="inline-flex items-center gap-1.5 h-[32px] sm:h-[34px] px-3.5 rounded-full text-[13px] font-bold tracking-tight bg-[#1F2A44] dark:bg-[#B4C2FF] text-white dark:text-[#0D111E] shadow-[0_2px_10px_rgba(31,42,68,0.18)] dark:shadow-[0_2px_12px_rgba(180,194,255,0.22)] hover:opacity-95 transition-all active:scale-95 cursor-pointer border-0"
-                >
-                  <Plus className="h-3.5 w-3.5" strokeWidth={2.4} />
-                  <span>New</span>
-                </button>
+                {filter !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => setFilter('all')}
+                    className="-my-2 -mr-2 h-11 px-2 text-[13px] font-semibold cursor-pointer text-[#4A6FA5] hover:text-[#1F2A44] dark:text-[#B4C2FF] dark:hover:text-white transition-colors"
+                  >
+                    Show all
+                  </button>
+                )}
               </div>
 
               <div className="space-y-3">
@@ -243,11 +228,12 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   <div
                     className="px-4 py-8 text-center text-[13px] rounded-[24px] bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] text-slate-500 dark:text-[#A6AFC8] shadow-none"
                   >
-                    No appliances found for this filter.
+                    Nothing here right now.
                   </div>
                 )}
               </div>
             </section>
+            )}
           </>
         )}
       </div>

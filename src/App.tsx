@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { Appliance, ApplianceStatus, ServiceRecord } from './types/appliance';
 import { UserSettings, ActivePage, SubPageKey } from './types/settings';
 import {
@@ -40,6 +40,8 @@ export default function App() {
   const [previousPage, setPreviousPage] = useState<ActivePage>('home');
   const [selectedApplianceId, setSelectedApplianceId] = useState<number | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [toastUndo, setToastUndo] = useState<(() => void) | null>(null);
+  const toastTimer = useRef<number | undefined>(undefined);
   const [readNotifIds, setReadNotifIds] = useState<Set<string>>(getReadNotificationIds);
   const [dismissedNotifIds, setDismissedNotifIds] = useState<Set<string>>(new Set());
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -123,12 +125,11 @@ export default function App() {
     setReadNotifIds(allIds);
   };
 
-  const showToast = useCallback((msg: string) => {
+  const showToast = useCallback((msg: string, onUndo?: () => void) => {
+    window.clearTimeout(toastTimer.current);
     setToastMessage(msg);
-    const timer = setTimeout(() => {
-      setToastMessage(null);
-    }, 2800);
-    return () => clearTimeout(timer);
+    setToastUndo(() => onUndo ?? null);
+    toastTimer.current = window.setTimeout(() => setToastMessage(null), onUndo ? 6000 : 2800);
   }, []);
 
   const handleSelectAppliance = (id: number) => {
@@ -139,12 +140,6 @@ export default function App() {
   const handleOpenAddForm = () => {
     setSelectedApplianceId(null);
     setActivePage('form');
-  };
-
-  const handleOpenSetupHealth = () => {
-    setActiveSubPage('setup');
-    setPreviousPage(activePage === 'profile' ? 'profile' : 'home');
-    setActivePage('sub');
   };
 
   const handleNavigateSub = (key: SubPageKey) => {
@@ -166,20 +161,22 @@ export default function App() {
   };
 
   const handleMarkServiced = (id: number, customDate?: string, note?: string) => {
-    const today = customDate || getTodayOffsetString(0);
-    setAppliances((prev) =>
-      prev.map((a) => {
-        if (a.id === id) {
-          return withServiceRecord(a, {
-            id: `sh-${Date.now()}`,
-            date: today,
-            note: note?.trim() || 'Routine service',
-          });
-        }
-        return a;
-      })
-    );
-    showToast(`Service on ${formatDate(today)} saved ✓`);
+    const before = appliances.find((a) => a.id === id);
+    if (!before) return;
+    const date = customDate || getTodayOffsetString(0);
+    const record: ServiceRecord = { id: `sh-${Date.now()}`, date, note: note?.trim() || 'Routine service' };
+    setAppliances((prev) => prev.map((a) => (a.id === id ? withServiceRecord(a, record) : a)));
+    showToast(`Service on ${formatDate(date)} saved ✓`, () => {
+      // Take back only this service, so anything changed since is kept
+      setAppliances((prev) =>
+        prev.map((a) =>
+          a.id === id
+            ? { ...a, ls: before.ls, serviceHistory: (a.serviceHistory || []).filter((r) => r.id !== record.id) }
+            : a
+        )
+      );
+      showToast('Service removed');
+    });
   };
 
   const handleAddServiceRecord = (id: number, record: ServiceRecord) => {
@@ -288,7 +285,7 @@ export default function App() {
       }}
     >
       {/* Toast popup */}
-      <Toast message={toastMessage} />
+      <Toast message={toastMessage} onUndo={toastUndo} />
 
       {/* Main View Router */}
       <main className="w-full min-h-screen">
@@ -297,14 +294,9 @@ export default function App() {
             appliances={appliances}
             statuses={statusMap}
             settings={settings}
-            notifications={notifications}
             unreadCount={unreadCount}
-            dismissedIds={dismissedNotifIds}
-            onDismissNotification={handleDismissNotification}
             onOpenNotifications={() => setActivePage('notifications')}
             onSelectAppliance={handleSelectAppliance}
-            onOpenSetup={handleOpenSetupHealth}
-            onMarkNotificationRead={handleMarkAsRead}
             onMarkServiced={handleMarkServiced}
             onAddAppliance={handleOpenAddForm}
             onRestoreDemoAppliances={() => {
@@ -315,8 +307,6 @@ export default function App() {
               saveReadNotificationIds(new Set());
               showToast('Sample appliances added ✓');
             }}
-            onPromptGuest={handlePromptGuest}
-            onShowToast={showToast}
           />
         )}
 
