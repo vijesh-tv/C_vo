@@ -64,14 +64,11 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   // Once nothing matches the chosen filter any more (say, after a service), show everything again
   const filter = appliances.some((a) => matches(a, chosenFilter)) ? chosenFilter : 'all';
 
-  // The top card shows the most urgent item, so the full list leaves it out. A filtered list is
-  // always complete, so it matches the count that was tapped.
+  // The list always holds everything that matches, so it agrees with its count
   const attentionList = sortedAppliances.filter((a) => matches(a, 'attention'));
   const nextUp: Appliance | undefined = attentionList[0];
-  const displayedList =
-    filter === 'all' ? sortedAppliances.filter((a) => a !== nextUp) : sortedAppliances.filter((a) => matches(a, filter));
-  const listTitle =
-    filter === 'all' ? (nextUp ? 'Other appliances' : 'All appliances') : filter === 'attention' ? 'Needs attention' : filter;
+  const displayedList = sortedAppliances.filter((a) => matches(a, filter));
+  const listTitle = filter === 'all' ? 'All appliances' : filter === 'attention' ? 'Needs attention' : filter;
 
   // Nearest future date, for when nothing needs attention
   const upcoming = appliances
@@ -191,7 +188,6 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </div>
         ) : (
           <>
-            {(displayedList.length > 0 || filter !== 'all') && (
             <section ref={listRef} className="px-5 pt-1 pb-6 scroll-mt-4">
               <div className="mb-3.5 flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -206,16 +202,15 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   <button
                     type="button"
                     onClick={() => setFilter('all')}
-                    className="-my-2 -mr-2 h-11 px-2 text-small font-semibold cursor-pointer text-[#4A6FA5] hover:text-[#1F2A44] dark:text-[#B4C2FF] dark:hover:text-white transition-colors"
+                    className="-my-3 -mr-2 h-11 px-2 text-small font-semibold cursor-pointer text-[#4A6FA5] hover:text-[#1F2A44] dark:text-[#B4C2FF] dark:hover:text-white transition-colors"
                   >
-                    Show all
+                    All appliances
                   </button>
                 )}
               </div>
 
               <div className="space-y-3">
-                {displayedList.length > 0 ? (
-                  displayedList.map((appliance, idx) => (
+                {displayedList.map((appliance, idx) => (
                     <ApplianceRow
                       key={appliance.id}
                       appliance={appliance}
@@ -223,17 +218,9 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                       onClick={() => onSelectAppliance(appliance.id)}
                       isLast={idx === displayedList.length - 1}
                     />
-                  ))
-                ) : (
-                  <div
-                    className="px-4 py-8 text-center text-small rounded-[24px] bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] text-slate-500 dark:text-[#A6AFC8] shadow-none"
-                  >
-                    Nothing here right now.
-                  </div>
-                )}
+                  ))}
               </div>
             </section>
-            )}
           </>
         )}
       </div>
