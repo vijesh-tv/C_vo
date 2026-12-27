@@ -39,8 +39,8 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
 
       {/* Hero Branding with Official Logo */}
       <div className="relative z-10 px-6 pt-10 text-center max-w-md mx-auto w-full">
-        {/* Official Brand Mark Logo */}
-        <div className="mx-auto mb-5 flex items-center justify-center text-slate-900 dark:text-[#F0F3FA]">
+        {/* Official Brand Logo */}
+        <div className="mx-auto mb-5 flex items-center justify-center">
           <CoverlyLogo size={96} />
         </div>
 
@@ -84,7 +84,7 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
             <button
               type="button"
               onClick={onContinueAsGuest}
-              className="w-full py-3.5 px-4 rounded-full font-bold text-[14.5px] text-white bg-[#1F2A44] dark:bg-[#B4C2FF] dark:text-[#0D111E] hover:bg-[#182136] dark:hover:bg-[#C2CEFF] shadow-[0_10px_25px_-5px_rgba(31,42,68,0.25)] dark:shadow-[0_10px_25px_-5px_rgba(180,194,255,0.2)] transition-all active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
+              className="flex h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full font-bold text-[14.5px] tracking-tight transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] border-0"
             >
               <span>Continue as Guest</span>
               <ArrowRight className="h-4.5 w-4.5 ml-0.5" />

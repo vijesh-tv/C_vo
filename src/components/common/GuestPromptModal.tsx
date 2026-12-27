@@ -59,10 +59,7 @@ export const GuestPromptModal: React.FC<GuestPromptModalProps> = ({
         <div className="pt-2">
           <button
             type="submit"
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl text-xs font-bold text-white transition-all active:scale-[0.98] cursor-pointer shadow-sm hover:opacity-95"
-            style={{
-              backgroundColor: 'var(--btn)',
-            }}
+            className="flex h-[44px] w-full items-center justify-center gap-2 rounded-full font-bold text-[14px] tracking-tight transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] cursor-pointer border-0"
           >
             <span>Save Profile & Enable Alerts</span>
           </button>

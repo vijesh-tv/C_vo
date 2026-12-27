@@ -17,7 +17,7 @@ export interface UserSettings {
 }
 
 export type ActivePage = 'home' | 'form' | 'detail' | 'profile' | 'sub' | 'notifications' | 'login';
-export type SubPageKey = 'rem' | 'cal' | 'app' | 'setup' | 'help';
+export type SubPageKey = 'rem' | 'setup' | 'help';
 
 export interface AppNotification {
   id: string;

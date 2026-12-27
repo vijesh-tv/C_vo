@@ -136,11 +136,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
             {/* Calendar Sync Row with Direct Toggle Button on the Right */}
             <div
-              className="flex items-center justify-between gap-3 px-4.5 py-3 transition-colors hover:bg-black/[0.015] dark:hover:bg-white/[0.015]"
+              className="flex items-center justify-between gap-3 px-4.5 py-3 transition-colors"
             >
               <div
-                onClick={() => onNavigateSub('cal')}
-                className="flex items-center gap-3.5 min-w-0 flex-1 cursor-pointer"
+                className="flex items-center gap-3.5 min-w-0 flex-1"
               >
                 <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-[#252C47] border border-[#DEDACF]/70 dark:border-transparent text-slate-800 dark:text-[#C9D0E8] shadow-inner">
                   <Calendar className="h-5 w-5" strokeWidth={1.8} />
@@ -188,11 +187,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
             {/* Appearance Row with Icon-Only Segmented Toggle on the Right */}
             <div
-              className="flex items-center justify-between gap-3 px-4.5 py-3 transition-colors hover:bg-black/[0.015] dark:hover:bg-white/[0.015]"
+              className="flex items-center justify-between gap-3 px-4.5 py-3 transition-colors"
             >
               <div
-                onClick={() => onNavigateSub('app')}
-                className="flex items-center gap-3.5 min-w-0 flex-1 cursor-pointer"
+                className="flex items-center gap-3.5 min-w-0 flex-1"
               >
                 <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-[#252C47] border border-[#DEDACF]/70 dark:border-transparent text-slate-800 dark:text-[#C9D0E8] shadow-inner">
                   <SunMoon className="h-5 w-5" strokeWidth={1.8} />

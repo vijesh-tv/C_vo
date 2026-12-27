@@ -15,6 +15,7 @@ import {
   Download,
   Trash2,
   X,
+  Calendar,
 } from 'lucide-react';
 import { Appliance, ApplianceStatus, ServiceRecord } from '../../types/appliance';
 import { CATEGORIES } from '../../constants/categories';
@@ -133,9 +134,9 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
           <ArrowLeft className="h-5 w-5" strokeWidth={2} />
         </button>
 
-        <span className="text-[14px] font-bold tracking-tight text-slate-500 dark:text-[#A6AFC8]">
+        <h1 className="text-[17px] font-bold tracking-tight text-slate-900 dark:text-[#F0F3FA]">
           Appliance details
-        </span>
+        </h1>
 
         <button
           onClick={onEdit}
@@ -300,9 +301,9 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
               </p>
             </div>
 
-            <label className="cursor-pointer">
-              <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-full font-bold text-[13px] text-white bg-[#1F2A44] hover:bg-[#151D30] dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-sm transition-all active:scale-95 cursor-pointer">
-                <Upload className="h-4 w-4" />
+            <label className="cursor-pointer inline-flex">
+              <div className="inline-flex items-center gap-1.5 h-[32px] sm:h-[34px] px-3.5 rounded-full font-bold text-[13px] tracking-tight text-white dark:text-[#0D111E] bg-[#1F2A44] hover:bg-[#151D30] dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] shadow-[0_2px_10px_rgba(31,42,68,0.18)] dark:shadow-[0_2px_12px_rgba(180,194,255,0.22)] transition-all active:scale-95 cursor-pointer">
+                <Upload className="h-3.5 w-3.5" strokeWidth={2.4} />
                 <span>Upload</span>
               </div>
               <input
@@ -320,7 +321,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
             {!deletedDocs.includes('invoice') && (
               <div
                 onClick={() => onShowToast('Opening invoice.pdf')}
-                className="group/doc cursor-pointer rounded-[22px] bg-[#EEF2F6]/90 dark:bg-[#171C30] backdrop-blur-2xl border border-white/80 dark:border-white/[0.07] p-[12px] transition-all hover:bg-white/95 dark:hover:bg-[#1C223A] active:scale-[0.98] flex flex-col aspect-square w-full min-h-0 select-none gap-2 relative shadow-none"
+                className="group/doc cursor-pointer rounded-[22px] bg-[#EEF2F6]/90 dark:bg-[#171C30] backdrop-blur-2xl border border-white/80 dark:border-white/[0.07] p-2 transition-all hover:bg-white/95 dark:hover:bg-[#1C223A] active:scale-[0.98] flex flex-col aspect-square w-full min-h-0 select-none gap-2 relative shadow-none"
               >
                 {/* Top Header: Solid Red Square PDF Badge, Title 'invoice', 3-dots menu */}
                 <div className="flex items-center justify-between gap-1.5 flex-none min-w-0">
@@ -444,7 +445,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
             {!deletedDocs.includes('warranty') && (
               <div
                 onClick={() => onShowToast('Opening warranty card.pdf')}
-                className="group/doc cursor-pointer rounded-[22px] bg-[#EEF2F6]/90 dark:bg-[#171C30] backdrop-blur-2xl border border-white/80 dark:border-white/[0.07] p-[12px] transition-all hover:bg-white/95 dark:hover:bg-[#1C223A] active:scale-[0.98] flex flex-col aspect-square w-full min-h-0 select-none gap-2 relative shadow-none"
+                className="group/doc cursor-pointer rounded-[22px] bg-[#EEF2F6]/90 dark:bg-[#171C30] backdrop-blur-2xl border border-white/80 dark:border-white/[0.07] p-2 transition-all hover:bg-white/95 dark:hover:bg-[#1C223A] active:scale-[0.98] flex flex-col aspect-square w-full min-h-0 select-none gap-2 relative shadow-none"
               >
                 {/* Top Header: Solid Red Square PDF Badge, Title 'warranty card', 3-dots menu */}
                 <div className="flex items-center justify-between gap-1.5 flex-none min-w-0">
@@ -624,7 +625,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
         </div>
 
         {/* Fixed Bottom Bar / Sticky CTA Add service details Button */}
-        <div className="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-md px-6 pt-4 pb-6 bg-gradient-to-t from-[#F4F3F0] via-[#F4F3F0]/95 to-transparent dark:from-[#0D111E] dark:via-[#0D111E]/95 backdrop-blur-md">
+        <div className="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-md px-6 pt-3 pb-5 bg-gradient-to-t from-[#F4F3F0] via-[#F4F3F0]/95 to-transparent dark:from-[#0D111E] dark:via-[#0D111E]/95 backdrop-blur-md">
           <button
             type="button"
             onClick={() => {
@@ -636,7 +637,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
               setSheetStep('date');
               setIsDatePickerOpen(true);
             }}
-            className="flex h-[52px] w-full cursor-pointer items-center justify-center rounded-full font-bold text-[15px] text-white transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#151D30] dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_8px_24px_rgba(31,42,68,0.25)] dark:shadow-[0_8px_24px_rgba(180,194,255,0.2)]"
+            className="flex h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full font-bold text-[14.5px] tracking-tight transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] border-0"
           >
             <span>Add service details</span>
           </button>
@@ -660,12 +661,23 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
             {sheetStep === 'date' ? (
               /* Step 1: Roller Wheel Date Picker */
               <div className="animate-in fade-in duration-200">
-                <h3 className="text-center font-bold text-[17px] text-slate-800 dark:text-[#F0F3FA] mb-1">
-                  Service date
-                </h3>
-                <p className="text-center text-[12.5px] text-slate-500 dark:text-[#A6AFC8] mb-4">
-                  Select the date service was performed
-                </p>
+                <div className="flex items-center justify-between pb-3 mb-3 border-b border-black/5 dark:border-white/[0.08]">
+                  <div>
+                    <h3 className="text-left font-bold text-[17px] text-slate-900 dark:text-[#F0F3FA] leading-tight">
+                      Service date
+                    </h3>
+                    <p className="text-left text-[12px] text-slate-500 dark:text-[#A6AFC8] mt-0.5">
+                      Select the date service was performed
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsDatePickerOpen(false)}
+                    className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-[#252C47] dark:hover:text-[#F0F3FA] transition-colors cursor-pointer"
+                  >
+                    <X className="h-4.5 w-4.5" />
+                  </button>
+                </div>
 
                 {/* 3-Column Roller Picker (Year | Month | Day) */}
                 <div className="relative py-1">
@@ -752,7 +764,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                 <button
                   type="button"
                   onClick={() => setSheetStep('notes')}
-                  className="w-full py-3.5 rounded-full font-bold text-[15px] text-white bg-[#1F2A44] hover:bg-[#151D30] dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_8px_24px_rgba(31,42,68,0.22)] dark:shadow-[0_8px_24px_rgba(180,194,255,0.2)] transition-all active:scale-[0.98] cursor-pointer mt-6"
+                  className="flex h-[44px] w-full items-center justify-center rounded-full font-bold text-[14.5px] tracking-tight text-white bg-[#1F2A44] hover:bg-[#182136] dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] transition-all active:scale-[0.98] cursor-pointer mt-6 border-0"
                 >
                   OK
                 </button>
@@ -787,36 +799,44 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                   </button>
                 </div>
 
-                {/* Selected Date Preview Card */}
-                <div className="mt-4 flex items-center justify-between p-3.5 rounded-2xl bg-[#EEF2F6]/60 dark:bg-[#11162A] border border-slate-200/80 dark:border-white/[0.08]">
-                  <div>
-                    <span className="text-[11px] font-semibold text-slate-400 dark:text-[#8E98B4] uppercase tracking-wider block">
-                      Service Date
-                    </span>
-                    <span className="text-[15px] font-bold text-slate-900 dark:text-[#F0F3FA] mt-0.5 block">
+                {/* Selected Date Input Field */}
+                <div className="mt-4 space-y-1.5">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+                    Service Date
+                  </label>
+                  <div
+                    onClick={() => setSheetStep('date')}
+                    className="flex h-[46px] w-full items-center justify-between rounded-[14px] border px-3.5 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] cursor-pointer hover:border-slate-300 dark:hover:border-white/20 transition-all shadow-xs"
+                  >
+                    <span className="text-[14px] font-semibold text-slate-900 dark:text-[#F0F3FA]">
                       {formatDate(formatDayToIso(pickerYear, pickerMonth, safePickerDay))}
                     </span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSheetStep('date');
+                      }}
+                      aria-label="Change date"
+                      title="Change date"
+                      className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 hover:text-slate-900 dark:text-[#A6AFC8] dark:hover:text-[#F0F3FA] hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                    >
+                      <Calendar className="h-4.5 w-4.5" strokeWidth={1.8} />
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setSheetStep('date')}
-                    className="px-3 py-1.5 rounded-full text-[12px] font-bold text-[#1F2A44] dark:text-[#0D111E] bg-slate-200/70 hover:bg-slate-300/80 dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] transition-colors cursor-pointer"
-                  >
-                    Change date
-                  </button>
                 </div>
 
                 {/* Optional Service Notes */}
-                <div className="mt-4">
-                  <label className="block text-[13px] font-bold text-slate-800 dark:text-[#C9D0E8] mb-1.5">
-                    Add notes <span className="font-normal text-[12px] text-slate-400 dark:text-[#8E98B4]">(Optional)</span>
+                <div className="mt-4 space-y-1.5">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+                    Notes <span className="font-normal normal-case tracking-normal text-slate-400 dark:text-[#8E98B4]">(Optional)</span>
                   </label>
                   <textarea
                     value={serviceNote}
                     onChange={(e) => setServiceNote(e.target.value)}
                     placeholder="e.g. Filter cleaned, refrigerant check, regular maintenance..."
                     rows={3}
-                    className="w-full resize-none rounded-2xl p-3.5 text-[13.5px] border border-slate-200 dark:border-white/10 bg-white dark:bg-[#11162A] text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796] focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/30 dark:focus:ring-[#B4C2FF]/30 transition-all"
+                    className="w-full resize-none rounded-[14px] p-3.5 text-[14px] font-medium border border-slate-200 dark:border-white/10 bg-white dark:bg-[#11162A] text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796] focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 transition-all"
                   />
                 </div>
 
@@ -824,7 +844,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                 <button
                   type="button"
                   onClick={handleFinalConfirm}
-                  className="w-full py-3.5 rounded-full font-bold text-[15px] text-white bg-[#1F2A44] hover:bg-[#151D30] dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_8px_24px_rgba(31,42,68,0.22)] dark:shadow-[0_8px_24px_rgba(180,194,255,0.2)] transition-all active:scale-[0.98] flex items-center justify-center cursor-pointer mt-5"
+                  className="flex h-[44px] w-full rounded-full font-bold text-[14.5px] tracking-tight text-white bg-[#1F2A44] hover:bg-[#182136] dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] transition-all active:scale-[0.98] items-center justify-center cursor-pointer mt-5 border-0"
                 >
                   <span>Save service details</span>
                 </button>
