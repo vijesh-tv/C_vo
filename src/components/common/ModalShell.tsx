@@ -82,7 +82,7 @@ export const ModalShell: React.FC<ModalShellProps> = ({
               </div>
             )}
             {title && (
-              <h3 className="text-[17px] font-bold tracking-tight" style={{ color: 'var(--ink)' }}>
+              <h3 className="text-title font-bold tracking-tight" style={{ color: 'var(--ink)' }}>
                 {title}
               </h3>
             )}

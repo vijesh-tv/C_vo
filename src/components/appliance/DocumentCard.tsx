@@ -41,10 +41,10 @@ export const DocumentCard: React.FC<DocumentCardProps> = ({ fileName, appliance,
             <span className="text-[7.5px] font-black tracking-tight leading-none">{extension}</span>
           </div>
           <span
-            className="text-[12.5px] sm:text-[13px] font-semibold text-slate-900 dark:text-[#F0F3FA] truncate"
+            className="text-small font-semibold text-slate-900 dark:text-[#F0F3FA] truncate"
             title={fileName}
           >
-            {kind === 'warranty' ? 'Warranty card' : kind === 'invoice' ? 'Invoice' : fileName}
+            {kind === 'warranty' ? 'Warranty' : kind === 'invoice' ? 'Invoice' : fileName}
           </span>
         </div>
 
@@ -69,7 +69,7 @@ export const DocumentCard: React.FC<DocumentCardProps> = ({ fileName, appliance,
                     setMenuOpen(false);
                     onRemove();
                   }}
-                  className="flex w-full items-center gap-2 px-2.5 py-2 rounded-[10px] text-[12px] font-medium text-red-600 dark:text-[#FFA39B] hover:bg-red-50 dark:hover:bg-[rgba(255,125,115,.1)] transition-colors cursor-pointer"
+                  className="flex w-full items-center gap-2 px-2.5 py-2 rounded-[10px] text-caption font-medium text-red-600 dark:text-[#FFA39B] hover:bg-red-50 dark:hover:bg-[rgba(255,125,115,.1)] transition-colors cursor-pointer"
                 >
                   <Trash2 className="h-3.5 w-3.5 text-red-500 dark:text-[#FFA39B]" />
                   <span>Remove</span>

@@ -96,11 +96,11 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
 
         {/* Center Title */}
         <div className="flex-1 text-center px-2 min-w-0">
-          <h1 className="text-[18px] font-bold text-slate-900 dark:text-[#F0F3FA] truncate">
+          <h1 className="text-title font-bold text-slate-900 dark:text-[#F0F3FA] truncate">
             Notifications
           </h1>
           {unreadCount > 0 && (
-            <p className="text-[12px] font-medium text-slate-500 dark:text-[#A6AFC8]">
+            <p className="text-caption font-medium text-slate-500 dark:text-[#A6AFC8]">
               {unreadCount} unread
             </p>
           )}
@@ -152,10 +152,10 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
             <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-[20px] bg-[#EAE7DF] dark:bg-[#252C47] border border-[#DEDACF]/70 dark:border-transparent text-slate-800 dark:text-[#C9D0E8] shadow-inner">
               <Bell className="h-6 w-6" strokeWidth={1.8} />
             </div>
-            <b className="block text-base font-bold text-slate-900 dark:text-[#F0F3FA]">
+            <b className="block text-body font-bold text-slate-900 dark:text-[#F0F3FA]">
               You're all caught up! 🎉
             </b>
-            <p className="mt-1.5 text-xs text-slate-500 dark:text-[#A6AFC8] max-w-[280px] mx-auto">
+            <p className="mt-1.5 text-caption text-slate-500 dark:text-[#A6AFC8] max-w-[280px] mx-auto">
               Nothing needs your attention right now.
             </p>
           </div>

@@ -50,11 +50,11 @@ export const ListRow: React.FC<ListRowProps> = ({
 
       {/* Main content */}
       <div className="min-w-0 flex-1">
-        <b className="block text-[13px] font-semibold truncate" style={{ color: 'var(--ink)' }}>
+        <b className="block text-small font-semibold truncate" style={{ color: 'var(--ink)' }}>
           {title}
         </b>
         {subtitle && (
-          <div className="text-[11px] font-medium leading-snug mt-0.5" style={{ color: 'var(--t2)' }}>
+          <div className="text-caption font-medium leading-snug mt-0.5" style={{ color: 'var(--t2)' }}>
             {subtitle}
           </div>
         )}

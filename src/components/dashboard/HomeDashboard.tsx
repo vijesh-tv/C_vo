@@ -91,9 +91,6 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   return (
     <div
       className="relative pb-32 bg-[#F4F3F0] dark:bg-[#0D111E] text-slate-900 dark:text-[#F0F3FA] min-h-screen overflow-hidden"
-      style={{
-        fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
-      }}
     >
       {/* 1. TOP BACKGROUND: Light mode uses hero image, Dark mode uses exact Warm Lamp Light radial gradient */}
       <div className="absolute top-0 left-0 right-0 h-[380px] sm:h-[420px] overflow-hidden pointer-events-none select-none z-0 dark:hidden">
@@ -162,17 +159,17 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAE7DF] dark:bg-[#252C47] border border-[#DEDACF]/70 dark:border-transparent text-slate-700 dark:text-[#C9D0E8] shadow-inner">
               <ShieldCheck className="h-7 w-7" />
             </div>
-            <h2 className="text-[17px] font-bold text-slate-900 dark:text-[#F0F3FA]">
+            <h2 className="text-title font-bold text-slate-900 dark:text-[#F0F3FA]">
               No appliances added yet
             </h2>
-            <p className="mt-1 text-[12px] font-medium leading-relaxed max-w-[280px] mx-auto text-slate-500 dark:text-[#A6AFC8]">
+            <p className="mt-1 text-caption font-medium leading-relaxed max-w-[280px] mx-auto text-slate-500 dark:text-[#A6AFC8]">
               Add your appliances to track warranties, service countdowns, and invoices in one secure place.
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
               <button
                 type="button"
                 onClick={onAddAppliance}
-                className="inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-bold text-white shadow-md transition-transform active:scale-95 cursor-pointer bg-[#1F2A44] dark:bg-[#B4C2FF] dark:text-[#0D111E]"
+                className="inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-caption font-bold text-white shadow-md transition-transform active:scale-95 cursor-pointer bg-[#1F2A44] dark:bg-[#B4C2FF] dark:text-[#0D111E]"
               >
                 <Plus className="h-4 w-4" />
                 <span>Add appliance</span>
@@ -181,7 +178,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                 <button
                   type="button"
                   onClick={onRestoreDemoAppliances}
-                  className="inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-bold border transition-transform active:scale-95 cursor-pointer bg-white/80 dark:bg-[#252C47] text-slate-800 dark:text-[#F0F3FA] border-white/85 dark:border-transparent shadow-xs"
+                  className="inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-caption font-bold border transition-transform active:scale-95 cursor-pointer bg-white/80 dark:bg-[#252C47] text-slate-800 dark:text-[#F0F3FA] border-white/85 dark:border-transparent shadow-xs"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                   <span>Load sample appliances</span>
@@ -195,10 +192,10 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             <section ref={listRef} className="px-5 pt-1 pb-6 scroll-mt-4">
               <div className="mb-3.5 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <h2 className="text-[16px] font-bold tracking-tight text-slate-900 dark:text-white">
+                  <h2 className="text-body font-bold tracking-tight text-slate-900 dark:text-white">
                     {listTitle}
                   </h2>
-                  <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-[11px] font-bold tracking-tight bg-black/[0.06] dark:bg-white/10 text-slate-700 dark:text-slate-300 border border-black/5 dark:border-white/10 tabular-nums">
+                  <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-caption font-bold tracking-tight bg-black/[0.06] dark:bg-white/10 text-slate-700 dark:text-slate-300 border border-black/5 dark:border-white/10 tabular-nums">
                     {displayedList.length}
                   </span>
                 </div>
@@ -206,7 +203,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   <button
                     type="button"
                     onClick={() => setFilter('all')}
-                    className="-my-2 -mr-2 h-11 px-2 text-[13px] font-semibold cursor-pointer text-[#4A6FA5] hover:text-[#1F2A44] dark:text-[#B4C2FF] dark:hover:text-white transition-colors"
+                    className="-my-2 -mr-2 h-11 px-2 text-small font-semibold cursor-pointer text-[#4A6FA5] hover:text-[#1F2A44] dark:text-[#B4C2FF] dark:hover:text-white transition-colors"
                   >
                     Show all
                   </button>
@@ -226,7 +223,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   ))
                 ) : (
                   <div
-                    className="px-4 py-8 text-center text-[13px] rounded-[24px] bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] text-slate-500 dark:text-[#A6AFC8] shadow-none"
+                    className="px-4 py-8 text-center text-small rounded-[24px] bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] text-slate-500 dark:text-[#A6AFC8] shadow-none"
                   >
                     Nothing here right now.
                   </div>

@@ -44,10 +44,10 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
           <CoverlyLogo size={96} />
         </div>
 
-        <h1 className="text-[26px] sm:text-[28px] font-extrabold tracking-tight text-slate-900 dark:text-[#F0F3FA] leading-tight">
+        <h1 className="text-display font-extrabold tracking-tight text-slate-900 dark:text-[#F0F3FA] leading-tight">
           Welcome to Coverly
         </h1>
-        <p className="mt-2 text-[13px] font-medium leading-relaxed text-slate-600 dark:text-[#A6AFC8] max-w-[320px] mx-auto">
+        <p className="mt-2 text-small font-medium leading-relaxed text-slate-600 dark:text-[#A6AFC8] max-w-[320px] mx-auto">
           Appliance warranties, invoice vault, and automated service schedule reminders.
         </p>
 
@@ -62,11 +62,11 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
               key={i}
               className="rounded-[20px] p-3.5 bg-white/75 dark:bg-[#171C30] backdrop-blur-xl border border-white/85 dark:border-white/[0.07] shadow-none"
             >
-              <div className="text-base mb-1.5">{feat.icon}</div>
-              <b className="block text-[11.5px] font-bold text-slate-900 dark:text-[#F0F3FA]">
+              <div className="text-body mb-1.5">{feat.icon}</div>
+              <b className="block text-caption font-bold text-slate-900 dark:text-[#F0F3FA]">
                 {feat.title}
               </b>
-              <span className="text-[10px] font-medium leading-tight block mt-0.5 text-slate-500 dark:text-[#A6AFC8]">
+              <span className="text-caption font-medium leading-tight block mt-0.5 text-slate-500 dark:text-[#A6AFC8]">
                 {feat.desc}
               </span>
             </div>
@@ -84,7 +84,7 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
             <button
               type="button"
               onClick={onContinueAsGuest}
-              className="flex h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full font-bold text-[14.5px] tracking-tight transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] border-0"
+              className="flex h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full font-bold text-body tracking-tight transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] border-0"
             >
               <span>Continue as Guest</span>
               <ArrowRight className="h-4.5 w-4.5 ml-0.5" />
@@ -96,7 +96,7 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-black/10 dark:border-white/[0.08]" />
             </div>
-            <span className="relative px-3.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-white dark:bg-[#11162A] text-slate-400 dark:text-[#8E98B4] rounded-full border border-black/5 dark:border-white/[0.08]">
+            <span className="relative px-3.5 py-0.5 text-caption font-bold uppercase tracking-wider bg-white dark:bg-[#11162A] text-slate-400 dark:text-[#8E98B4] rounded-full border border-black/5 dark:border-white/[0.08]">
               Account Registration
             </span>
           </div>
@@ -105,7 +105,7 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
           <form onSubmit={handleDisabledLoginClick} className="space-y-3.5 pt-0.5">
             <div className="opacity-60 pointer-events-none space-y-3">
               <div className="space-y-1.5">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+                <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
                   Your Name
                 </label>
                 <input
@@ -114,12 +114,12 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   disabled
-                  className="h-[46px] w-full rounded-[16px] border px-3.5 text-[13.5px] font-medium bg-slate-100/90 dark:bg-[#11162A]/60 border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#C9D0E8]"
+                  className="h-[46px] w-full rounded-[16px] border px-3.5 text-small font-medium bg-slate-100/90 dark:bg-[#11162A]/60 border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#C9D0E8]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+                <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
                   Email Address
                 </label>
                 <input
@@ -128,9 +128,9 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   disabled
-                  className="h-[46px] w-full rounded-[16px] border px-3.5 text-[13.5px] font-medium bg-slate-100/90 dark:bg-[#11162A]/60 border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#C9D0E8]"
+                  className="h-[46px] w-full rounded-[16px] border px-3.5 text-small font-medium bg-slate-100/90 dark:bg-[#11162A]/60 border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#C9D0E8]"
                 />
-                <p className="text-[11px] font-medium text-slate-500 dark:text-[#A6AFC8]">
+                <p className="text-caption font-medium text-slate-500 dark:text-[#A6AFC8]">
                   We need your email to send warranty and service reminders.
                 </p>
               </div>
@@ -142,7 +142,7 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
               onClick={() => {
                 onShowToast('Account registration & cloud login are disabled in Guest Mode');
               }}
-              className="w-full py-3 px-4 rounded-full font-bold text-[13px] transition-all cursor-not-allowed opacity-50 border border-slate-300 dark:border-white/10 bg-slate-100 dark:bg-[#252C47] text-slate-500 dark:text-[#A6AFC8] flex items-center justify-center gap-2"
+              className="w-full py-3 px-4 rounded-full font-bold text-small transition-all cursor-not-allowed opacity-50 border border-slate-300 dark:border-white/10 bg-slate-100 dark:bg-[#252C47] text-slate-500 dark:text-[#A6AFC8] flex items-center justify-center gap-2"
             >
               <Lock className="h-3.5 w-3.5" />
               <span>Verify your email</span>

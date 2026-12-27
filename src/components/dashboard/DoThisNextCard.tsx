@@ -45,14 +45,14 @@ export const DoThisNextCard: React.FC<DoThisNextCardProps> = ({
             <CategoryIcon category={appliance.c} className="h-6 w-6" strokeWidth={1.8} />
           </span>
           <span className="min-w-0 flex-1">
-            <span id="next-heading" className="block text-[12px] font-semibold text-slate-500 dark:text-[#A6AFC8]">
+            <span id="next-heading" className="block text-caption font-semibold text-slate-500 dark:text-[#A6AFC8]">
               Do this next
             </span>
-            <b className="mt-0.5 block text-[17px] font-bold leading-tight text-slate-900 dark:text-[#F0F3FA] break-words">
+            <b className="mt-0.5 block text-title font-bold leading-tight text-slate-900 dark:text-[#F0F3FA] break-words">
               {appliance.n}
             </b>
             <span
-              className={`mt-1 block text-[13px] font-semibold ${
+              className={`mt-1 block text-small font-semibold ${
                 isLate ? 'text-[#B3402D] dark:text-[#FFA39B]' : 'text-[#9A6417] dark:text-[#F6C873]'
               }`}
             >
@@ -70,7 +70,7 @@ export const DoThisNextCard: React.FC<DoThisNextCardProps> = ({
         <button
           type="button"
           onClick={isService ? onMarkServiced : onOpen}
-          className="mt-4 flex h-[44px] w-full cursor-pointer items-center justify-center rounded-full border-0 text-[14.5px] font-bold tracking-tight transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)]"
+          className="mt-4 flex h-[44px] w-full cursor-pointer items-center justify-center rounded-full border-0 text-body font-bold tracking-tight transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)]"
         >
           {isService ? 'Mark serviced' : 'View details'}
         </button>
@@ -79,7 +79,7 @@ export const DoThisNextCard: React.FC<DoThisNextCardProps> = ({
           <button
             type="button"
             onClick={onShowMore}
-            className="-mb-2 mt-1 flex h-11 w-full cursor-pointer items-center justify-center gap-1 text-[13px] font-semibold text-[#4A6FA5] hover:text-[#1F2A44] dark:text-[#B4C2FF] dark:hover:text-[#F0F3FA] transition-colors"
+            className="-mb-2 mt-1 flex h-11 w-full cursor-pointer items-center justify-center gap-1 text-small font-semibold text-[#4A6FA5] hover:text-[#1F2A44] dark:text-[#B4C2FF] dark:hover:text-[#F0F3FA] transition-colors"
           >
             {moreCount} more {moreCount === 1 ? 'needs' : 'need'} attention
             <ChevronRight className="h-3.5 w-3.5" strokeWidth={2.4} />
@@ -109,8 +109,8 @@ export const NothingDueCard: React.FC<NothingDueCardProps> = ({ next, onOpen }) 
         <ShieldCheck className="h-6 w-6" strokeWidth={1.8} />
       </span>
       <span className="min-w-0 flex-1">
-        <b className="block text-[17px] font-bold leading-tight text-slate-900 dark:text-[#F0F3FA]">Nothing due</b>
-        <span className="mt-1 block text-[13px] font-medium text-slate-500 dark:text-[#A6AFC8]">
+        <b className="block text-title font-bold leading-tight text-slate-900 dark:text-[#F0F3FA]">Nothing due</b>
+        <span className="mt-1 block text-small font-medium text-slate-500 dark:text-[#A6AFC8]">
           {next ? `Next: ${next}` : 'No service or warranty dates coming up'}
         </span>
       </span>

@@ -68,10 +68,10 @@ export const ApplianceRow: React.FC<ApplianceRowProps> = ({
         </div>
 
         <div className="min-w-0">
-          <b className="block text-[15px] sm:text-[16px] font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight truncate">
+          <b className="block text-body font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight truncate">
             {appliance.n}
           </b>
-          <span className="block text-[12px] min-[380px]:text-[13px] font-medium text-slate-500 dark:text-[#A6AFC8] leading-normal truncate mt-0.5 tabular-nums">
+          <span className="block text-caption font-medium text-slate-500 dark:text-[#A6AFC8] leading-normal truncate mt-0.5 tabular-nums">
             {currentStatus.detail}
           </span>
         </div>
@@ -79,7 +79,7 @@ export const ApplianceRow: React.FC<ApplianceRowProps> = ({
 
       {/* Right: Status Pill */}
       <span
-        className={`ml-2 inline-flex flex-none items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-tight ${badge.className}`}
+        className={`ml-2 inline-flex flex-none items-center px-2.5 py-0.5 rounded-full text-caption font-bold tracking-tight ${badge.className}`}
       >
         {badge.label}
       </span>

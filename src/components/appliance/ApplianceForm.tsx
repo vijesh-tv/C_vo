@@ -215,7 +215,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
           <ArrowLeft className="h-5 w-5" strokeWidth={2} />
         </button>
 
-        <h1 className="text-[18px] font-bold text-slate-900 dark:text-[#F0F3FA] truncate">
+        <h1 className="text-title font-bold text-slate-900 dark:text-[#F0F3FA] truncate">
           {isEditing ? 'Edit Appliance' : 'Add Appliance'}
         </h1>
 
@@ -229,7 +229,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
         >
           {/* Appliance Name */}
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+            <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
               Appliance Name <span className="text-[#FFA39B]">*</span>
             </label>
             <input
@@ -238,13 +238,13 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
               placeholder="e.g. Living room AC"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="h-[48px] w-full rounded-[14px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
+              className="h-[48px] w-full rounded-[14px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
             />
           </div>
 
           {/* Category Dropdown */}
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+            <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
               Category <span className="text-[#FFA39B]">*</span>
             </label>
 
@@ -253,7 +253,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
                 required
                 value={category}
                 onChange={(e) => setCategory(e.target.value as ApplianceCategoryKey)}
-                className="h-[48px] w-full appearance-none rounded-[14px] border px-3.5 pr-10 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 cursor-pointer bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA]"
+                className="h-[48px] w-full appearance-none rounded-[14px] border px-3.5 pr-10 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 cursor-pointer bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA]"
               >
                 <option value="" disabled className="text-slate-400">
                   Select category...
@@ -280,10 +280,10 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
               <div className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-[#252C47] border border-[#DEDACF]/70 dark:border-transparent text-slate-900 dark:text-[#C9D0E8] shadow-inner">
                 <FileText className="h-5 w-5 text-slate-800 dark:text-[#C9D0E8]" strokeWidth={2} />
               </div>
-              <span className="text-[13px] font-bold leading-tight text-slate-900 dark:text-[#F0F3FA]">
+              <span className="text-small font-bold leading-tight text-slate-900 dark:text-[#F0F3FA]">
                 Upload Invoice
               </span>
-              <span className="text-[11px] font-medium text-slate-500 dark:text-[#A6AFC8] -mt-0.5">
+              <span className="text-caption font-medium text-slate-500 dark:text-[#A6AFC8] -mt-0.5">
                 Auto-fill details
               </span>
               <input
@@ -305,10 +305,10 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
               <div className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#EAE7DF] dark:bg-[#252C47] border border-[#DEDACF]/70 dark:border-transparent text-slate-900 dark:text-[#C9D0E8] shadow-inner">
                 <Camera className="h-5 w-5 text-slate-800 dark:text-[#C9D0E8]" strokeWidth={2} />
               </div>
-              <span className="text-[13px] font-bold leading-tight text-slate-900 dark:text-[#F0F3FA]">
+              <span className="text-small font-bold leading-tight text-slate-900 dark:text-[#F0F3FA]">
                 Scan Barcode
               </span>
-              <span className="text-[11px] font-medium text-slate-500 dark:text-[#A6AFC8] -mt-0.5">
+              <span className="text-caption font-medium text-slate-500 dark:text-[#A6AFC8] -mt-0.5">
                 Lookup model
               </span>
             </button>
@@ -317,7 +317,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
 
         {/* AI Busy message */}
         {busyMessage && (
-          <div className="flex items-center justify-center gap-2 p-3 rounded-[18px] bg-[#E4E8F0] dark:bg-[#171C30] text-slate-800 dark:text-[#F0F3FA] text-[12px] font-semibold animate-pulse border border-slate-300/80 dark:border-white/10">
+          <div className="flex items-center justify-center gap-2 p-3 rounded-[18px] bg-[#E4E8F0] dark:bg-[#171C30] text-slate-800 dark:text-[#F0F3FA] text-caption font-semibold animate-pulse border border-slate-300/80 dark:border-white/10">
             <Sparkles className="h-4 w-4 text-[#1F2A44] dark:text-[#B4C2FF]" />
             <span>{busyMessage}</span>
           </div>
@@ -328,7 +328,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className="inline-flex cursor-pointer items-center gap-2 px-4 py-2 rounded-full text-[13px] font-bold text-slate-700 dark:text-[#F0F3FA] bg-white/70 dark:bg-[#171C30] border border-slate-300/80 dark:border-white/10 hover:bg-white dark:hover:bg-[#1C223A] transition-all active:scale-95 shadow-none"
+            className="inline-flex cursor-pointer items-center gap-2 px-4 py-2 rounded-full text-small font-bold text-slate-700 dark:text-[#F0F3FA] bg-white/70 dark:bg-[#171C30] border border-slate-300/80 dark:border-white/10 hover:bg-white dark:hover:bg-[#1C223A] transition-all active:scale-95 shadow-none"
           >
             {isExpanded ? (
               <>
@@ -350,7 +350,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
             className="rounded-[24px] p-5 space-y-4 bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] animate-in fade-in duration-200 shadow-none"
           >
             {aiFilledKeys.size > 0 && (
-              <div className="flex items-center gap-1.5 text-[11.5px] font-semibold text-[#1F2A44] dark:text-[#B4C2FF] px-1">
+              <div className="flex items-center gap-1.5 text-caption font-semibold text-[#1F2A44] dark:text-[#B4C2FF] px-1">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Sample details filled in. Change them to match yours.</span>
               </div>
@@ -358,7 +358,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
 
             {/* Brand */}
             <div className="space-y-1.5">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+              <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
                 Brand / Manufacturer
               </label>
               <input
@@ -366,13 +366,13 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
                 placeholder="e.g. LG, Samsung, Daikin"
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
-                className="h-[48px] w-full rounded-[14px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
+                className="h-[48px] w-full rounded-[14px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
               />
             </div>
 
             {/* Purchase Date */}
             <div className="space-y-1.5">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+              <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
                 Purchase Date
               </label>
               <input
@@ -380,7 +380,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
                 value={purchaseDate}
                 max={getTodayOffsetString(0)}
                 onChange={(e) => setPurchaseDate(e.target.value)}
-                className="h-[48px] w-full rounded-[14px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA]"
+                className="h-[48px] w-full rounded-[14px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA]"
               />
             </div>
 
@@ -388,7 +388,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
             <div className="space-y-2">
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+                  <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
                     Warranty (months)
                   </label>
                   <input
@@ -398,13 +398,13 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
                     placeholder="e.g. 24"
                     value={warranty}
                     onChange={(e) => setWarranty(e.target.value ? Number(e.target.value) : '')}
-                    className="h-[48px] w-full rounded-[14px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
+                    className="h-[48px] w-full rounded-[14px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
-                    Service Interval (mo)
+                  <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+                    Service every (mo)
                   </label>
                   <input
                     type="number"
@@ -413,7 +413,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
                     placeholder="e.g. 12"
                     value={serviceInterval}
                     onChange={(e) => setServiceInterval(e.target.value ? Number(e.target.value) : '')}
-                    className="h-[48px] w-full rounded-[14px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
+                    className="h-[48px] w-full rounded-[14px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
                   />
                 </div>
               </div>
@@ -423,7 +423,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
                 <button
                   type="button"
                   onClick={handleApplySuggestion}
-                  className="mt-1 flex w-full cursor-pointer items-center gap-2 rounded-[16px] p-3 text-left text-[11.5px] font-semibold bg-[#E4E8F0] dark:bg-[#252C47] border border-slate-300/80 dark:border-transparent text-slate-800 dark:text-[#C9D0E8] transition-all hover:bg-[#d8dde8] active:scale-[0.99]"
+                  className="mt-1 flex w-full cursor-pointer items-center gap-2 rounded-[16px] p-3 text-left text-caption font-semibold bg-[#E4E8F0] dark:bg-[#252C47] border border-slate-300/80 dark:border-transparent text-slate-800 dark:text-[#C9D0E8] transition-all hover:bg-[#d8dde8] active:scale-[0.99]"
                 >
                   <span className="flex-none">💡</span>
                   <span className="flex-1 truncate">
@@ -436,7 +436,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
             {/* Price & Store */}
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+                <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
                   Price (₹)
                 </label>
                 <input
@@ -446,12 +446,12 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
                   placeholder="e.g. 32990"
                   value={price}
                   onChange={(e) => setPrice(e.target.value ? Number(e.target.value) : '')}
-                  className="h-[48px] w-full rounded-[14px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
+                  className="h-[48px] w-full rounded-[14px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+                <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
                   Store / Vendor
                 </label>
                 <input
@@ -459,14 +459,14 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
                   placeholder="e.g. Croma"
                   value={store}
                   onChange={(e) => setStore(e.target.value)}
-                  className="h-[48px] w-full rounded-[14px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
+                  className="h-[48px] w-full rounded-[14px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
                 />
               </div>
             </div>
 
             {/* Serial Number */}
             <div className="space-y-1.5">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+              <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
                 Serial Number / Model ID
               </label>
               <input
@@ -474,13 +474,13 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
                 placeholder="e.g. SN-84920492"
                 value={serialNumber}
                 onChange={(e) => setSerialNumber(e.target.value)}
-                className="h-[48px] w-full rounded-[14px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
+                className="h-[48px] w-full rounded-[14px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
               />
             </div>
 
             {/* Notes */}
             <div className="space-y-1.5">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+              <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
                 Notes
               </label>
               <textarea
@@ -488,7 +488,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
                 placeholder="e.g. Extended warranty coverage, technician contact, etc."
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="w-full rounded-[14px] border px-3.5 py-3 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796] resize-none"
+                className="w-full rounded-[14px] border px-3.5 py-3 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796] resize-none"
               />
             </div>
           </div>
@@ -498,7 +498,7 @@ export const ApplianceForm: React.FC<ApplianceFormProps> = ({
         <div className="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[440px] px-6 pt-3 pb-5 bg-gradient-to-t from-[#F4F3F0] via-[#F4F3F0]/95 to-transparent dark:from-[#0D111E] dark:via-[#0D111E]/95 backdrop-blur-md">
           <button
             type="submit"
-            className="flex h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full font-bold text-[14.5px] tracking-tight transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] border-0"
+            className="flex h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full font-bold text-body tracking-tight transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] border-0"
           >
             <Check className="h-4 w-4" strokeWidth={2.4} />
             <span>{isEditing ? 'Save Changes' : 'Save appliance'}</span>

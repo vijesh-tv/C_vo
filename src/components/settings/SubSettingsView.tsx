@@ -63,16 +63,16 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
           </div>
 
           <div className="min-w-0 flex-1 pt-0.5">
-            <b className="block text-[15px] sm:text-[16px] font-bold leading-tight text-slate-900 dark:text-[#F0F3FA]">
+            <b className="block text-body font-bold leading-tight text-slate-900 dark:text-[#F0F3FA]">
               Reminders are off for guests
             </b>
-            <p className="mt-1 text-[12.5px] sm:text-[13px] font-normal leading-relaxed text-slate-600 dark:text-[#A6AFC8]">
+            <p className="mt-1 text-small font-normal leading-relaxed text-slate-600 dark:text-[#A6AFC8]">
               Add your name and email to save them on this device. This is a demo, so no emails are sent yet.
             </p>
 
             {/* Status Chip matching system notification tokens */}
             <div className="mt-2.5 flex items-center">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-tight border shadow-none shrink-0 bg-[#F6EAD0] dark:bg-[rgba(245,194,107,.15)] text-[#9A6417] dark:text-[#F6C873] border-[#9A6417]/25 dark:border-transparent">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-caption font-bold tracking-tight border shadow-none shrink-0 bg-[#F6EAD0] dark:bg-[rgba(245,194,107,.15)] text-[#9A6417] dark:text-[#F6C873] border-[#9A6417]/25 dark:border-transparent">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#9A6417] dark:bg-[#F6C873]" />
                 <span>Guest mode</span>
               </span>
@@ -82,10 +82,10 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
               <button
                 type="button"
                 onClick={onPromptGuest}
-                className="inline-flex items-center gap-1.5 h-[32px] sm:h-[34px] px-3.5 rounded-full text-[13px] font-bold tracking-tight bg-[#1F2A44] dark:bg-[#B4C2FF] text-white dark:text-[#0D111E] shadow-[0_2px_10px_rgba(31,42,68,0.18)] dark:shadow-[0_2px_12px_rgba(180,194,255,0.22)] hover:opacity-95 transition-all active:scale-95 cursor-pointer border-0"
+                className="inline-flex items-center gap-1.5 h-[32px] sm:h-[34px] px-3.5 rounded-full text-small font-bold tracking-tight bg-[#1F2A44] dark:bg-[#B4C2FF] text-white dark:text-[#0D111E] shadow-[0_2px_10px_rgba(31,42,68,0.18)] dark:shadow-[0_2px_12px_rgba(180,194,255,0.22)] hover:opacity-95 transition-all active:scale-95 cursor-pointer border-0"
               >
                 <span>Add your details</span>
-                <span className="text-[14px]">→</span>
+                <span className="text-body">→</span>
               </button>
             </div>
           </div>
@@ -101,10 +101,10 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
             <Clock className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div>
-            <b className="block text-[14px] font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
+            <b className="block text-body font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
               Default Schedule
             </b>
-            <span className="text-[11.5px] font-medium text-slate-500 dark:text-[#A6AFC8]">
+            <span className="text-caption font-medium text-slate-500 dark:text-[#A6AFC8]">
               Trigger reminders in advance (days)
             </span>
           </div>
@@ -112,7 +112,7 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
 
         <div className="grid grid-cols-2 gap-3 pt-1">
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+            <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
               Warranty ends
             </label>
             <input
@@ -122,12 +122,12 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
               onChange={(e) =>
                 onUpdateSettings((s) => ({ ...s, w1: Number(e.target.value) || 0 }))
               }
-              className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA]"
+              className="h-[48px] w-full rounded-[16px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+            <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
               And again
             </label>
             <input
@@ -137,13 +137,13 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
               onChange={(e) =>
                 onUpdateSettings((s) => ({ ...s, w2: Number(e.target.value) || 0 }))
               }
-              className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA]"
+              className="h-[48px] w-full rounded-[16px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA]"
             />
           </div>
         </div>
 
         <div className="space-y-1.5 pt-1">
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+          <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
             Service due (days before)
           </label>
           <input
@@ -153,9 +153,9 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
             onChange={(e) =>
               onUpdateSettings((s) => ({ ...s, sr: Number(e.target.value) || 0 }))
             }
-            className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA]"
+            className="h-[48px] w-full rounded-[16px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA]"
           />
-          <p className="text-[11px] font-medium text-slate-500 dark:text-[#A6AFC8]">
+          <p className="text-caption font-medium text-slate-500 dark:text-[#A6AFC8]">
             Applies to every appliance with a service interval.
           </p>
         </div>
@@ -170,10 +170,10 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
             <Mail className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div>
-            <b className="block text-[14px] font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
+            <b className="block text-body font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
               Send Alerts To
             </b>
-            <span className="text-[11.5px] font-medium text-slate-500 dark:text-[#A6AFC8]">
+            <span className="text-caption font-medium text-slate-500 dark:text-[#A6AFC8]">
               Email addresses for reminders
             </span>
           </div>
@@ -181,19 +181,19 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
 
         <div className="space-y-2 pt-1">
           <div className="space-y-1">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+            <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
               Primary recipient
             </label>
             <input
               disabled
               value={settings.userEmail}
               placeholder="No email added yet"
-              className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium opacity-60 cursor-not-allowed bg-slate-100 dark:bg-[#11162A]/60 border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#C9D0E8]"
+              className="h-[48px] w-full rounded-[16px] border px-3.5 text-body font-medium opacity-60 cursor-not-allowed bg-slate-100 dark:bg-[#11162A]/60 border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#C9D0E8]"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+            <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
               Additional recipient (optional)
             </label>
             <input
@@ -202,7 +202,7 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
               onChange={(e) =>
                 onUpdateSettings((s) => ({ ...s, rcp: e.target.value }))
               }
-              className="h-[48px] w-full rounded-[16px] border px-3.5 text-[14px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
+              className="h-[48px] w-full rounded-[16px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
             />
           </div>
         </div>
@@ -217,10 +217,10 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
             <Moon className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
-            <b className="block text-[14px] font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
+            <b className="block text-body font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
               Quiet hours
             </b>
-            <span className="text-[11.5px] font-medium text-slate-500 dark:text-[#A6AFC8]">
+            <span className="text-caption font-medium text-slate-500 dark:text-[#A6AFC8]">
               Hold alerts between 10 PM and 7 AM
             </span>
           </div>
@@ -304,10 +304,10 @@ export const SubSettingsView: React.FC<SubSettingsViewProps> = ({
             <div className="mx-auto mb-3.5 flex h-14 w-14 items-center justify-center rounded-[18px] bg-[#E7EFE4] dark:bg-[rgba(120,214,160,.14)] text-[#4C7A5A] dark:text-[#86DBA8] border border-[#4C7A5A]/20 dark:border-transparent">
               <CheckCircle2 className="h-7 w-7" strokeWidth={2} />
             </div>
-            <b className="block text-[16px] font-bold text-slate-900 dark:text-[#F0F3FA]">
+            <b className="block text-body font-bold text-slate-900 dark:text-[#F0F3FA]">
               All details added
             </b>
-            <p className="mt-1 text-[12.5px] font-medium text-slate-500 dark:text-[#A6AFC8] max-w-xs mx-auto">
+            <p className="mt-1 text-small font-medium text-slate-500 dark:text-[#A6AFC8] max-w-xs mx-auto">
               Every appliance has a purchase date and warranty period.
             </p>
           </div>

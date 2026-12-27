@@ -30,8 +30,8 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
 
   const sizeClasses =
     size === 'md'
-      ? 'px-3 py-1 text-[11px] font-semibold border'
-      : 'px-2 py-0.5 text-[10px] font-semibold border';
+      ? 'px-3 py-1 text-caption font-semibold border'
+      : 'px-2 py-0.5 text-caption font-semibold border';
 
   return (
     <span

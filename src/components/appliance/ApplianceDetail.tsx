@@ -117,7 +117,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
           <ArrowLeft className="h-5 w-5" strokeWidth={2} />
         </button>
 
-        <h1 className="text-[17px] font-bold tracking-tight text-slate-900 dark:text-[#F0F3FA]">
+        <h1 className="text-title font-bold tracking-tight text-slate-900 dark:text-[#F0F3FA]">
           Appliance details
         </h1>
 
@@ -134,18 +134,18 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
       <div className="relative z-10 px-6 pt-5">
         {/* Title & Brand Header with Status Chip */}
         <div>
-          <h1 className="text-[22px] sm:text-[24px] font-extrabold tracking-tight text-slate-950 dark:text-[#F0F3FA] leading-tight">
+          <h1 className="text-heading font-extrabold tracking-tight text-slate-950 dark:text-[#F0F3FA] leading-tight">
             {appliance.n}
           </h1>
 
           <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
-            <p className="text-[14px] font-semibold text-slate-700 dark:text-[#A6AFC8]">
+            <p className="text-body font-semibold text-slate-700 dark:text-[#A6AFC8]">
               {appliance.b ? `${appliance.b} · ${category.name}` : category.name}
             </p>
 
             {/* System Status Tag */}
             <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide shrink-0 border ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-caption font-bold tracking-wide shrink-0 border ${
                 status.statusType === 'Overdue' || status.statusType === 'Expired'
                   ? 'bg-[#F7E0D9] dark:bg-[rgba(255,125,115,.16)] text-[#B3402D] dark:text-[#FFA39B] border-[#B3402D]/25 dark:border-transparent'
                   : status.statusType === 'Due soon'
@@ -172,7 +172,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
         </div>
 
         {/* Warranty Status Row (Text kept together) */}
-        <div className="mt-5 text-[15px] text-slate-900 dark:text-[#A6AFC8] font-normal">
+        <div className="mt-5 text-body text-slate-900 dark:text-[#A6AFC8] font-normal">
           {status.expiryDate === null || status.warrantyDays === null ? (
             <>Warranty: {renderMissing(appliance.pd ? 'Add warranty period' : 'Add purchase date')}</>
           ) : (
@@ -209,15 +209,15 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
           <div className="col-span-6 sm:col-span-7 flex flex-col justify-center pl-1 sm:pl-4 space-y-5 pt-1">
             {/* Next Service Date */}
             <div>
-              <div className="text-[13.5px] font-normal text-slate-600 dark:text-[#8E98B4]">
+              <div className="text-small font-normal text-slate-600 dark:text-[#8E98B4]">
                 Next service:
               </div>
-              <div className="text-[15px] font-bold text-slate-950 dark:text-[#F0F3FA] mt-0.5 leading-snug">
+              <div className="text-body font-bold text-slate-950 dark:text-[#F0F3FA] mt-0.5 leading-snug">
                 {status.nextServiceDate !== null ? formatDate(status.nextServiceDate) : renderMissing('Set interval')}
               </div>
               {status.serviceDays !== null && (
                 <div
-                  className={`text-[12.5px] font-medium mt-0.5 ${
+                  className={`text-small font-medium mt-0.5 ${
                     status.serviceDays < 0
                       ? 'text-[#B3402D] dark:text-[#FFA39B]'
                       : 'text-slate-500 dark:text-[#8E98B4]'
@@ -234,20 +234,20 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
 
             {/* Last Serviced Date */}
             <div>
-              <div className="text-[13.5px] font-normal text-slate-600 dark:text-[#8E98B4]">
+              <div className="text-small font-normal text-slate-600 dark:text-[#8E98B4]">
                 Last serviced:
               </div>
-              <div className="text-[15px] font-bold text-slate-950 dark:text-[#F0F3FA] mt-0.5 leading-snug">
+              <div className="text-body font-bold text-slate-950 dark:text-[#F0F3FA] mt-0.5 leading-snug">
                 {status.lastServiceDate ? formatDate(status.lastServiceDate) : 'Not yet'}
               </div>
             </div>
 
             {/* Purchased Date */}
             <div>
-              <div className="text-[13.5px] font-normal text-slate-600 dark:text-[#8E98B4]">
+              <div className="text-small font-normal text-slate-600 dark:text-[#8E98B4]">
                 Purchased:
               </div>
-              <div className="text-[15px] font-bold text-slate-950 dark:text-[#F0F3FA] mt-0.5 leading-snug">
+              <div className="text-body font-bold text-slate-950 dark:text-[#F0F3FA] mt-0.5 leading-snug">
                 {appliance.pd ? formatDate(appliance.pd) : renderMissing()}
               </div>
             </div>
@@ -255,7 +255,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
         </div>
 
         {/* Specifications List (Clean layout matching screenshot) */}
-        <div className="mt-8 space-y-3.5 text-[15px]">
+        <div className="mt-8 space-y-3.5 text-body">
           <div>
             <span className="text-slate-700 dark:text-[#A6AFC8] font-normal">Price: </span>
             <span className="font-bold text-slate-950 dark:text-[#F0F3FA]">
@@ -291,16 +291,16 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
         <div className="mt-10">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-[18px] sm:text-[20px] font-bold text-slate-950 dark:text-[#F0F3FA] tracking-tight leading-tight">
+              <h2 className="text-title font-bold text-slate-950 dark:text-[#F0F3FA] tracking-tight leading-tight">
                 Documents
               </h2>
-              <p className="text-[12px] font-medium text-slate-500 dark:text-[#8E98B4] mt-0.5">
+              <p className="text-caption font-medium text-slate-500 dark:text-[#8E98B4] mt-0.5">
                 Invoices, warranties & manuals
               </p>
             </div>
 
             <label className="cursor-pointer inline-flex">
-              <div className="inline-flex items-center gap-1.5 h-[32px] sm:h-[34px] px-3.5 rounded-full font-bold text-[13px] tracking-tight text-white dark:text-[#0D111E] bg-[#1F2A44] hover:bg-[#151D30] dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] shadow-[0_2px_10px_rgba(31,42,68,0.18)] dark:shadow-[0_2px_12px_rgba(180,194,255,0.22)] transition-all active:scale-95 cursor-pointer">
+              <div className="inline-flex items-center gap-1.5 h-[32px] sm:h-[34px] px-3.5 rounded-full font-bold text-small tracking-tight text-white dark:text-[#0D111E] bg-[#1F2A44] hover:bg-[#151D30] dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] shadow-[0_2px_10px_rgba(31,42,68,0.18)] dark:shadow-[0_2px_12px_rgba(180,194,255,0.22)] transition-all active:scale-95 cursor-pointer">
                 <Upload className="h-3.5 w-3.5" strokeWidth={2.4} />
                 <span>Upload</span>
               </div>
@@ -330,8 +330,8 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
 
             {docs.length === 0 && (
               <div className="col-span-2 py-6 px-4 text-center rounded-[20px] bg-[#EEF2F6]/60 dark:bg-[#171C30]/60 border border-dashed border-slate-300 dark:border-white/10">
-                <p className="text-[13px] font-semibold text-slate-600 dark:text-[#A6AFC8]">No documents yet</p>
-                <p className="text-[12px] text-slate-500 dark:text-[#8E98B4] mt-0.5">
+                <p className="text-small font-semibold text-slate-600 dark:text-[#A6AFC8]">No documents yet</p>
+                <p className="text-caption text-slate-500 dark:text-[#8E98B4] mt-0.5">
                   Tap Upload to add an invoice or warranty card
                 </p>
               </div>
@@ -342,7 +342,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
         {/* Service History Header & List */}
         <div className="mt-10 mb-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-[18px] sm:text-[20px] font-bold text-slate-950 dark:text-[#F0F3FA] tracking-tight">
+            <h2 className="text-title font-bold text-slate-950 dark:text-[#F0F3FA] tracking-tight">
               Service history
             </h2>
           </div>
@@ -353,7 +353,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
               <div className="divide-y divide-black/5 dark:divide-white/[0.07]">
                 {history.map((record) => (
                   <div key={record.id} className="py-3 first:pt-0 last:pb-0">
-                    <div className="flex items-center justify-between text-[13.5px]">
+                    <div className="flex items-center justify-between text-small">
                       <b className="font-bold text-slate-900 dark:text-[#F0F3FA]">
                         {formatDate(record.date)}
                       </b>
@@ -364,13 +364,13 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                       ) : null}
                     </div>
                     {record.technician && (
-                      <p className="mt-0.5 text-[12px] font-medium text-slate-600 dark:text-[#A6AFC8]">
+                      <p className="mt-0.5 text-caption font-medium text-slate-600 dark:text-[#A6AFC8]">
                         Technician: {record.technician}
                       </p>
                     )}
                     {record.note && record.note.trim().length > 0 && (
                       <p
-                        className="mt-0.5 text-[12px] text-slate-500 dark:text-[#8E98B4] truncate"
+                        className="mt-0.5 text-caption text-slate-500 dark:text-[#8E98B4] truncate"
                         title={record.note}
                       >
                         {record.note}
@@ -380,7 +380,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                 ))}
               </div>
             ) : (
-              <p className="text-center text-[12.5px] font-medium text-slate-500 dark:text-[#A6AFC8] py-3">
+              <p className="text-center text-small font-medium text-slate-500 dark:text-[#A6AFC8] py-3">
                 No services recorded yet.
               </p>
             )}
@@ -400,7 +400,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
               setSheetStep('date');
               setIsDatePickerOpen(true);
             }}
-            className="flex h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full font-bold text-[14.5px] tracking-tight transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] border-0"
+            className="flex h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full font-bold text-body tracking-tight transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] border-0"
           >
             <span>Add service details</span>
           </button>
@@ -426,10 +426,10 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
               <div className="animate-in fade-in duration-200">
                 <div className="flex items-center justify-between pb-3 mb-3 border-b border-black/5 dark:border-white/[0.08]">
                   <div>
-                    <h3 className="text-left font-bold text-[17px] text-slate-900 dark:text-[#F0F3FA] leading-tight">
+                    <h3 className="text-left font-bold text-title text-slate-900 dark:text-[#F0F3FA] leading-tight">
                       Service date
                     </h3>
-                    <p className="text-left text-[12px] text-slate-500 dark:text-[#A6AFC8] mt-0.5">
+                    <p className="text-left text-caption text-slate-500 dark:text-[#A6AFC8] mt-0.5">
                       Select the date service was performed
                     </p>
                   </div>
@@ -453,19 +453,19 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                       <button
                         type="button"
                         onClick={() => setPickerYear((y) => y - 1)}
-                        className="h-10 flex items-center justify-center text-[15px] font-semibold text-slate-300 dark:text-[#6D7796] hover:text-slate-500 dark:hover:text-[#A6AFC8] transition-colors cursor-pointer select-none"
+                        className="h-10 flex items-center justify-center text-body font-semibold text-slate-300 dark:text-[#6D7796] hover:text-slate-500 dark:hover:text-[#A6AFC8] transition-colors cursor-pointer select-none"
                       >
                         {pickerYear - 1}
                       </button>
 
-                      <div className="h-12 flex items-center justify-center text-[21px] font-bold text-slate-900 dark:text-[#F0F3FA] select-none">
+                      <div className="h-12 flex items-center justify-center text-heading font-bold text-slate-900 dark:text-[#F0F3FA] select-none">
                         {pickerYear}
                       </div>
 
                       <button
                         type="button"
                         onClick={() => setPickerYear((y) => y + 1)}
-                        className="h-10 flex items-center justify-center text-[15px] font-semibold text-slate-300 dark:text-[#6D7796] hover:text-slate-500 dark:hover:text-[#A6AFC8] transition-colors cursor-pointer select-none"
+                        className="h-10 flex items-center justify-center text-body font-semibold text-slate-300 dark:text-[#6D7796] hover:text-slate-500 dark:hover:text-[#A6AFC8] transition-colors cursor-pointer select-none"
                       >
                         {pickerYear + 1}
                       </button>
@@ -476,19 +476,19 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                       <button
                         type="button"
                         onClick={() => setPickerMonth((m) => (m + 11) % 12)}
-                        className="h-10 flex items-center justify-center text-[15px] font-semibold text-slate-300 dark:text-[#6D7796] hover:text-slate-500 dark:hover:text-[#A6AFC8] transition-colors cursor-pointer select-none"
+                        className="h-10 flex items-center justify-center text-body font-semibold text-slate-300 dark:text-[#6D7796] hover:text-slate-500 dark:hover:text-[#A6AFC8] transition-colors cursor-pointer select-none"
                       >
                         {MONTHS_SHORT[(pickerMonth + 11) % 12]}
                       </button>
 
-                      <div className="h-12 flex items-center justify-center text-[21px] font-bold text-slate-900 dark:text-[#F0F3FA] select-none">
+                      <div className="h-12 flex items-center justify-center text-heading font-bold text-slate-900 dark:text-[#F0F3FA] select-none">
                         {MONTHS_SHORT[pickerMonth]}
                       </div>
 
                       <button
                         type="button"
                         onClick={() => setPickerMonth((m) => (m + 1) % 12)}
-                        className="h-10 flex items-center justify-center text-[15px] font-semibold text-slate-300 dark:text-[#6D7796] hover:text-slate-500 dark:hover:text-[#A6AFC8] transition-colors cursor-pointer select-none"
+                        className="h-10 flex items-center justify-center text-body font-semibold text-slate-300 dark:text-[#6D7796] hover:text-slate-500 dark:hover:text-[#A6AFC8] transition-colors cursor-pointer select-none"
                       >
                         {MONTHS_SHORT[(pickerMonth + 1) % 12]}
                       </button>
@@ -501,12 +501,12 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                         onClick={() =>
                           setPickerDay((d) => (d > 1 ? d - 1 : maxDaysInPickerMonth))
                         }
-                        className="h-10 flex items-center justify-center text-[15px] font-semibold text-slate-300 dark:text-[#6D7796] hover:text-slate-500 dark:hover:text-[#A6AFC8] transition-colors cursor-pointer select-none"
+                        className="h-10 flex items-center justify-center text-body font-semibold text-slate-300 dark:text-[#6D7796] hover:text-slate-500 dark:hover:text-[#A6AFC8] transition-colors cursor-pointer select-none"
                       >
                         {safePickerDay > 1 ? safePickerDay - 1 : maxDaysInPickerMonth}
                       </button>
 
-                      <div className="h-12 flex items-center justify-center text-[21px] font-bold text-slate-900 dark:text-[#F0F3FA] select-none">
+                      <div className="h-12 flex items-center justify-center text-heading font-bold text-slate-900 dark:text-[#F0F3FA] select-none">
                         {safePickerDay}
                       </div>
 
@@ -515,7 +515,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                         onClick={() =>
                           setPickerDay((d) => (d < maxDaysInPickerMonth ? d + 1 : 1))
                         }
-                        className="h-10 flex items-center justify-center text-[15px] font-semibold text-slate-300 dark:text-[#6D7796] hover:text-slate-500 dark:hover:text-[#A6AFC8] transition-colors cursor-pointer select-none"
+                        className="h-10 flex items-center justify-center text-body font-semibold text-slate-300 dark:text-[#6D7796] hover:text-slate-500 dark:hover:text-[#A6AFC8] transition-colors cursor-pointer select-none"
                       >
                         {safePickerDay < maxDaysInPickerMonth ? safePickerDay + 1 : 1}
                       </button>
@@ -524,7 +524,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                 </div>
 
                 {pickerError && (
-                  <p role="alert" className="mt-3 text-center text-[12.5px] font-semibold text-[#B3402D] dark:text-[#FFA39B]">
+                  <p role="alert" className="mt-3 text-center text-small font-semibold text-[#B3402D] dark:text-[#FFA39B]">
                     {pickerError}
                   </p>
                 )}
@@ -534,7 +534,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                   type="button"
                   disabled={pickerError !== null}
                   onClick={() => setSheetStep('notes')}
-                  className="flex h-[44px] w-full items-center justify-center rounded-full font-bold text-[14.5px] tracking-tight text-white bg-[#1F2A44] hover:bg-[#182136] dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] transition-all active:scale-[0.98] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed mt-6 border-0"
+                  className="flex h-[44px] w-full items-center justify-center rounded-full font-bold text-body tracking-tight text-white bg-[#1F2A44] hover:bg-[#182136] dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] transition-all active:scale-[0.98] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed mt-6 border-0"
                 >
                   OK
                 </button>
@@ -543,7 +543,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsDatePickerOpen(false)}
-                  className="w-full text-center text-[13.5px] font-semibold text-slate-500 hover:text-slate-800 dark:text-[#A6AFC8] dark:hover:text-[#F0F3FA] pt-3 cursor-pointer"
+                  className="w-full text-center text-small font-semibold text-slate-500 hover:text-slate-800 dark:text-[#A6AFC8] dark:hover:text-[#F0F3FA] pt-3 cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -553,10 +553,10 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
               <div className="animate-in fade-in duration-200">
                 <div className="flex items-center justify-between pb-3 border-b border-black/5 dark:border-white/[0.08]">
                   <div>
-                    <h3 className="font-bold text-[17px] text-slate-900 dark:text-[#F0F3FA] leading-tight">
+                    <h3 className="font-bold text-title text-slate-900 dark:text-[#F0F3FA] leading-tight">
                       Service details
                     </h3>
-                    <p className="text-[12px] text-slate-500 dark:text-[#A6AFC8] mt-0.5">
+                    <p className="text-caption text-slate-500 dark:text-[#A6AFC8] mt-0.5">
                       Review date and add optional notes
                     </p>
                   </div>
@@ -571,14 +571,14 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
 
                 {/* Selected Date Input Field */}
                 <div className="mt-4 space-y-1.5">
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+                  <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
                     Service Date
                   </label>
                   <div
                     onClick={() => setSheetStep('date')}
                     className="flex h-[46px] w-full items-center justify-between rounded-[14px] border px-3.5 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] cursor-pointer hover:border-slate-300 dark:hover:border-white/20 transition-all shadow-xs"
                   >
-                    <span className="text-[14px] font-semibold text-slate-900 dark:text-[#F0F3FA]">
+                    <span className="text-body font-semibold text-slate-900 dark:text-[#F0F3FA]">
                       {formatDate(pickedDate)}
                     </span>
                     <button
@@ -598,7 +598,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
 
                 {/* Optional Service Notes */}
                 <div className="mt-4 space-y-1.5">
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
+                  <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
                     Notes <span className="font-normal normal-case tracking-normal text-slate-400 dark:text-[#8E98B4]">(Optional)</span>
                   </label>
                   <textarea
@@ -606,7 +606,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                     onChange={(e) => setServiceNote(e.target.value)}
                     placeholder="e.g. Filter cleaned, refrigerant check, regular maintenance..."
                     rows={3}
-                    className="w-full resize-none rounded-[14px] p-3.5 text-[14px] font-medium border border-slate-200 dark:border-white/10 bg-white dark:bg-[#11162A] text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796] focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 transition-all"
+                    className="w-full resize-none rounded-[14px] p-3.5 text-body font-medium border border-slate-200 dark:border-white/10 bg-white dark:bg-[#11162A] text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796] focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 transition-all"
                   />
                 </div>
 
@@ -614,7 +614,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                 <button
                   type="button"
                   onClick={handleFinalConfirm}
-                  className="flex h-[44px] w-full rounded-full font-bold text-[14.5px] tracking-tight text-white bg-[#1F2A44] hover:bg-[#182136] dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] transition-all active:scale-[0.98] items-center justify-center cursor-pointer mt-5 border-0"
+                  className="flex h-[44px] w-full rounded-full font-bold text-body tracking-tight text-white bg-[#1F2A44] hover:bg-[#182136] dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] transition-all active:scale-[0.98] items-center justify-center cursor-pointer mt-5 border-0"
                 >
                   <span>Save service details</span>
                 </button>
@@ -623,7 +623,7 @@ export const ApplianceDetail: React.FC<ApplianceDetailProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsDatePickerOpen(false)}
-                  className="w-full text-center text-[13.5px] font-semibold text-slate-500 hover:text-slate-800 dark:text-[#A6AFC8] dark:hover:text-[#F0F3FA] pt-2.5 cursor-pointer"
+                  className="w-full text-center text-small font-semibold text-slate-500 hover:text-slate-800 dark:text-[#A6AFC8] dark:hover:text-[#F0F3FA] pt-2.5 cursor-pointer"
                 >
                   Cancel
                 </button>

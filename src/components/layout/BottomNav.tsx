@@ -18,6 +18,12 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   const isProfile = activePage === 'profile' || activePage === 'sub';
 
   return (
+    <>
+    {/* Fades the page out behind the bar, so list text never shows through or beside it */}
+    <div
+      aria-hidden="true"
+      className="fixed inset-x-0 bottom-0 z-30 mx-auto h-32 w-full max-w-[440px] pointer-events-none bg-gradient-to-t from-[#F4F3F0] from-65% to-transparent dark:from-[#0D111E]"
+    />
     <div className="fixed bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 w-full max-w-[440px] px-6 pointer-events-none flex justify-center">
       {/* Floating Pill Container matching Warm Lamp Light design: background #1B2137, border rgba(255,255,255,.1), active button #B4C2FF */}
       <nav
@@ -83,5 +89,6 @@ export const BottomNav: React.FC<BottomNavProps> = ({
         </button>
       </nav>
     </div>
+    </>
   );
 };

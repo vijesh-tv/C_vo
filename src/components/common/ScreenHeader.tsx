@@ -37,11 +37,11 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
 
       {/* Center Title & Subtitle */}
       <div className="flex-1 text-center px-2 min-w-0">
-        <h1 className="text-[17px] font-bold text-slate-900 dark:text-[#F0F3FA] truncate">
+        <h1 className="text-title font-bold text-slate-900 dark:text-[#F0F3FA] truncate">
           {title}
         </h1>
         {subtitle && (
-          <div className="text-[11px] font-medium text-slate-500 dark:text-[#A6AFC8] leading-tight truncate mt-0.5">
+          <div className="text-caption font-medium text-slate-500 dark:text-[#A6AFC8] leading-tight truncate mt-0.5">
             {subtitle}
           </div>
         )}

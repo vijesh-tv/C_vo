@@ -30,12 +30,12 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   return (
     <header className="sticky top-0 z-20 flex items-center justify-between px-5 pt-4 pb-3" style={{ backgroundColor: 'var(--bg)' }}>
       <div>
-        <div className="flex items-center gap-1.5 text-[11px] font-medium" style={{ color: 'var(--t2)' }}>
+        <div className="flex items-center gap-1.5 text-caption font-medium" style={{ color: 'var(--t2)' }}>
           <span>{getGreeting()}</span>
           {isGuest && onPromptGuest && (
             <button
               onClick={onPromptGuest}
-              className="rounded-full px-2 py-0.5 text-[9px] font-bold tracking-wide transition-all cursor-pointer"
+              className="rounded-full px-2 py-0.5 text-caption font-bold tracking-wide transition-all cursor-pointer"
               style={{
                 backgroundColor: 'var(--yb)',
                 color: 'var(--yt)',
@@ -45,7 +45,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
             </button>
           )}
         </div>
-        <h1 className="text-[20px] font-bold tracking-tight" style={{ color: 'var(--ink)' }}>
+        <h1 className="text-heading font-bold tracking-tight" style={{ color: 'var(--ink)' }}>
           {displayName} 👋
         </h1>
       </div>
@@ -62,7 +62,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
         <Bell className="h-[18px] w-[18px]" />
         {unreadCount > 0 ? (
           <span
-            className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-bold text-white"
+            className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-caption font-bold text-white"
             style={{ backgroundColor: 'var(--r)' }}
           >
             {unreadCount > 9 ? '9+' : unreadCount}

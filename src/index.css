@@ -2,6 +2,18 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* The one font and the only text sizes the app uses, as text-caption, text-small, and so on. */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+
+  --text-caption: 12px; /* labels, pills, hints */
+  --text-small: 13px; /* secondary lines */
+  --text-body: 15px; /* names, inputs, buttons */
+  --text-title: 17px; /* section, card and page titles */
+  --text-heading: 20px; /* main heading on a page */
+  --text-display: 28px; /* greeting and counts */
+}
+
 /* ==========================================================================
    UX DESIGN INSTITUTE: DARK MODE & LIGHT MODE DESIGN SYSTEM
    - Avoid pure black (#000000) & pure white (#FFFFFF) in dark mode

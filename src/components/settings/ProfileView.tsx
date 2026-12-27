@@ -65,7 +65,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
       {/* Top Header */}
       <header className="sticky top-0 z-20 flex items-center justify-center px-5 pt-5 pb-3 backdrop-blur-xl bg-[#F4F3F0]/80 dark:bg-[#0D111E]/90 border-b border-black/5 dark:border-white/[0.07] transition-colors">
-        <h1 className="text-[17px] font-bold text-slate-900 dark:text-[#F0F3FA]">
+        <h1 className="text-title font-bold text-slate-900 dark:text-[#F0F3FA]">
           Profile & Preferences
         </h1>
       </header>
@@ -74,7 +74,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         {/* User Identity Header - No card container, clean inline action to login/register */}
         <div className="pt-2 pb-1 text-center">
           {/* Avatar Squircle / Circle in Ink Navy */}
-          <div className="relative mx-auto mb-3 flex h-[68px] w-[68px] items-center justify-center rounded-[22px] bg-[#1F2A44] dark:bg-[#B4C2FF] text-white dark:text-[#0D111E] shadow-[0_8px_20px_rgba(31,42,68,0.25)] dark:shadow-[0_8px_20px_rgba(180,194,255,0.2)] text-[26px] font-bold">
+          <div className="relative mx-auto mb-3 flex h-[68px] w-[68px] items-center justify-center rounded-[22px] bg-[#1F2A44] dark:bg-[#B4C2FF] text-white dark:text-[#0D111E] shadow-[0_8px_20px_rgba(31,42,68,0.25)] dark:shadow-[0_8px_20px_rgba(180,194,255,0.2)] text-display font-bold">
             {isGuest ? (
               <User className="h-8 w-8 text-white dark:text-[#0D111E]" />
             ) : (
@@ -82,7 +82,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             )}
           </div>
 
-          <h2 className="text-[19px] font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
+          <h2 className="text-heading font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
             {isGuest ? 'Guest' : settings.userName}
           </h2>
 
@@ -91,10 +91,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             <button
               type="button"
               onClick={onOpenLogin}
-              className="inline-flex cursor-pointer items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold text-[#1F2A44] dark:text-[#F0F3FA] bg-[#E4E8F0] dark:bg-[#252C47] border border-slate-300/80 dark:border-transparent hover:bg-[#d8dde8] dark:hover:bg-[#2e3758] transition-all active:scale-95 shadow-none"
+              className="inline-flex cursor-pointer items-center gap-1.5 px-3 py-1 rounded-full text-caption font-semibold text-[#1F2A44] dark:text-[#F0F3FA] bg-[#E4E8F0] dark:bg-[#252C47] border border-slate-300/80 dark:border-transparent hover:bg-[#d8dde8] dark:hover:bg-[#2e3758] transition-all active:scale-95 shadow-none"
             >
               <span>Log in or Register</span>
-              <span className="text-[11px] text-slate-500 dark:text-[#A6AFC8]">→</span>
+              <span className="text-caption text-slate-500 dark:text-[#A6AFC8]">→</span>
             </button>
           </div>
         </div>
@@ -109,7 +109,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
         {/* Preferences Section Group */}
         <div>
-          <div className="px-2 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#8E98B4]">
+          <div className="px-2 mb-2 text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#8E98B4]">
             Preferences & Sync
           </div>
           <div
@@ -124,10 +124,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 <Bell className="h-5 w-5" strokeWidth={1.8} />
               </div>
               <div className="min-w-0 flex-1">
-                <b className="block text-[13.5px] font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
+                <b className="block text-small font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
                   Reminders
                 </b>
-                <div className="text-[11.5px] font-medium text-slate-500 dark:text-[#A6AFC8] leading-snug mt-0.5">
+                <div className="text-caption font-medium text-slate-500 dark:text-[#A6AFC8] leading-snug mt-0.5">
                   {settings.w1} & {settings.w2} days before expiry
                 </div>
               </div>
@@ -145,10 +145,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   <Calendar className="h-5 w-5" strokeWidth={1.8} />
                 </div>
                 <div className="min-w-0">
-                  <b className="block text-[13.5px] font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
+                  <b className="block text-small font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
                     Calendar sync
                   </b>
-                  <div className="text-[11.5px] font-medium text-slate-500 dark:text-[#A6AFC8] leading-snug mt-0.5">
+                  <div className="text-caption font-medium text-slate-500 dark:text-[#A6AFC8] leading-snug mt-0.5">
                     {settings.cal ? (
                       'Demo only, not connected to Google'
                     ) : (
@@ -196,10 +196,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   <SunMoon className="h-5 w-5" strokeWidth={1.8} />
                 </div>
                 <div className="min-w-0">
-                  <b className="block text-[13.5px] font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
+                  <b className="block text-small font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
                     Appearance
                   </b>
-                  <div className="text-[11.5px] font-medium text-slate-500 dark:text-[#A6AFC8] leading-snug mt-0.5 capitalize">
+                  <div className="text-caption font-medium text-slate-500 dark:text-[#A6AFC8] leading-snug mt-0.5 capitalize">
                     {settings.theme}
                   </div>
                 </div>
@@ -242,7 +242,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
         {/* Support & Account Group */}
         <div>
-          <div className="px-2 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#8E98B4]">
+          <div className="px-2 mb-2 text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#8E98B4]">
             Support & Account
           </div>
           <div
@@ -253,7 +253,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               onClick={() => onNavigateSub('help')}
               className="flex items-center justify-between px-4.5 py-3.5 transition-colors cursor-pointer hover:bg-black/[0.02] dark:hover:bg-white/[0.02] active:bg-black/[0.04]"
             >
-              <b className="text-[13.5px] font-bold text-slate-900 dark:text-[#F0F3FA]">
+              <b className="text-small font-bold text-slate-900 dark:text-[#F0F3FA]">
                 Help & feedback
               </b>
               <ChevronRight className="h-4 w-4 text-slate-400 dark:text-[#6D7796]" />
@@ -261,10 +261,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
             {/* About */}
             <div className="flex items-center justify-between px-4.5 py-3.5">
-              <b className="text-[13.5px] font-bold text-slate-900 dark:text-[#F0F3FA]">
+              <b className="text-small font-bold text-slate-900 dark:text-[#F0F3FA]">
                 Version
               </b>
-              <span className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-[#E4E8F0] text-slate-700 dark:bg-[#252C47] dark:text-[#C9D0E8] border border-slate-300/80 dark:border-transparent">
+              <span className="rounded-full px-2.5 py-0.5 text-caption font-semibold bg-[#E4E8F0] text-slate-700 dark:bg-[#252C47] dark:text-[#C9D0E8] border border-slate-300/80 dark:border-transparent">
                 1.0 demo
               </span>
             </div>
@@ -274,7 +274,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               onClick={onSignOut}
               className="flex items-center justify-between px-4.5 py-3.5 transition-colors cursor-pointer hover:bg-rose-50/50 dark:hover:bg-[rgba(255,125,115,.08)] active:bg-rose-50 dark:active:bg-[rgba(255,125,115,.14)]"
             >
-              <b className="text-[13.5px] font-bold text-[#B3402D] dark:text-[#FFA39B]">
+              <b className="text-small font-bold text-[#B3402D] dark:text-[#FFA39B]">
                 {isGuest ? 'Exit Guest Mode' : 'Sign out'}
               </b>
               <LogOut className="h-4 w-4 text-[#B3402D] dark:text-[#FFA39B]" />
@@ -284,7 +284,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
         {/* Danger Zone */}
         <div>
-          <div className="px-2 mb-2 text-[11px] font-bold uppercase tracking-wider text-[#B3402D] dark:text-[#FFA39B]">
+          <div className="px-2 mb-2 text-caption font-bold uppercase tracking-wider text-[#B3402D] dark:text-[#FFA39B]">
             Danger zone
           </div>
           <div
@@ -299,10 +299,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               className="flex cursor-pointer items-center justify-between px-4.5 py-3.5 transition-colors hover:bg-rose-50/50 dark:hover:bg-[rgba(255,125,115,.08)] active:bg-rose-50 dark:active:bg-[rgba(255,125,115,.14)]"
             >
               <div>
-                <b className="block text-[13.5px] font-bold text-[#B3402D] dark:text-[#FFA39B]">
+                <b className="block text-small font-bold text-[#B3402D] dark:text-[#FFA39B]">
                   Delete all data
                 </b>
-                <span className="text-[11px] font-medium text-slate-500 dark:text-[#A6AFC8]">
+                <span className="text-caption font-medium text-slate-500 dark:text-[#A6AFC8]">
                   Removes every appliance and setting from this device
                 </span>
               </div>

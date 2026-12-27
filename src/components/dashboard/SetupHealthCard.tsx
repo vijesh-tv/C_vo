@@ -69,19 +69,19 @@ export const SetupHealthCard: React.FC<SetupHealthCardProps> = ({
       {/* Typography & Details matching Notification Cards */}
       <div className="min-w-0 flex-1 pr-6 sm:pr-8 flex flex-col justify-start pt-0.5">
         <div className="flex items-start justify-between gap-2">
-          <b className="text-[15px] sm:text-[16px] font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
+          <b className="text-body font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight">
             Setup health · {percentage}%
           </b>
-          <span className="text-[12px] font-normal text-slate-400 dark:text-[#8E98B4] whitespace-nowrap flex-none">
+          <span className="text-caption font-normal text-slate-400 dark:text-[#8E98B4] whitespace-nowrap flex-none">
             {completedCount}/{appliances.length} ready
           </span>
         </div>
 
-        <p className="mt-1 text-[13.5px] sm:text-[14px] font-medium text-slate-800 dark:text-[#C9D0E8] leading-snug">
+        <p className="mt-1 text-small font-medium text-slate-800 dark:text-[#C9D0E8] leading-snug">
           {isAllComplete ? 'All details added' : 'Some details are missing'}
         </p>
 
-        <p className="mt-1 text-[12.5px] sm:text-[13px] font-normal text-slate-600 dark:text-[#A6AFC8] leading-relaxed">
+        <p className="mt-1 text-small font-normal text-slate-600 dark:text-[#A6AFC8] leading-relaxed">
           {isAllComplete
             ? 'Every appliance has a purchase date and warranty period.'
             : `${incompleteCount} appliance${incompleteCount > 1 ? 's are' : ' is'} missing a purchase date or warranty period.`}
@@ -106,7 +106,7 @@ export const SetupHealthCard: React.FC<SetupHealthCardProps> = ({
               e.stopPropagation();
               onOpenSetup();
             }}
-            className="inline-flex cursor-pointer items-center rounded-full px-2.5 py-0.5 text-[10.5px] sm:text-[11px] font-semibold tracking-wide border transition-all active:scale-95 shadow-none dark:border-transparent"
+            className="inline-flex cursor-pointer items-center rounded-full px-2.5 py-0.5 text-caption font-semibold tracking-wide border transition-all active:scale-95 shadow-none dark:border-transparent"
             style={{
               backgroundColor: isAllComplete ? 'var(--gb)' : 'var(--nb)',
               color: isAllComplete ? 'var(--gt)' : 'var(--ink)',

@@ -29,7 +29,7 @@ export const InputField: React.FC<InputFieldProps> = ({
     <div className={`space-y-1 ${containerClassName}`}>
       <div className="flex items-center justify-between">
         <label
-          className="block text-[11px] font-semibold uppercase tracking-wider"
+          className="block text-caption font-semibold uppercase tracking-wider"
           style={{ color: 'var(--t2)' }}
         >
           {label} {required && <span style={{ color: 'var(--r)' }}>*</span>}
@@ -45,7 +45,7 @@ export const InputField: React.FC<InputFieldProps> = ({
 
         <input
           disabled={disabled}
-          className={`h-[46px] w-full rounded-xl border px-3 text-[14px] font-medium transition-colors focus:outline-none disabled:opacity-60 ${
+          className={`h-[46px] w-full rounded-xl border px-3 text-body font-medium transition-colors focus:outline-none disabled:opacity-60 ${
             leftElement ? 'pl-9' : ''
           } ${rightElement ? 'pr-9' : ''} ${className}`}
           style={{
@@ -65,11 +65,11 @@ export const InputField: React.FC<InputFieldProps> = ({
       </div>
 
       {hasError ? (
-        <p className="text-[10px] font-semibold" style={{ color: 'var(--r)' }}>
+        <p className="text-caption font-semibold" style={{ color: 'var(--r)' }}>
           {error}
         </p>
       ) : helperText ? (
-        <p className="text-[10px] font-medium" style={{ color: 'var(--t2)' }}>
+        <p className="text-caption font-medium" style={{ color: 'var(--t2)' }}>
           {helperText}
         </p>
       ) : null}

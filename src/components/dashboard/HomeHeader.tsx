@@ -23,10 +23,10 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({ userName, unreadCount = 
       {/* Top Header Row with Name, Greeting & Notification Bell */}
       <div className="flex items-start justify-between px-6">
         <div>
-          <span className="block text-[15px] sm:text-[16px] font-semibold text-slate-800 dark:text-slate-200 drop-shadow-sm">
+          <span className="block text-body font-semibold text-slate-800 dark:text-slate-200 drop-shadow-sm">
             Hi, {displayName}
           </span>
-          <h1 className="text-[26px] sm:text-[28px] font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mt-0.5 drop-shadow-sm">
+          <h1 className="text-display font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mt-0.5 drop-shadow-sm">
             {getGreeting()}
           </h1>
         </div>

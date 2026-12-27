@@ -66,10 +66,10 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({ statuses, activeFi
               <div className={`flex h-[44px] w-[44px] items-center justify-center rounded-full shadow-xs ${tint}`}>
                 <Icon className="h-[22px] w-[22px]" strokeWidth={2} />
               </div>
-              <span className="mt-2 text-[28px] sm:text-[30px] font-extrabold tracking-tight text-slate-900 dark:text-[#F0F3FA] leading-none tabular-nums">
+              <span className="mt-2 text-display font-extrabold tracking-tight text-slate-900 dark:text-[#F0F3FA] leading-none tabular-nums">
                 {count(status)}
               </span>
-              <span className="mt-1 text-[13px] font-medium text-slate-500 dark:text-[#A6AFC8] whitespace-nowrap">
+              <span className="mt-1 text-small font-medium text-slate-500 dark:text-[#A6AFC8] whitespace-nowrap">
                 {status}
               </span>
             </button>
@@ -81,7 +81,7 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({ statuses, activeFi
             type="button"
             aria-pressed={activeFilter === 'Incomplete'}
             onClick={() => toggle('Incomplete')}
-            className={`mt-1.5 flex h-11 w-full items-center justify-between rounded-[16px] px-3.5 text-[13px] font-medium transition-all cursor-pointer active:scale-[0.99] text-slate-700 dark:text-[#C9D0E8] ${
+            className={`mt-1.5 flex h-11 w-full items-center justify-between rounded-[16px] px-3.5 text-small font-medium transition-all cursor-pointer active:scale-[0.99] text-slate-700 dark:text-[#C9D0E8] ${
               activeFilter === 'Incomplete'
                 ? 'bg-[#E4E8F0] dark:bg-[#2e3758]'
                 : 'bg-black/[0.03] dark:bg-[#252C47]/60 hover:bg-black/[0.05] dark:hover:bg-[#252C47]'

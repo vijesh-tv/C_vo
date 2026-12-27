@@ -146,31 +146,31 @@ export const NotificationCard: React.FC<NotificationCardProps> = ({
             {!notification.isRead && (
               <span className="h-2 w-2 flex-none rounded-full bg-[#4E88FF] dark:bg-[#B4C2FF]" />
             )}
-            <b className="text-[15px] sm:text-[16px] font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight truncate">
+            <b className="text-body font-bold text-slate-900 dark:text-[#F0F3FA] leading-tight truncate">
               {notification.title}
             </b>
           </div>
           {notification.timeAgo && notification.timeAgo !== 'now' && (
-            <span className="text-[12px] font-normal text-slate-400 dark:text-[#A6AFC8] whitespace-nowrap flex-none">
+            <span className="text-caption font-normal text-slate-400 dark:text-[#A6AFC8] whitespace-nowrap flex-none">
               {notification.timeAgo}
             </span>
           )}
         </div>
 
         {/* Appliance Name */}
-        <p className="mt-1 text-[13.5px] sm:text-[14px] font-semibold text-slate-900 dark:text-[#F0F3FA] leading-snug">
+        <p className="mt-1 text-small font-semibold text-slate-900 dark:text-[#F0F3FA] leading-snug">
           {notification.applianceName}
         </p>
 
         {/* Description body */}
-        <p className="mt-1 text-[12.5px] sm:text-[13px] font-normal text-slate-600 dark:text-[#A6AFC8] leading-relaxed">
+        <p className="mt-1 text-small font-normal text-slate-600 dark:text-[#A6AFC8] leading-relaxed">
           {notification.description}
         </p>
 
         {/* Status Chip matching the reference chip bad/warn/ok */}
         <div className="mt-2.5 flex items-center">
           <span
-            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-tight border shadow-none shrink-0 ${badgeConfig.className}`}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-caption font-bold tracking-tight border shadow-none shrink-0 ${badgeConfig.className}`}
           >
             <span className={`h-1.5 w-1.5 rounded-full ${badgeConfig.dotClass}`} />
             <span>{badgeConfig.label}</span>

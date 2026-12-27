@@ -26,7 +26,7 @@ export const GuestPromptModal: React.FC<GuestPromptModalProps> = ({
       icon={<Bell className="h-6 w-6" />}
       title="Add your details"
     >
-      <p className="-mt-2 text-[12px] font-medium leading-relaxed" style={{ color: 'var(--t2)' }}>
+      <p className="-mt-2 text-caption font-medium leading-relaxed" style={{ color: 'var(--t2)' }}>
         Add your name and email to keep your profile on this device. This is a demo, so no emails are sent yet.
       </p>
 
@@ -60,7 +60,7 @@ export const GuestPromptModal: React.FC<GuestPromptModalProps> = ({
           <button
             type="submit"
             disabled={!name.trim() || !email.trim()}
-            className="flex h-[44px] w-full items-center justify-center gap-2 rounded-full font-bold text-[14px] tracking-tight transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed border-0"
+            className="flex h-[44px] w-full items-center justify-center gap-2 rounded-full font-bold text-body tracking-tight transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed border-0"
           >
             <span>Save profile</span>
           </button>
@@ -68,7 +68,7 @@ export const GuestPromptModal: React.FC<GuestPromptModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="mt-2.5 w-full text-center text-[11px] font-semibold cursor-pointer transition-opacity hover:opacity-80"
+            className="mt-2.5 w-full text-center text-caption font-semibold cursor-pointer transition-opacity hover:opacity-80"
             style={{ color: 'var(--t3)' }}
           >
             Stay as Guest
