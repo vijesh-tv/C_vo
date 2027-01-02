@@ -2,179 +2,119 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* The one font and the only text sizes the app uses, as text-caption, text-small, and so on. */
+/* --------------------------------------------------------------------------
+   Coverly design tokens.
+   Every screen uses these names (bg-ground, text-ink, text-late, and so on), so
+   light and dark are both set here and components never need their own colours.
+   -------------------------------------------------------------------------- */
 @theme {
-  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  --text-caption: 12px; /* labels, pills, hints */
-  --text-small: 13px; /* secondary lines */
-  --text-body: 15px; /* names, inputs, buttons */
-  --text-title: 17px; /* section, card and page titles */
-  --text-heading: 20px; /* main heading on a page */
-  --text-display: 28px; /* greeting and counts */
+  /* The only text sizes the app uses */
+  --text-caption: 13px; /* hints, tags, tab labels */
+  --text-small: 14px; /* secondary lines, field labels */
+  --text-body: 16px; /* names, inputs, buttons */
+  --text-title: 18px; /* section and sheet titles */
+  --text-heading: 24px; /* page titles */
+  --text-display: 32px; /* greeting, appliance name, counts */
+
+  --animate-fade: fade 160ms ease-out;
+  --animate-sheet: sheet 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-pop: pop 160ms ease-out;
 }
 
-/* ==========================================================================
-   UX DESIGN INSTITUTE: DARK MODE & LIGHT MODE DESIGN SYSTEM
-   - Avoid pure black (#000000) & pure white (#FFFFFF) in dark mode
-   - Tiered elevation surfaces: Dark slate-charcoal scale (#0F131D -> #171E2E -> #20293D)
-   - Desaturated, comfortable semantic accents to prevent glare
-   - Soft off-white text (#E6EAF2) with 85%/65%/45% optical opacity tiers
-   - Highlights and subtle 1px surface borders over heavy drop-shadows
-   ========================================================================== */
+@theme inline {
+  --color-canvas: var(--canvas); /* outside the app on wide screens */
+  --color-ground: var(--ground); /* page */
+  --color-raised: var(--raised); /* sheets, menus, bottom bar */
+  --color-fill: var(--fill); /* quiet panels, inputs, picture tiles */
+  --color-fill-strong: var(--fill-strong); /* pressed or chosen */
+  --color-tile: var(--tile); /* behind appliance pictures */
+  --color-track: var(--track); /* empty part of a ring */
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint); /* placeholders and arrows */
+  --color-link: var(--link);
+  --color-action: var(--action); /* main button */
+  --color-on-action: var(--on-action);
+
+  /* The navy field at the top of Home, Profile, an appliance and Welcome. Navy in both modes. */
+  --color-field: var(--field);
+  --color-field-raised: var(--field-raised);
+  --color-field-ink: #F4F6FF;
+  --color-field-muted: #B9C2E6;
+  --color-peri: #B4C2FF;
+  --color-field-late: #FF9E90;
+  --color-field-soon: #FFCB6B;
+  --color-field-good: #86E0AE;
+
+  /* One colour per status */
+  --color-late: var(--late);
+  --color-late-bg: var(--late-bg);
+  --color-soon: var(--soon);
+  --color-soon-bg: var(--soon-bg);
+  --color-good: var(--good);
+  --color-good-bg: var(--good-bg);
+}
 
 :root {
-  /* Base Light Canvas */
-  --canvas-bg: #FFFFFF;
-  --bg: #ECEEF4;
-  --sf: #FFFFFF;
-
-  /* Typography & Ink */
-  --ink: #1F2A44;
-  --btn: #1F2A44;
-  --primary: #1F2A44;
-
-  /* Primary Tints & Accents */
-  --primary-tint: #E4E8F0;
-  --acb: #E4E8F0;
-  --ac: #4A6FA5;
-  --accent: #4A6FA5;
-
-  /* Secondary Text & Borders */
-  --t2: #6B7499;
-  --t3: #9AA0BB;
-  --bd: #E2E5EE;
-
-  /* Semantic Status Palette (Light) */
-  --g: #4C7A5A;
-  --gb: #E7EFE4;
-  --gt: #4C7A5A;
-
-  --y: #9A6417;
-  --yb: #F6EAD0;
-  --yt: #9A6417;
-
-  --r: #B3402D;
-  --rb: #F7E0D9;
-  --rt: #B3402D;
-
-  --nb: #EEF0F6;
-  --sh: 0 1px 4px rgba(31, 42, 68, 0.05), 0 4px 14px rgba(31, 42, 68, 0.03);
+  color-scheme: light;
+  --canvas: #E4E7F2;
+  --ground: #FFFFFF;
+  --raised: #FFFFFF;
+  --fill: #F0F2FA;
+  --fill-strong: #DFE4F6;
+  --tile: #D3DAF4;
+  --track: #B5BFE4;
+  --line: #E0E4F0;
+  --ink: #151D3B;
+  --muted: #555F80;
+  --faint: #6E7795;
+  --link: #3A4CC0;
+  --action: #1B2550;
+  --on-action: #FFFFFF;
+  --field: #1B2550;
+  --field-raised: #2A3669;
+  --late: #BC3220;
+  --late-bg: #FDE8E3;
+  --soon: #875300;
+  --soon-bg: #FDEFCF;
+  --good: #1C7549;
+  --good-bg: #DDF3E6;
 }
 
-/* Dark Mode Tokens (both OS media query and manual .dark toggle) */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not(:not(.dark)) {
-    /* Rich, deep navy-charcoal canvas: NOT #000000 */
-    --canvas-bg: #0C101A;
-    --bg: #121724;
-
-    /* Tier 1 Elevated Surface (cards, bottom sheets) */
-    --sf: #192032;
-
-    /* Soft Off-White primary text: NOT #FFFFFF to avoid glare */
-    --ink: #E6EAF2;
-
-    /* Secondary & Muted Text with warm readability */
-    --t2: #9EABC0;
-    --t3: #6D7B95;
-
-    /* Subtle Border Highlight */
-    --bd: rgba(255, 255, 255, 0.1);
-
-    /* Desaturated Accent & Primary Tint */
-    --ac: #7CA1D8;
-    --acb: #20293D;
-    --primary-tint: #20293D;
-    --btn: #E6EAF2;
-    --primary: #E6EAF2;
-
-    /* Desaturated Semantic Colors (UX Design Institute principle: dial down saturation in dark mode) */
-    --rb: #2D1820;
-    --rt: #EAA599;
-
-    --yb: #2E2413;
-    --yt: #F3CA7E;
-
-    --gb: #132B22;
-    --gt: #86CBA2;
-
-    --nb: #1D253A;
-    --sh: 0 4px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  }
+:root.dark {
+  color-scheme: dark;
+  --canvas: #060914;
+  --ground: #0D1224;
+  --raised: #182040;
+  --fill: #192143;
+  --fill-strong: #2B3668;
+  --tile: #222C58;
+  --track: #3A4680;
+  --line: #262F55;
+  --ink: #F1F3FC;
+  --muted: #AAB3D1;
+  --faint: #8A94B8;
+  --link: #B4C2FF;
+  --action: #B4C2FF;
+  --on-action: #111933;
+  --field: #1E2857;
+  --field-raised: #303C76;
+  --late: #FF9E90;
+  --late-bg: #41232F;
+  --soon: #F8C767;
+  --soon-bg: #3A2F22;
+  --good: #86E0AE;
+  --good-bg: #17372F;
 }
 
-:root.dark,
-:root[data-theme="dark"] {
-  /* Warm Lamp Light Design Tokens: #0D111E canvas background */
-  --canvas-bg: #0D111E;
-  --bg: #0D111E;
-
-  /* Card surface #171C30, elevated #252C47 */
-  --sf: #171C30;
-
-  /* Primary text #F0F3FA */
-  --ink: #F0F3FA;
-
-  /* Secondary & Muted Text #A6AFC8 / #8E98B4 */
-  --t2: #A6AFC8;
-  --t3: #8E98B4;
-
-  /* 1px subtle surface border rgba(255, 255, 255, 0.07) */
-  --bd: rgba(255, 255, 255, 0.08);
-
-  /* Accent #B4C2FF */
-  --ac: #B4C2FF;
-  --acb: #252C47;
-  --primary-tint: #252C47;
-  --btn: #B4C2FF;
-  --primary: #B4C2FF;
-
-  /* Semantic status colors from design reference:
-     bad: rgba(255,125,115,.16) / #FFA39B
-     warn: rgba(245,194,107,.15) / #F6C873
-     ok: rgba(120,214,160,.14) / #86DBA8
-  */
-  --rb: rgba(255, 125, 115, 0.16);
-  --rt: #FFA39B;
-
-  --yb: rgba(245, 194, 107, 0.15);
-  --yt: #F6C873;
-
-  --gb: rgba(120, 214, 160, 0.14);
-  --gt: #86DBA8;
-
-  --nb: #252C47;
-  --sh: 0 4px 20px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-}
-
-:root:not(.dark)[data-theme="light"] {
-  --canvas-bg: #FFFFFF;
-  --bg: #ECEEF4;
-  --sf: #FFFFFF;
-  --ink: #1F2A44;
-  --btn: #1F2A44;
-  --primary: #1F2A44;
-  --primary-tint: #E4E8F0;
-  --acb: #E4E8F0;
-  --ac: #4A6FA5;
-  --accent: #4A6FA5;
-  --t2: #6B7499;
-  --t3: #9AA0BB;
-  --bd: #E2E5EE;
-
-  --g: #4C7A5A;
-  --gb: #E7EFE4;
-  --gt: #4C7A5A;
-  --y: #9A6417;
-  --yb: #F6EAD0;
-  --yt: #9A6417;
-  --r: #B3402D;
-  --rb: #F7E0D9;
-  --rt: #B3402D;
-
-  --nb: #EEF0F6;
-  --sh: 0 1px 4px rgba(31, 42, 68, 0.05), 0 4px 14px rgba(31, 42, 68, 0.03);
+/* Sheets are lighter than the page in dark mode, so panels and inputs on them step up too */
+:root.dark [role='dialog'] {
+  --fill: #242E5A;
+  --fill-strong: #34407A;
+  --line: #37437A;
 }
 
 * {
@@ -182,23 +122,50 @@
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--canvas-bg);
+  font-family: var(--font-sans);
+  background-color: var(--canvas);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Custom scrollbar styling in light & dark mode */
+:where(button, [role='button'], label, select, summary):not(:disabled) {
+  cursor: pointer;
+}
+
+:where(button, a, input, textarea):focus-visible,
+input[type='radio']:focus-visible + * {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #B4C2FF;
+  color: #111933;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+@keyframes sheet {
+  from { transform: translateY(40px); opacity: 0; }
+}
+@keyframes pop {
+  from { transform: scale(0.96); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
-::-webkit-scrollbar-track {
-  background: transparent;
-}
 ::-webkit-scrollbar-thumb {
-  background: var(--bd);
+  background: var(--line);
   border-radius: 9999px;
 }

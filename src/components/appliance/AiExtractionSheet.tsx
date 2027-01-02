@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { CATEGORIES } from '../../constants/categories';
 import { ApplianceCategoryKey } from '../../types/appliance';
-import { describeSuggestion, formatDate, formatPrice } from '../../services/statusEngine';
-import { Sparkles } from 'lucide-react';
+import { formatDate, formatPrice } from '../../services/statusEngine';
 import { toPositiveInt } from '../../utils/input';
+import { ApplianceArt } from '../common/ApplianceArt';
+import { Button } from '../common/Button';
+import { InputField } from '../common/InputField';
 import { ModalShell } from '../common/ModalShell';
+import { SuggestionButton } from './SuggestionButton';
 
 export interface ExtractedBillData {
   n: string;
@@ -70,99 +73,51 @@ export const AiExtractionSheet: React.FC<AiExtractionSheetProps> = ({
       isOpen={true}
       onClose={onClose}
       type="drawer"
-      maxWidth="max-w-[440px]"
+      title="Sample scan result"
+      subtitle="Scanning isn't live in this demo. These are example details, not read from your file."
     >
-      <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[14px] bg-[#1F2A44] dark:bg-[#B4C2FF] text-white dark:text-[#0D111E] shadow-sm">
-          <Sparkles className="h-5 w-5" />
-        </div>
-        <div>
-          <h2 className="text-title font-extrabold text-slate-900 dark:text-[#F0F3FA] tracking-tight leading-tight">
-            Sample scan result
-          </h2>
-          <p className="mt-0.5 text-caption font-medium text-slate-500 dark:text-[#A6AFC8]">
-            Scanning isn't live in this demo. These are example details, not read from your file.
-          </p>
-        </div>
+      <div className="flex justify-center rounded-t-[20px] bg-field py-4">
+        <ApplianceArt category={data.c} className="h-24 w-24" />
       </div>
-
-      {/* Extracted Details Card */}
-      <div className="my-4 divide-y divide-black/5 dark:divide-white/[0.07] overflow-hidden rounded-[24px] bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] shadow-none">
-        {rows.map((r, i) => (
-          <div key={i} className="flex items-center justify-between px-4.5 py-3.5 text-small">
-            <span className="text-small font-medium text-slate-600 dark:text-[#A6AFC8]">
-              {r.label}
-            </span>
-            <b className="font-bold text-right text-slate-900 dark:text-[#F0F3FA] text-small">
-              {r.value}
-            </b>
+      <dl className="mb-6 divide-y divide-line rounded-b-[20px] bg-fill px-4">
+        {rows.map((r) => (
+          <div key={r.label} className="flex items-baseline justify-between gap-6 py-3">
+            <dt className="flex-none text-small text-muted">{r.label}</dt>
+            <dd className="min-w-0 text-right text-body font-semibold text-ink break-words">{r.value}</dd>
           </div>
         ))}
-      </div>
+      </dl>
 
-      {/* Still needed from you */}
-      <div className="px-1 mb-2.5 text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#8E98B4]">
-        Optional, helps with reminders
-      </div>
-
+      <p className="mb-3 text-body font-semibold text-ink">Optional, helps with reminders</p>
       <div className="grid grid-cols-2 gap-3">
-        <div>
-          <label className="mb-1.5 block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
-            Warranty (months)
-          </label>
-          <input
-            type="number"
-            inputMode="numeric"
-            placeholder="e.g. 24"
-            value={warranty}
-            onChange={(e) => setWarranty(toPositiveInt(e.target.value))}
-            className="h-[46px] w-full rounded-[14px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
-          />
-        </div>
-
-        <div>
-          <label className="mb-1.5 block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
-            Service every (mo)
-          </label>
-          <input
-            type="number"
-            inputMode="numeric"
-            placeholder="e.g. 6"
-            value={serviceInterval}
-            onChange={(e) => setServiceInterval(toPositiveInt(e.target.value))}
-            className="h-[46px] w-full rounded-[14px] border px-3.5 text-body font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1F2A44]/20 dark:focus:ring-[#B4C2FF]/30 bg-white dark:bg-[#11162A] border-slate-200 dark:border-white/10 text-slate-900 dark:text-[#F0F3FA] placeholder:text-slate-400 dark:placeholder:text-[#6D7796]"
-          />
-        </div>
+        <InputField
+          label="Warranty (months)"
+          type="number"
+          inputMode="numeric"
+          placeholder="e.g. 24"
+          value={warranty}
+          onChange={(e) => setWarranty(toPositiveInt(e.target.value))}
+        />
+        <InputField
+          label="Service every (mo)"
+          type="number"
+          inputMode="numeric"
+          placeholder="e.g. 6"
+          value={serviceInterval}
+          onChange={(e) => setServiceInterval(toPositiveInt(e.target.value))}
+        />
       </div>
 
-      {/* Smart heuristic chip */}
       {smartSuggestion && (!warranty || !serviceInterval) && (
-        <button
-          onClick={handleApplySuggestion}
-          type="button"
-          className="mt-3 flex w-full cursor-pointer items-center gap-2.5 rounded-[16px] p-3 text-left text-caption font-semibold bg-[#EAE7DF] dark:bg-[#252C47] text-slate-800 dark:text-[#C9D0E8] border border-[#DEDACF]/70 dark:border-transparent transition-all hover:opacity-90 active:scale-[0.99] shadow-inner"
-        >
-          <span className="text-body">💡</span>
-          <span className="flex-1 truncate">
-            {describeSuggestion(smartSuggestion)}
-          </span>
-        </button>
+        <SuggestionButton suggestion={smartSuggestion} onClick={handleApplySuggestion} />
       )}
 
-      {/* CTA buttons */}
-      <button
-        onClick={() => onConfirm(warranty, serviceInterval)}
-        className="mt-5 mb-2 flex h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full font-bold text-body tracking-tight transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] border-0"
-      >
+      <Button onClick={() => onConfirm(warranty, serviceInterval)} className="mt-6">
         Save sample appliance
-      </button>
-
-      <button
-        onClick={() => onEditAll(warranty, serviceInterval)}
-        className="w-full cursor-pointer py-2 text-center text-small font-bold text-slate-600 hover:text-slate-900 dark:text-[#A6AFC8] dark:hover:text-[#F0F3FA] transition-colors"
-      >
+      </Button>
+      <Button variant="text" onClick={() => onEditAll(warranty, serviceInterval)} className="mt-1">
         Edit all details instead
-      </button>
+      </Button>
     </ModalShell>
   );
 };

@@ -1,76 +1,42 @@
 import React from 'react';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, LucideIcon } from 'lucide-react';
 
-export interface ListRowProps {
-  icon?: React.ReactNode;
-  iconBg?: string;
-  iconColor?: string;
+interface ListRowProps {
+  icon?: LucideIcon;
   title: React.ReactNode;
   subtitle?: React.ReactNode;
+  /** Sits at the end of the row in place of the arrow */
   rightElement?: React.ReactNode;
-  showChevron?: boolean;
   onClick?: () => void;
-  isLast?: boolean;
-  className?: string;
+  destructive?: boolean;
 }
 
-export const ListRow: React.FC<ListRowProps> = ({
-  icon,
-  iconBg = 'var(--nb)',
-  iconColor = 'var(--t2)',
-  title,
-  subtitle,
-  rightElement,
-  showChevron = false,
-  onClick,
-  isLast = false,
-  className = '',
-}) => {
-  const isClickable = Boolean(onClick);
+/** One line in a ListGroup. It is a button, with an arrow, only when it opens something. */
+export const ListRow: React.FC<ListRowProps> = ({ icon: Icon, title, subtitle, rightElement, onClick, destructive }) => {
+  const content = (
+    <>
+      {Icon && <Icon className={`h-[22px] w-[22px] flex-none ${destructive ? 'text-late' : 'text-link'}`} strokeWidth={1.9} />}
+      <span className="min-w-0 flex-1">
+        <b className={`block text-body font-semibold leading-snug ${destructive ? 'text-late' : 'text-ink'}`}>{title}</b>
+        {subtitle && <span className="block text-small text-muted text-balance">{subtitle}</span>}
+      </span>
+      {rightElement ?? (onClick && <ChevronRight className="h-5 w-5 flex-none text-faint" strokeWidth={2} />)}
+    </>
+  );
+  const layout = 'flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-left';
 
-  return (
-    <div
-      onClick={onClick}
-      className={`flex items-center gap-3 px-4 py-3.5 transition-colors ${
-        isClickable ? 'cursor-pointer active:bg-black/5' : ''
-      } ${className}`}
-      style={{
-        borderBottom: isLast ? 'none' : '1px solid var(--bd)',
-      }}
-    >
-      {/* Optional leading icon */}
-      {icon && (
-        <div
-          className="flex h-10 w-10 flex-none items-center justify-center rounded-[10px]"
-          style={{ backgroundColor: iconBg, color: iconColor }}
-        >
-          {icon}
-        </div>
-      )}
-
-      {/* Main content */}
-      <div className="min-w-0 flex-1">
-        <b className="block text-small font-semibold truncate" style={{ color: 'var(--ink)' }}>
-          {title}
-        </b>
-        {subtitle && (
-          <div className="text-caption font-medium leading-snug mt-0.5" style={{ color: 'var(--t2)' }}>
-            {subtitle}
-          </div>
-        )}
-      </div>
-
-      {/* Right custom element */}
-      {rightElement && (
-        <div className="flex-none text-right">
-          {rightElement}
-        </div>
-      )}
-
-      {/* Optional Chevron */}
-      {showChevron && (
-        <ChevronRight className="h-4 w-4 flex-none" style={{ color: 'var(--t3)' }} />
-      )}
-    </div>
+  return onClick ? (
+    <button type="button" onClick={onClick} className={`${layout} transition-colors hover:bg-fill-strong/50 active:bg-fill-strong`}>
+      {content}
+    </button>
+  ) : (
+    <div className={layout}>{content}</div>
   );
 };
+
+export const ListGroup: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
+  <section>
+    <h2 className="mb-2.5 text-title font-bold text-ink">{title}</h2>
+    <div className="divide-y divide-line overflow-hidden rounded-[20px] bg-fill">{children}</div>
+  </section>
+);

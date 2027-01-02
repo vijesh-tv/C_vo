@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { LucideIcon, MoreVertical } from 'lucide-react';
+import { IconButton } from './Button';
 
 interface MenuItem {
   label: string;
@@ -11,10 +12,13 @@ interface MenuItem {
 interface OverflowMenuProps {
   label: string;
   items: MenuItem[];
+  onField?: boolean;
+  /** No circle behind the dots, for use inside a list */
+  isSmall?: boolean;
 }
 
 /** Three-dot button with a small menu. Closes on a choice, a tap elsewhere, or Escape. */
-export const OverflowMenu: React.FC<OverflowMenuProps> = ({ label, items }) => {
+export const OverflowMenu: React.FC<OverflowMenuProps> = ({ label, items, onField, isSmall }) => {
   const [isOpen, setIsOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -39,19 +43,19 @@ export const OverflowMenu: React.FC<OverflowMenuProps> = ({ label, items }) => {
 
   return (
     <div ref={rootRef} className="relative">
-      <button
+      <IconButton
         ref={buttonRef}
-        type="button"
+        onField={onField}
         onClick={() => setIsOpen((open) => !open)}
         aria-label={label}
         aria-expanded={isOpen}
-        className="flex h-11 w-11 items-center justify-center rounded-full bg-white/70 dark:bg-[#171C30] backdrop-blur-xl border border-white/85 dark:border-white/10 shadow-[0_4px_16px_rgba(35,28,20,0.06)] dark:shadow-none text-slate-800 dark:text-[#F0F3FA] hover:bg-white dark:hover:bg-[#1C223A] transition-all active:scale-95 cursor-pointer"
+        className={isSmall ? 'bg-transparent' : ''}
       >
-        <MoreVertical className="h-5 w-5" strokeWidth={2} />
-      </button>
+        <MoreVertical className="h-5 w-5" strokeWidth={2.2} />
+      </IconButton>
 
       {isOpen && (
-        <div className="absolute right-0 top-full z-40 mt-2 w-44 rounded-[18px] border border-black/10 dark:border-white/10 bg-white dark:bg-[#1C223A] p-1.5 shadow-[0_12px_32px_rgba(31,42,68,0.18)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.5)] animate-in fade-in zoom-in-95 duration-100">
+        <div className="absolute right-0 top-full z-40 mt-1.5 w-44 animate-pop rounded-[18px] border border-line bg-raised p-1.5 shadow-[0_12px_32px_rgba(8,12,30,0.22)]">
           {items.map(({ label: itemLabel, icon: Icon, onSelect, destructive }) => (
             <button
               key={itemLabel}
@@ -60,13 +64,11 @@ export const OverflowMenu: React.FC<OverflowMenuProps> = ({ label, items }) => {
                 setIsOpen(false);
                 onSelect();
               }}
-              className={`flex h-11 w-full cursor-pointer items-center gap-3 rounded-[12px] px-3 text-body font-semibold transition-colors ${
-                destructive
-                  ? 'text-[#B3402D] dark:text-[#FFA39B] hover:bg-[#F7E0D9]/60 dark:hover:bg-[rgba(255,125,115,.12)]'
-                  : 'text-slate-800 dark:text-[#F0F3FA] hover:bg-slate-100 dark:hover:bg-white/[0.06]'
+              className={`flex h-12 w-full items-center gap-3 rounded-[12px] px-3 text-body font-semibold transition-colors ${
+                destructive ? 'text-late hover:bg-late-bg' : 'text-ink hover:bg-fill-strong'
               }`}
             >
-              <Icon className="h-4.5 w-4.5" strokeWidth={2} />
+              <Icon className="h-5 w-5" strokeWidth={1.9} />
               {itemLabel}
             </button>
           ))}

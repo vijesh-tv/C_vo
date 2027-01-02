@@ -284,11 +284,7 @@ export default function App() {
 
   return (
     <div
-      className="mx-auto min-h-screen w-full max-w-[440px] relative transition-colors duration-200 sm:border-x sm:shadow-[0_10px_40px_rgba(0,0,0,0.06)]"
-      style={{
-        backgroundColor: 'var(--bg)',
-        borderColor: 'var(--bd)',
-      }}
+      className="relative mx-auto min-h-screen w-full max-w-[440px] bg-ground text-ink sm:shadow-[0_0_60px_rgba(8,12,30,0.18)]"
     >
       {/* Toast popup */}
       <Toast message={toastMessage} onUndo={toastUndo} />
@@ -321,7 +317,6 @@ export default function App() {
             notifications={notifications}
             onBack={() => setActivePage('home')}
             onSelectAppliance={handleSelectAppliance}
-            onMarkServiced={handleMarkServiced}
             onOpenReminderSettings={() => {
               setActiveSubPage('rem');
               setPreviousPage('notifications');
@@ -411,7 +406,7 @@ export default function App() {
         onClose={() => setShowGuestModal(false)}
       />
 
-      {/* Floating Bottom Nav - Only on main top-level pages (Home, Profile), hidden on inner pages */}
+      {/* Bottom Nav - Only on main top-level pages (Home, Profile), hidden on inner pages */}
       {(activePage === 'home' || activePage === 'profile') && (
         <BottomNav
           activePage={activePage}
