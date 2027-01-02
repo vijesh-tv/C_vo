@@ -1,12 +1,36 @@
 import React, { useState } from 'react';
-import { ArrowRight, Lock } from 'lucide-react';
+import { ArrowRight, FileText, Lock, ShieldCheck, Wrench } from 'lucide-react';
+import { ApplianceArt } from '../common/ApplianceArt';
+import { Button } from '../common/Button';
 import { CoverlyLogo } from '../common/CoverlyLogo';
+import { InputField } from '../common/InputField';
 
 interface OnboardingViewProps {
   onComplete: (name: string, email: string) => void;
   onContinueAsGuest: () => void;
   onShowToast: (msg: string) => void;
 }
+
+const DISABLED_MESSAGE = 'Account registration & cloud login are disabled in Guest Mode';
+
+const FEATURES = [
+  { icon: ShieldCheck, title: 'Warranties', desc: 'Pre-expiry alerts' },
+  { icon: Wrench, title: 'Services', desc: 'Never miss a date' },
+  { icon: FileText, title: 'Vault', desc: 'Secure receipts' },
+];
+
+/** A kitchen wall: the appliances the app looks after, lined up along one floor. */
+const KitchenScene: React.FC = () => (
+  <div aria-hidden="true" className="relative mx-auto h-[196px] w-[350px] max-w-full">
+    <ApplianceArt category="ac" className="absolute left-[40%] top-0 h-[92px] w-[92px]" />
+    <ApplianceArt category="fridge" className="absolute -left-9 bottom-[1px] h-[188px] w-[188px]" />
+    <ApplianceArt category="wm" className="absolute bottom-[3px] left-[38%] h-[112px] w-[112px]" />
+    <div className="absolute -right-5 bottom-[10px] h-[52px] w-[116px] rounded-tl-[8px] bg-field-raised" />
+    <div className="absolute -right-5 bottom-[58px] h-[8px] w-[122px] bg-peri" />
+    <ApplianceArt category="mw" className="absolute -right-2 bottom-[49px] h-[96px] w-[96px]" />
+    <div className="absolute -inset-x-5 bottom-0 h-[10px] bg-peri" />
+  </div>
+);
 
 export const OnboardingView: React.FC<OnboardingViewProps> = ({
   onComplete: _onComplete,
@@ -18,137 +42,66 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
 
   const handleDisabledLoginClick = (e: React.FormEvent) => {
     e.preventDefault();
-    onShowToast('Account registration & cloud login are disabled in Guest Mode');
+    onShowToast(DISABLED_MESSAGE);
   };
 
   return (
-    <div className="relative min-h-screen pb-12 bg-[#F4F3F0] dark:bg-[#0D111E] overflow-hidden flex flex-col justify-between">
-      {/* Ambient Lighting Blooms (light mode only) */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0 dark:hidden">
-        <div className="absolute top-10 -right-20 w-80 h-80 rounded-full bg-gradient-to-br from-[#EAE8E2]/60 to-[#E1DED8]/30 blur-3xl" />
-        <div className="absolute top-96 -left-20 w-72 h-72 rounded-full bg-gradient-to-tr from-[#E6E4DE]/50 to-[#EAE9E4]/30 blur-3xl" />
+    <div className="min-h-screen bg-ground">
+      <div className="overflow-hidden bg-field px-5 pt-5">
+        <div className="mb-5 flex items-center gap-2.5 text-heading font-bold tracking-tight text-field-ink">
+          <CoverlyLogo size={36} onField />
+          coverly
+        </div>
+        <KitchenScene />
       </div>
 
-      {/* Dark Mode Ambient Radial Glow */}
-      <div
-        className="absolute inset-0 pointer-events-none select-none z-0 hidden dark:block opacity-75"
-        style={{
-          background: 'radial-gradient(ellipse 90% 45% at 50% 0%, rgba(37,44,71,0.55) 0%, rgba(13,17,30,0) 75%)',
-        }}
-      />
-
-      {/* Hero Branding with Official Logo */}
-      <div className="relative z-10 px-6 pt-10 text-center max-w-md mx-auto w-full">
-        {/* Official Brand Logo */}
-        <div className="mx-auto mb-5 flex items-center justify-center">
-          <CoverlyLogo size={96} />
-        </div>
-
-        <h1 className="text-display font-extrabold tracking-tight text-slate-900 dark:text-[#F0F3FA] leading-tight">
-          Welcome to Coverly
-        </h1>
-        <p className="mt-2 text-small font-medium leading-relaxed text-slate-600 dark:text-[#A6AFC8] max-w-[320px] mx-auto">
+      <div className="px-5 pb-10 pt-6">
+        <h1 className="text-display font-bold leading-tight tracking-tight text-ink">Welcome to Coverly</h1>
+        <p className="mt-2 text-body leading-relaxed text-muted">
           Appliance warranties, invoice vault, and automated service schedule reminders.
         </p>
 
-        {/* Feature Highlights in Design System Squircles */}
-        <div className="mt-6 grid grid-cols-3 gap-2.5 text-left">
-          {[
-            { icon: '🛡️', title: 'Warranties', desc: 'Pre-expiry alerts' },
-            { icon: '🔧', title: 'Services', desc: 'Never miss a date' },
-            { icon: '📄', title: 'Vault', desc: 'Secure receipts' },
-          ].map((feat, i) => (
-            <div
-              key={i}
-              className="rounded-[20px] p-3.5 bg-white/75 dark:bg-[#171C30] backdrop-blur-xl border border-white/85 dark:border-white/[0.07] shadow-none"
-            >
-              <div className="text-body mb-1.5">{feat.icon}</div>
-              <b className="block text-caption font-bold text-slate-900 dark:text-[#F0F3FA]">
-                {feat.title}
-              </b>
-              <span className="text-caption font-medium leading-tight block mt-0.5 text-slate-500 dark:text-[#A6AFC8]">
-                {feat.desc}
-              </span>
-            </div>
+        <ul className="mt-5 grid grid-cols-3 gap-3">
+          {FEATURES.map(({ icon: Icon, title, desc }) => (
+            <li key={title}>
+              <Icon className="h-6 w-6 text-link" strokeWidth={1.9} />
+              <b className="mt-2 block text-small font-semibold leading-tight text-ink">{title}</b>
+              <span className="mt-0.5 block text-caption leading-snug text-muted">{desc}</span>
+            </li>
           ))}
-        </div>
-      </div>
+        </ul>
 
-      {/* Main Interactive Login / Access Card */}
-      <div className="relative z-10 px-6 my-4 max-w-md mx-auto w-full">
-        <div
-          className="rounded-[28px] p-5 sm:p-6 text-left bg-white/75 dark:bg-[#171C30] backdrop-blur-2xl border border-white/85 dark:border-white/[0.07] shadow-none"
-        >
-          {/* Primary Action: Continue as Guest */}
-          <div>
-            <button
-              type="button"
-              onClick={onContinueAsGuest}
-              className="flex h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full font-bold text-body tracking-tight transition-all active:scale-[0.98] bg-[#1F2A44] hover:bg-[#182136] text-white dark:bg-[#B4C2FF] dark:hover:bg-[#C2CEFF] dark:text-[#0D111E] shadow-[0_4px_16px_rgba(31,42,68,0.2)] dark:shadow-[0_4px_16px_rgba(180,194,255,0.2)] border-0"
-            >
-              <span>Continue as Guest</span>
-              <ArrowRight className="h-4.5 w-4.5 ml-0.5" />
-            </button>
+        <Button onClick={onContinueAsGuest} className="mt-6">
+          Continue as Guest
+          <ArrowRight className="h-5 w-5" strokeWidth={2.2} />
+        </Button>
+
+        {/* Accounts aren't available in this demo, so the form is inactive */}
+        <form onSubmit={handleDisabledLoginClick} className="mt-9 border-t border-line pt-6">
+          <h2 className="mb-4 text-title font-bold text-ink">Account registration</h2>
+          <div className="space-y-4">
+            <InputField label="Your name" placeholder="e.g. Vijesh" value={name} onChange={(e) => setName(e.target.value)} disabled />
+            <InputField
+              label="Email address"
+              type="email"
+              placeholder="e.g. vijesh@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              disabled
+              helperText="We need your email to send warranty and service reminders."
+            />
           </div>
-
-          {/* Visual Divider */}
-          <div className="relative my-5 text-center">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-black/10 dark:border-white/[0.08]" />
-            </div>
-            <span className="relative px-3.5 py-0.5 text-caption font-bold uppercase tracking-wider bg-white dark:bg-[#11162A] text-slate-400 dark:text-[#8E98B4] rounded-full border border-black/5 dark:border-white/[0.08]">
-              Account Registration
-            </span>
-          </div>
-
-          {/* Login Form: UI polished in design system, disabled for guest mode */}
-          <form onSubmit={handleDisabledLoginClick} className="space-y-3.5 pt-0.5">
-            <div className="opacity-60 pointer-events-none space-y-3">
-              <div className="space-y-1.5">
-                <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
-                  Your Name
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. Vijesh"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  disabled
-                  className="h-[46px] w-full rounded-[16px] border px-3.5 text-small font-medium bg-slate-100/90 dark:bg-[#11162A]/60 border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#C9D0E8]"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="block text-caption font-bold uppercase tracking-wider text-slate-500 dark:text-[#A6AFC8]">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  placeholder="e.g. vijesh@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  disabled
-                  className="h-[46px] w-full rounded-[16px] border px-3.5 text-small font-medium bg-slate-100/90 dark:bg-[#11162A]/60 border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#C9D0E8]"
-                />
-                <p className="text-caption font-medium text-slate-500 dark:text-[#A6AFC8]">
-                  We need your email to send warranty and service reminders.
-                </p>
-              </div>
-            </div>
-
-            {/* Verify your email disabled button */}
-            <button
-              type="button"
-              onClick={() => {
-                onShowToast('Account registration & cloud login are disabled in Guest Mode');
-              }}
-              className="w-full py-3 px-4 rounded-full font-bold text-small transition-all cursor-not-allowed opacity-50 border border-slate-300 dark:border-white/10 bg-slate-100 dark:bg-[#252C47] text-slate-500 dark:text-[#A6AFC8] flex items-center justify-center gap-2"
-            >
-              <Lock className="h-3.5 w-3.5" />
-              <span>Verify your email</span>
-            </button>
-          </form>
-        </div>
+          {/* Looks inactive, but a tap explains why */}
+          <button
+            type="button"
+            aria-disabled="true"
+            onClick={() => onShowToast(DISABLED_MESSAGE)}
+            className="mt-5 flex h-[52px] w-full cursor-not-allowed items-center justify-center gap-2 rounded-full bg-fill-strong text-body font-semibold text-faint"
+          >
+            <Lock className="h-4 w-4" strokeWidth={2.2} />
+            Verify your email
+          </button>
+        </form>
       </div>
     </div>
   );
